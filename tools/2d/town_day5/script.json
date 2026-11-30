@@ -1,0 +1,18 @@
+{"voice":"blend","speed":1.2,"scenes":[
+{"shot":"d5_hook","text":"Day five. The island is sinking.","pause":0.15},
+{"shot":"d5_card","text":"Then this comment saves him.","pause":0.5},
+{"shot":"d5_power","text":"Creative mode. One hour. He can do anything.","pause":0.25},
+{"shot":"d5_fix","text":"First, he lifts the island back up.","pause":0.3},
+{"shot":"d5_m1","text":"A mansion.","pause":0.45},
+{"shot":"d5_m2","text":"Infinite food.","pause":0.45},
+{"shot":"d5_m3","text":"A hundred chickens.","pause":0.45},
+{"shot":"d5_m4","text":"A giant statue, of himself.","pause":0.5},
+{"shot":"d5_m5","text":"Day. Night. Day. Night.","pause":0.3},
+{"shot":"d5_arms","text":"And longer arms, for the T-Rex.","pause":0.2},
+{"shot":"d5_hug","text":"Its first hug.","pause":0.8},
+{"shot":"d5_forgot","text":"But he forgot one thing.","pause":0.2},
+{"shot":"d5_timer","text":"","pause":1.1},
+{"shot":"d5_fall","text":"He was still in the air.","pause":1.0},
+{"shot":"d5_save","text":"Good thing the T-Rex has arms now.","pause":0.5},
+{"shot":"d5_end","text":"Day six. Comment anything.","pause":0.9}
+]}

@@ -1,5 +1,5 @@
 {
- "day": 4,
+ "day": 5,
  "name": null,
  "builds": [
   {
@@ -16,9 +16,14 @@
    "day": 4,
    "item": "big bag of bricks, concrete and wood -> he built a brick house with T-Rex help; the T-Rex jumped for joy and the island started SINKING (cliffhanger)",
    "by": "@stupider8 (second win)"
+  },
+  {
+   "day": 5,
+   "item": "Minecraft creative mode for one hour -> lifted the island back up and added block land, a block mansion, infinite food, ~100 chickens, a giant block statue of himself, and long block arms for the T-Rex (its first hug). Timer ran out mid-flight, he fell, and the T-Rex caught him with its new arms.",
+   "by": "Dobsthezomba_MC"
   }
  ],
  "notes": "Day 1 posted empty island + palm tree. Each day: take top comments, append to builds with the commenter handle, render island with all builds so far.",
- "state": "island is sinking (bricks + T-Rex too heavy), water up to the house; yacht STUPIDER8 still floats chained to the palm; T-Rex is his best friend",
+ "state": "island saved and extended with block land; block mansion, giant statue of him, chickens everywhere, food pile; T-Rex now has long blocky arms and hugs him; yacht STUPIDER8 still chained; creative mode is gone",
  "rule": "He never escapes. He has to survive with whatever the top comment gives him, even if it is terrible."
 }
