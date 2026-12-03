@@ -1,5 +1,5 @@
 {
- "day": 5,
+ "day": 6,
  "name": null,
  "builds": [
   {
@@ -21,9 +21,15 @@
    "day": 5,
    "item": "Minecraft creative mode for one hour -> lifted the island back up and added block land, a block mansion, infinite food, ~100 chickens, a giant block statue of himself, and long block arms for the T-Rex (its first hug). Timer ran out mid-flight, he fell, and the T-Rex caught him with its new arms.",
    "by": "Dobsthezomba_MC"
+  },
+  {
+   "day": 6,
+   "item": "boss fight (comment asked for a famous game warrior + power stones; shown as an original budget knockoff, THE WAR CRAB, a small crab in a bucket helmet). It ate a glowing pebble, grew giant, pinched the T-Rex, then the chicken army swarmed it and it ran away crying. Cliffhanger: one chicken ate the last pebble and is now glowing purple and huge.",
+   "by": "DOUDOU10"
   }
  ],
  "notes": "Day 1 posted empty island + palm tree. Each day: take top comments, append to builds with the commenter handle, render island with all builds so far.",
- "state": "island saved and extended with block land; block mansion, giant statue of him, chickens everywhere, food pile; T-Rex now has long blocky arms and hugs him; yacht STUPIDER8 still chained; creative mode is gone",
- "rule": "He never escapes. He has to survive with whatever the top comment gives him, even if it is terrible."
+ "state": "island saved and extended with block land; block mansion, giant statue of him, chickens everywhere, food pile; T-Rex now has long blocky arms and hugs him; yacht STUPIDER8 still chained; creative mode is gone; a power chicken (glowing purple, ate the last pebble) now lives on the island; War Crab fled crying",
+ "rule": "He never escapes. He has to survive with whatever the top comment gives him, even if it is terrible.",
+ "ip_rule": "Never draw real franchise characters or lookalikes; if the top comment names one, do the budget-knockoff bit with an original stand-in and censor-bar the names on the comment card."
 }

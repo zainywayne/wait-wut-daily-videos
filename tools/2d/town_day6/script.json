@@ -1,0 +1,76 @@
+{
+"voice": "blend",
+"speed": 1.2,
+"scenes": [
+{
+"shot": "d6_hook",
+"text": "Day six. Something is coming out of the sea.",
+"pause": 0.2
+},
+{
+"shot": "d6_card",
+"text": "Someone asked for the scariest warrior ever.",
+"pause": 0.35
+},
+{
+"shot": "d6_budget",
+"text": "But the island had zero budget.",
+"pause": 0.3
+},
+{
+"shot": "d6_reveal",
+"text": "So it got, the War Crab.",
+"pause": 0.5
+},
+{
+"shot": "d6_laugh",
+"text": "Everyone laughed.",
+"pause": 0.25
+},
+{
+"shot": "d6_pebble",
+"text": "Then it ate a glowing pebble.",
+"pause": 0.15
+},
+{
+"shot": "d6_grow",
+"text": "",
+"pause": 1.0
+},
+{
+"shot": "d6_rex",
+"text": "The T-Rex swung first,",
+"pause": 0.1
+},
+{
+"shot": "d6_miss",
+"text": "and got pinched.",
+"pause": 0.4
+},
+{
+"shot": "d6_chick",
+"text": "So the chickens attacked.",
+"pause": 0.15
+},
+{
+"shot": "d6_swarm",
+"text": "",
+"pause": 1.1
+},
+{
+"shot": "d6_win",
+"text": "The War Crab ran away crying.",
+"pause": 0.35
+},
+{
+"shot": "d6_twist",
+"text": "But one chicken ate the last pebble.",
+"pause": 0.7
+},
+{
+"shot": "d6_end",
+"text": "Day seven. Comment anything.",
+"pause": 0.9
+}
+]
+}
