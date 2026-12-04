@@ -9,3 +9,8 @@ SECRET TWIST (never say it until the finale):
 Clues planted in part 1: snapped cable trailing up into the dark; knocks always in threes, an hour apart; huge shadow passing over; a long low moan.
 Part 1 vote: 1 Knock back / 2 Turn on the outside lights / 3 Stay silent
 Snowed In part 1 was built (stored/snowed_in_part1.mp4) but dropped: too close to the island format.
+
+FORMAT CHANGE (Dec 4): from Part 2 on, The Deep is LOW-POLY 3D (three.js, tools/3d/deep2) matching the reference Zain sent (blocky flat-shaded characters, real 3D sets, Lilita One yellow/white outlined captions, no pill boxes). Bunker-style incremental builds: every part adds a permanent upgrade to the sub.
+Part 1 vote: 2 TURN ON THE OUTSIDE LIGHTS. Part 2 built: battery revived with body heat (cold kills batteries), wired to floodlights, aimed up, lights on. The snapped cable is pulled tight. A wall outside the window... blinks (huge amber eye).
+Part 2 vote (build next): 1 Robot grabber arm / 2 Radio from spare parts / 3 Airlock to go outside.
+Builds so far: air scrubber only (P1), floodlights + body-heat battery pack (P2).
