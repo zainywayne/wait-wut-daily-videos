@@ -34,3 +34,5 @@ Part 3 vote: 1 Turn the beacon on anyway / 2 Write: SHOW YOURSELF / 3 Swim out a
 Part 3 vote result: 3 SWIM OUT AND CHECK THE REEF.
 Part 4: float from bottle + driftwood, swim to the reef (razor coral all the way round), the wreck up close (red stripe, white star, faded name starting with "M" under barnacles), a dead beacon inside (his own, 20 years old). The tide turns, the current drags you into the coral, your leg is cut, blackout. You wake on the beach, leg wrapped in old sail cloth with a white star. A grey-haired man limps away into the jungle.
 Part 4 vote: 1 Chase after him / 2 Call out to him / 3 Go back to the wreck
+
+Part 4 vote result: 1 CHASE AFTER HIM (72%). Part 5 = FINALE (built Dec 3): chase into the jungle, his camp (20 years of tally marks, his own dead beacon, raft under fronds), he turns and says your name: your dad, lost at sea 20 years ago today. "I called for help once." Wreck name revealed: MARIA, your mom's name, same as your boat. The reef took her; any boat answering your beacon dies too. He built a raft for 20 years; you both sail home at sunset. THE END + "new series tomorrow, follow".

@@ -1,0 +1,71 @@
+{
+"voice": "am_michael",
+"speed": 1.25,
+"scenes": [
+{
+"shot": "x_hook",
+"text": "Final part. You chase the man who switches off your beacon.",
+"pause": 0.15
+},
+{
+"shot": "x_chase",
+"text": "Into the jungle.",
+"pause": 0.1
+},
+{
+"shot": "x_camp",
+"text": "To his camp.",
+"pause": 0.25
+},
+{
+"shot": "x_tally",
+"text": "Twenty years of tally marks.",
+"pause": 0.15
+},
+{
+"shot": "x_beacon",
+"text": "His own beacon. Switched off.",
+"pause": 0.25
+},
+{
+"shot": "x_turn",
+"text": "He turns around, and says your name.",
+"pause": 0.5
+},
+{
+"shot": "x_dad",
+"text": "It's your dad. Lost at sea, twenty years ago today.",
+"pause": 0.5
+},
+{
+"shot": "x_once",
+"text": "Why the beacon? He says, I called for help once.",
+"pause": 0.4
+},
+{
+"shot": "x_wreck",
+"text": "On the wreck, under the barnacles, a name.",
+"pause": 0.25
+},
+{
+"shot": "x_mom",
+"text": "Your mom's name. Same as your boat. She came to answer his call.",
+"pause": 0.4
+},
+{
+"shot": "x_why2",
+"text": "The reef took her. Any boat that answers your beacon dies too.",
+"pause": 0.35
+},
+{
+"shot": "x_raft",
+"text": "So he spent twenty years building a raft.",
+"pause": 0.25
+},
+{
+"shot": "x_home",
+"text": "And tonight, you both sail home.",
+"pause": 0.7
+}
+]
+}
