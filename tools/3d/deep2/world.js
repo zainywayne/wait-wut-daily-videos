@@ -1,7 +1,7 @@
 // THE DEEP part 2 (v2): bright, readable low-poly 3D. One scene: the sub interior + the ocean outside it.
 const canvas = document.getElementById('c');
 const R = new THREE.WebGLRenderer({ canvas, antialias: true });
-R.setPixelRatio(1); R.setSize(1080, 1920, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.setPixelRatio(1); R.setSize(1620, 2880, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25;
 const scene = new THREE.Scene();
 const bgT = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#3fa9d6'); gr.addColorStop(0.45, '#13679b'); gr.addColorStop(1, '#073a5e'); g.fillStyle = gr; g.fillRect(0, 0, 4, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
@@ -20,8 +20,8 @@ let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, lerp = (a, b, u) => a + (b - a) * u;
 const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const ease = x => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
-function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData = { c, g: c.getContext('2d'), draw }; return t; }
-function redraw(t, ...a) { const { c, g, draw } = t.userData; g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height, ...a); t.needsUpdate = true; }
+function canvasTex(w, h, draw, S = 3) { const c = document.createElement('canvas'); c.width = w * S; c.height = h * S; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.userData = { c, g: c.getContext('2d'), draw, S, w, h }; return t; }
+function redraw(t, ...a) { const { c, g, draw, S, w, h } = t.userData; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(S, 0, 0, S, 0, 0); draw(g, w, h, ...a); t.needsUpdate = true; }
 
 // ================= low-poly character =================
 function makeGuy(o = {}) { const SK = M(o.skin || 0xf0b98e, { roughness: 0.7 }), SH = M(o.shirt || 0x2f78d6), PA = M(o.pants || 0x283552), HA = M(o.hair || 0x3a2416), INK = B(0x111114);
@@ -48,7 +48,7 @@ const lerpPose = (a, b, u) => { const o = {}; for (const k of new Set([...Object
 
 // ================= seafloor + ocean =================
 const FLOOR_Y = -2.7;
-const floorT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#c9b48a'; g.fillRect(0, 0, w, h); for (let k = 0; k < 6000; k++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '120,100,70' : '235,220,180'},${0.15 + rnd() * 0.3})`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } }); redraw(floorT); floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(14, 14);
+const floorT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#c9b48a'; g.fillRect(0, 0, w, h); for (let k = 0; k < 6000; k++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '120,100,70' : '235,220,180'},${0.15 + rnd() * 0.3})`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } }, 1); redraw(floorT); floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(14, 14);
 const floorG = new THREE.PlaneGeometry(120, 120, 80, 80); floorG.rotateX(-Math.PI / 2); { const p = floorG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z); p.setY(i, Math.sin(x * 0.3) * 0.2 + Math.cos(z * 0.23) * 0.25 + (rnd() - 0.5) * 0.15 + (d > 16 ? (d - 16) * 0.22 : 0)); } floorG.computeVertexNormals(); }
 mesh(floorG, M(0xffffff, { map: floorT, roughness: 1 }), 0, FLOOR_Y, 0);
 const ROCKC = [0x6d7f8a, 0x7d8e96, 0x5d6f7a];

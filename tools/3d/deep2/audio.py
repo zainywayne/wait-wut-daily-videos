@@ -19,7 +19,7 @@ for sc in S["scenes"]:
     for w, l in zip(words, lens): wt.append([w, t + d * acc / tot]); acc += l
     segs.append({"shot": sc["shot"], "start": t, "dur": d + pause, "words": wt})
     parts += [a.astype(np.float32), np.zeros(int(pause * sr), np.float32)]; t += d + pause
-end = 1.6; total = t + end
+end = 1.2; total = t + end
 segs.append({"shot": "end", "start": t, "dur": end, "words": []})
 v = np.concatenate(parts); N = int(total * sr); voice = np.zeros(N); voice[:len(v)] = v
 # warmth + gentle compression + small room, so it sounds less synthetic

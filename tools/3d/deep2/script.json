@@ -1,61 +1,61 @@
 {
 "voice": "am_michael",
-"speed": 1.25,
+"speed": 1.42,
 "scenes": [
 {
 "shot": "h",
 "text": "You chose the lights. One problem. The battery's almost dead.",
-"pause": 0.2
+"pause": 0.1
 },
 {
 "shot": "cold",
 "text": "Down here, it's four degrees. And cold kills batteries.",
-"pause": 0.15
+"pause": 0.08
 },
 {
 "shot": "warm",
 "text": "So you rip it out, and strap it to your chest. Your body heat brings it back.",
-"pause": 0.25
+"pause": 0.12
 },
 {
 "shot": "wire",
 "text": "Next, wire it straight to the floodlights. Nothing else.",
-"pause": 0.15
+"pause": 0.08
 },
 {
 "shot": "aim",
 "text": "And point them up. At whatever keeps knocking.",
-"pause": 0.3
+"pause": 0.15
 },
 {
 "shot": "count",
 "text": "Three. Two. One.",
-"pause": 0.2
+"pause": 0.1
 },
 {
 "shot": "on",
 "text": "",
-"pause": 1.1
+"pause": 0.7
 },
 {
 "shot": "cable",
 "text": "Your snapped cable isn't loose. It's pulled tight.",
-"pause": 0.2
+"pause": 0.1
 },
 {
 "shot": "wall",
 "text": "And right outside the window, there's a wall.",
-"pause": 0.5
+"pause": 0.3
 },
 {
 "shot": "blink",
 "text": "Then, the wall blinks.",
-"pause": 1.2
+"pause": 0.8
 },
 {
 "shot": "ask",
 "text": "What do we build next? Comment one, two or three.",
-"pause": 0.3
+"pause": 0.2
 }
 ]
 }
