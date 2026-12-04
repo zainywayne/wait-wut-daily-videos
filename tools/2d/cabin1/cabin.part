@@ -1,0 +1,130 @@
+// SNOWED IN, part 1: build the basics, footprints circle the cabin, a message in the frost.
+seed = 21;
+const G = 1150, CW = 280, WALL = 300, STOVE_X = -170, WIN_X = 150, WOOD_X = 225;
+const gY = x => G + Math.sin(x * 0.004) * 10 + Math.sin(x * 0.011) * 4;
+const PINES = [[-980, 1.3], [-760, 1.0], [-600, 1.2], [-430, 0.8], [520, 0.9], [700, 1.25], [900, 1.0], [1120, 1.35], [1300, 0.9]];
+const STARS = Array.from({ length: 80 }, () => [rnd() * W, rnd() * 900, rnd() * 2 + 1]);
+const FLAKES = Array.from({ length: 160 }, () => [rnd(), rnd(), rnd() * 3 + 2, rnd()]);
+const ORDER = ['s_hook', 's_snow', 's_dig', 's_wood', 's_water', 's_seal', 's_night', 's_morning', 's_prints', 's_frost', 's_msg', 's_ask', 'end'];
+function pine(x, s, night) { const by = gY(x); X.fillStyle = night ? '#3a2a20' : '#5a3e2a'; X.fillRect(x - 10 * s, by - 50 * s, 20 * s, 50 * s); for (let k = 0; k < 4; k++) { const w = (130 - k * 26) * s, y0 = by - (40 + k * 70) * s; X.fillStyle = night ? '#10261c' : '#2f5d45'; X.beginPath(); X.moveTo(x - w, y0); X.lineTo(x, y0 - 120 * s); X.lineTo(x + w, y0); X.fill(); X.fillStyle = night ? '#9aa6c0' : '#f4f8fc'; X.beginPath(); X.moveTo(x - w * 0.55, y0 - 55 * s); X.lineTo(x, y0 - 120 * s); X.lineTo(x + w * 0.55, y0 - 55 * s); X.quadraticCurveTo(x, y0 - 70 * s, x - w * 0.55, y0 - 55 * s); X.fill(); } }
+function beanie(x, y, s) { X.fillStyle = '#c94a3a'; X.beginPath(); X.arc(x, y - 104 * s, 27 * s, Math.PI, 0); X.fill(); X.fillRect(x - 28 * s, y - 108 * s, 56 * s, 9 * s); X.fillStyle = '#f2ede4'; X.beginPath(); X.arc(x, y - 134 * s, 8 * s, 0, 7); X.fill(); }
+function you(x, y, s, pose, t, a = 1) { person(x, y, s, pose, t, a, '#2f6fb0'); X.globalAlpha = a; beanie(x, y, s); X.globalAlpha = 1; }
+// the cabin. cut = how much of the front wall is cut away (to see inside). snow = drift height on walls. door = snow blocking the door
+function cabin(t, o) { const night = o.night, cut = o.cut || 0;
+  // back wall + interior
+  if (cut > 0) { X.fillStyle = night ? '#24170e' : '#5e3e24'; X.fillRect(-CW, G - WALL, CW * 2, WALL); X.strokeStyle = 'rgba(0,0,0,.18)'; X.lineWidth = 3; for (let y = G - WALL + 30; y < G; y += 30) { X.beginPath(); X.moveTo(-CW, y); X.lineTo(CW, y); X.stroke(); }
+    X.fillStyle = night ? '#1e140c' : '#5e4028'; X.fillRect(-CW, G - 14, CW * 2, 14);
+    // window on the back wall (same window, seen from inside)
+    X.fillStyle = night ? '#0c1428' : '#cfe0ef'; X.fillRect(WIN_X - 55, G - 235, 110, 110); X.strokeStyle = '#4a3020'; X.lineWidth = 8; X.strokeRect(WIN_X - 55, G - 235, 110, 110); X.beginPath(); X.moveTo(WIN_X, G - 235); X.lineTo(WIN_X, G - 125); X.moveTo(WIN_X - 55, G - 180); X.lineTo(WIN_X + 55, G - 180); X.stroke();
+    if (o.blanket > 0) { X.fillStyle = '#8a3a4a'; X.fillRect(WIN_X - 70, G - 250, 140, 150 * o.blanket); X.fillStyle = 'rgba(255,255,255,.15)'; for (let k = 0; k < 4; k++) X.fillRect(WIN_X - 60 + k * 36, G - 250, 6, 150 * o.blanket); }
+    // stove + pipe
+    X.fillStyle = '#2a2a2e'; X.fillRect(STOVE_X - 55, G - 110, 110, 96); X.fillRect(STOVE_X - 14, G - WALL, 28, 190); const fire = o.fire == null ? 1 : o.fire;
+    X.fillStyle = '#120c08'; X.fillRect(STOVE_X - 34, G - 84, 68, 50); if (fire > 0) { for (const [dx, hh, col] of [[0, 30, o.blue ? '#6a8aff' : '#ff7a2a'], [-10, 20, '#ffb030'], [10, 18, '#ffd860']]) { const fl = hh * fire * (0.8 + 0.2 * Math.sin(t * 13 + dx)); X.fillStyle = col; X.beginPath(); X.moveTo(STOVE_X + dx - 12, G - 36); X.quadraticCurveTo(STOVE_X + dx, G - 36 - fl * 1.4, STOVE_X + dx + 12, G - 36); X.fill(); }
+      const g = X.createRadialGradient(STOVE_X, G - 60, 10, STOVE_X, G - 60, 320 * fire); g.addColorStop(0, `rgba(255,160,70,${0.35 * fire})`); g.addColorStop(1, 'rgba(255,160,70,0)'); X.fillStyle = g; X.fillRect(-CW, G - WALL, CW * 2, WALL); }
+    // pot of snow -> water
+    if (o.pot > 0) { const p = o.pot; X.fillStyle = '#8a9099'; X.fillRect(STOVE_X - 30, G - 140, 60, 30); X.fillStyle = p < 0.5 ? '#f4f8fc' : '#5fb6e6'; X.fillRect(STOVE_X - 26, G - 140 - (p < 0.5 ? 22 * (1 - p) : 0), 52, p < 0.5 ? 22 * (1 - p) + 6 : 6); if (p > 0.4) for (let q = 0; q < 4; q++) { const ph = (t * 0.7 + q / 4) % 1; X.fillStyle = `rgba(255,255,255,${0.5 * (1 - ph)})`; X.beginPath(); X.arc(STOVE_X - 15 + q * 10, G - 150 - ph * 80, 8 + ph * 10, 0, 7); X.fill(); } }
+    // firewood stack
+    const wn = o.wood || 0; for (let q = 0; q < 12 * wn; q++) { const r = Math.floor(q / 4), c = q % 4; const p = cl(12 * wn - q); X.save(); X.translate(WOOD_X - 30 + c * 20 + (r % 2) * 10, G - 24 - r * 20); X.scale(p, p); X.fillStyle = '#8a5a34'; X.beginPath(); X.arc(0, 0, 10, 0, 7); X.fill(); X.fillStyle = '#d9a86a'; X.beginPath(); X.arc(0, 0, 6, 0, 7); X.fill(); X.restore(); }
+    // floor + cut log ends so it reads as inside
+    X.fillStyle = night ? '#2a1a0e' : '#6a4626'; X.fillRect(-CW - 14, G - 14, CW * 2 + 28, 70); X.strokeStyle = 'rgba(0,0,0,.25)'; X.lineWidth = 3; for (let y = G + 4; y < G + 56; y += 16) { X.beginPath(); X.moveTo(-CW - 14, y); X.lineTo(CW + 14, y); X.stroke(); }
+    for (const sx of [-CW - 14, CW - 14]) { X.fillStyle = night ? '#3a2616' : '#8a5e3a'; X.fillRect(sx, G - WALL, 28, WALL + 56); X.fillStyle = night ? '#4a321e' : '#c9a070'; for (let y = G - WALL + 15; y < G + 40; y += 30) { X.beginPath(); X.arc(sx + 14, y, 12, 0, 7); X.fill(); } }
+    // bed roll
+    X.fillStyle = '#4a6a8a'; X.beginPath(); X.roundRect(-60, G - 30, 150, 18, 8); X.fill(); }
+  // front wall (fades away for the cutaway)
+  if (cut < 1) { X.globalAlpha = 1 - cut; X.fillStyle = night ? '#3a2616' : '#8a5e3a'; X.fillRect(-CW, G - WALL, CW * 2, WALL); X.strokeStyle = night ? 'rgba(0,0,0,.35)' : 'rgba(60,35,15,.45)'; X.lineWidth = 4; for (let y = G - WALL + 30; y < G; y += 30) { X.beginPath(); X.moveTo(-CW - 12, y); X.lineTo(CW + 12, y); X.stroke(); }
+    X.fillStyle = night ? '#24160c' : '#5a3a20'; X.fillRect(-230, G - 220, 90, 220); X.fillStyle = '#c9a15a'; X.beginPath(); X.arc(-155, G - 110, 6, 0, 7); X.fill();
+    X.fillStyle = night ? (o.glow ? '#ffb060' : '#0c1428') : '#bcd4ea'; X.fillRect(WIN_X - 55, G - 235, 110, 110); X.strokeStyle = night ? '#24160c' : '#4a3020'; X.lineWidth = 8; X.strokeRect(WIN_X - 55, G - 235, 110, 110); X.beginPath(); X.moveTo(WIN_X, G - 235); X.lineTo(WIN_X, G - 125); X.moveTo(WIN_X - 55, G - 180); X.lineTo(WIN_X + 55, G - 180); X.stroke(); X.globalAlpha = 1; }
+  // roof + chimney pipe + snow on top
+  X.fillStyle = night ? '#24160c' : '#5a3a20'; X.beginPath(); X.moveTo(-CW - 50, G - WALL); X.lineTo(0, G - WALL - 170); X.lineTo(CW + 50, G - WALL); X.fill();
+  X.fillStyle = '#2a2a2e'; X.fillRect(STOVE_X - 14, G - WALL - 150, 28, 70);
+  X.fillStyle = night ? '#b8c2d8' : '#f4f8fc'; X.beginPath(); X.moveTo(-CW - 60, G - WALL + 6); X.lineTo(0, G - WALL - 196); X.lineTo(CW + 60, G - WALL + 6); X.lineTo(CW + 30, G - WALL - 6); X.lineTo(0, G - WALL - 172); X.lineTo(-CW - 30, G - WALL - 6); X.fill();
+  const cap = o.cap || 0; if (cap > 0) { X.beginPath(); X.ellipse(STOVE_X, G - WALL - 150, 30 + 10 * cap, 34 * cap, 0, Math.PI, 0); X.fill(); }
+  if (!cap && o.smoke !== false) for (let q = 0; q < 5; q++) { const ph = (t * 0.5 + q / 5) % 1; X.fillStyle = `rgba(220,225,235,${0.45 * (1 - ph)})`; X.beginPath(); X.arc(STOVE_X + Math.sin(ph * 5 + q) * 14 + ph * 40, G - WALL - 160 - ph * 180, 10 + ph * 26, 0, 7); X.fill(); }
+  // drifts against the walls + the door
+  X.fillStyle = night ? '#c8d0e2' : '#f4f8fc'; const sd = o.snow == null ? 1 : o.snow; X.beginPath(); X.moveTo(-CW - 140, G + 4); X.quadraticCurveTo(-CW - 20, G - 140 * sd, -CW + 40, G + 4); X.fill(); X.beginPath(); X.moveTo(CW - 40, G + 4); X.quadraticCurveTo(CW + 20, G - 150 * sd, CW + 160, G + 4); X.fill();
+  const dr = o.door == null ? 0 : o.door; if (dr > 0) { X.beginPath(); X.moveTo(-290, G + 4); X.quadraticCurveTo(-185, G - 260 * dr, -80, G + 4); X.fill(); } }
+// top-down view: the cabin, and a ring of footprints around it that stops at your window
+function aerial(t, prog, night, a, label) { if (a <= 0) return; X.save(); X.globalAlpha = a; X.fillStyle = night ? '#5a6688' : '#e9eff6'; X.fillRect(0, 0, W, H);
+  const sh = X.createRadialGradient(540, 960, 200, 540, 960, 900); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, night ? 'rgba(0,0,20,.55)' : 'rgba(120,140,170,.35)'); X.fillStyle = sh; X.fillRect(0, 0, W, H);
+  for (const [x, y, r] of [[140, 300, 90], [920, 260, 110], [160, 1640, 120], [940, 1660, 100], [80, 980, 80], [1000, 1000, 90], [300, 160, 70], [800, 1820, 80]]) { X.fillStyle = night ? '#16301f' : '#2f5d45'; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.fillStyle = night ? 'rgba(200,210,235,.6)' : 'rgba(255,255,255,.85)'; X.beginPath(); X.arc(x - r * 0.2, y - r * 0.2, r * 0.5, 0, 7); X.fill(); }
+  X.fillStyle = night ? '#2a1a10' : '#6a4a2c'; X.fillRect(360, 830, 360, 260); X.fillStyle = night ? '#aab4cc' : '#f4f8fc'; X.fillRect(372, 842, 336, 236); X.strokeStyle = night ? '#7a86a6' : '#c9d6e4'; X.lineWidth = 4; X.beginPath(); X.moveTo(372, 960); X.lineTo(708, 960); X.stroke();
+  X.fillStyle = '#2a2a2e'; X.fillRect(410, 870, 30, 30);
+  // window on the south wall
+  X.fillStyle = night ? (label ? '#ffb060' : '#ffb060') : '#8ab4d8'; X.fillRect(600, 1088, 70, 14);
+  // ring of footprints
+  const N = 30, A0 = Math.PI * 0.55; for (let q = 0; q < N * prog; q++) { const an = A0 + q / N * Math.PI * 2 * 0.93, side = q % 2 ? 1 : -1, rx = 330, ry = 260; const x = 540 + Math.cos(an) * rx + Math.cos(an) * side * 14, y = 960 + Math.sin(an) * ry + Math.sin(an) * side * 14; X.save(); X.translate(x, y); X.rotate(an + Math.PI / 2 + Math.PI); X.fillStyle = night ? 'rgba(20,24,50,.8)' : 'rgba(90,100,130,.75)'; X.beginPath(); X.ellipse(0, 0, 11, 20, 0, 0, 7); X.fill(); X.fillStyle = night ? 'rgba(10,12,30,.6)' : 'rgba(60,70,100,.5)'; for (let k = 0; k < 3; k++) X.fillRect(-8, -12 + k * 9, 16, 3); X.restore(); }
+  // then they turn in, and stop right at your window
+  if (prog >= 1) { const e = cl((prog - 1) * 1); } if (prog > 0.98) { for (const [x, y, r] of [[640, 1215, 0.3], [620, 1160, 0.2], [645, 1125, 0]]) { X.save(); X.translate(x, y); X.rotate(r); X.fillStyle = night ? 'rgba(20,24,50,.85)' : 'rgba(90,100,130,.8)'; X.beginPath(); X.ellipse(-12, 0, 11, 20, 0, 0, 7); X.ellipse(12, 6, 11, 20, 0, 0, 7); X.fill(); X.restore(); } }
+  if (label > 0) { X.globalAlpha = a * label; X.strokeStyle = '#ffd23f'; X.lineWidth = 5; X.beginPath(); X.moveTo(635, 1100); X.lineTo(760, 1330); X.stroke(); X.fillStyle = '#ffd23f'; X.beginPath(); X.roundRect(620, 1320, 300, 76, 20); X.fill(); X.fillStyle = '#10141c'; X.font = '38px P'; X.textAlign = 'center'; X.fillText('YOUR WINDOW', 770, 1372); }
+  X.restore(); }
+// the window from inside: frost, and a message written from the OUTSIDE (so it reads backwards)
+function frostWindow(t, write, flip, a) { if (a <= 0) return; X.save(); X.globalAlpha = a; X.fillStyle = '#1a120c'; X.fillRect(0, 0, W, H); X.fillStyle = '#4a3020'; X.fillRect(90, 420, 900, 1000); const g = X.createRadialGradient(540, 920, 100, 540, 920, 560); g.addColorStop(0, '#c4d6e6'); g.addColorStop(1, '#eef4fa'); X.fillStyle = g; X.fillRect(130, 460, 820, 920);
+  X.strokeStyle = 'rgba(255,255,255,.75)'; X.lineWidth = 2; for (let q = 0; q < 40; q++) { const x = 130 + ((q * 211) % 820), y = 460 + ((q * 137) % 920), r = 20 + (q % 5) * 14; for (let k = 0; k < 6; k++) { const an = k / 6 * 7 + q; X.beginPath(); X.moveTo(x, y); X.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r); X.stroke(); } }
+  X.fillStyle = '#4a3020'; X.fillRect(520, 460, 40, 920); X.fillRect(130, 900, 820, 40);
+  // the message
+  const msg = 'STAY AWAKE'; X.save(); X.translate(540, 900); const sx = lerp(-1, 1, sm(flip)); X.scale(Math.abs(sx) < 0.02 ? 0.02 : sx, 1); X.font = '150px P'; X.textAlign = 'center'; const words = ['STAY', 'AWAKE']; words.forEach((wd, i) => { const n = Math.floor(cl(write * 2 - i) * wd.length); const s = wd.slice(0, n); X.fillStyle = flip > 0.5 ? '#b81d1d' : 'rgba(40,60,90,.75)'; X.fillText(s.padEnd(wd.length, ' '), 0, -40 + i * 170); }); X.restore();
+  X.restore(); }
+window.frame = (t) => {
+  if (!T) return; const sh = shotAt(t), u = sh.u, n = sh.name, at = m => n === m;
+  const night = at('s_hook') || at('s_night') ? 1 : 0;
+  let cx = 0, cy = 900, cs = 1.25;
+  if (at('s_snow')) { cx = lerp(0, 60, u); cy = lerp(950, 860, sm(u)); cs = lerp(1.6, 1.0, sm(u)); }
+  if (at('s_dig')) { cx = -200; cy = 1010; cs = 2.0; }
+  if (at('s_wood') || at('s_water') || at('s_seal')) { cx = at('s_water') ? STOVE_X + 60 : at('s_seal') ? WIN_X - 20 : WOOD_X - 120; cy = G - 150; cs = 2.1; }
+  if (at('s_night')) { cx = lerp(-40, -110, u); cy = G - 140; cs = lerp(1.6, 2.0, sm(u)); }
+  if (at('s_morning')) { cx = -120; cy = 1000; cs = 1.6; }
+  if (window._last !== n) { window._c = null; window._last = n; }
+  window._c = window._c || { x: cx, y: cy, s: cs }; const c = window._c; c.x += (cx - c.x) * 0.1; c.y += (cy - c.y) * 0.1; c.s += (cs - c.s) * 0.1;
+  // sky
+  const sg = X.createLinearGradient(0, 0, 0, H); if (night) { sg.addColorStop(0, '#060a1c'); sg.addColorStop(1, '#1c2440'); } else { sg.addColorStop(0, '#9fb4cc'); sg.addColorStop(1, '#dfe8f1'); } X.fillStyle = sg; X.fillRect(0, 0, W, H);
+  if (night) for (const [x, y, r] of STARS) { X.globalAlpha = 0.5 + 0.5 * Math.sin(t * 2 + x); X.fillStyle = '#fff'; X.fillRect(x, y, r, r); } X.globalAlpha = 1;
+  X.save(); X.translate(540, 960); X.scale(c.s, c.s); X.translate(-c.x, -c.y);
+  // far mountains
+  X.fillStyle = night ? '#141a32' : '#b4c4d6'; X.beginPath(); X.moveTo(-2000, G - 100); for (let x = -2000; x <= 2000; x += 100) X.lineTo(x, G - 260 - Math.abs(Math.sin(x * 0.0021)) * 260); X.lineTo(2000, G); X.lineTo(-2000, G); X.fill();
+  for (const [x, s] of PINES) pine(x, s, night);
+  // ground
+  X.fillStyle = night ? '#aab4cc' : '#eef3f8'; X.beginPath(); X.moveTo(-2400, 3000); for (let x = -2400; x <= 2400; x += 30) X.lineTo(x, gY(x)); X.lineTo(2400, 3000); X.fill();
+  // cabin state by shot
+  const k = ORDER.indexOf(n), from = m => k >= ORDER.indexOf(m);
+  const cut = at('s_wood') || at('s_water') || at('s_seal') || at('s_night') ? 1 : 0;
+  cabin(t, { night, cut, door: at('s_snow') ? 1 : at('s_dig') ? 1 - sm(u / 0.8) * 0.85 : 0.15, wood: at('s_wood') ? sm(u / 0.8) : from('s_water') ? 1 : 0, pot: at('s_water') ? sm((u - 0.15) / 0.6) : 0, blanket: at('s_seal') ? sm((u - 0.1) / 0.4) : at('s_night') ? 1 : 0, fire: at('s_night') ? lerp(1, 0.35, sm(u)) : 1, blue: at('s_night') && u > 0.5, cap: at('s_night') ? sm(u / 0.7) : at('s_morning') ? 1 : 0, glow: at('s_hook'), smoke: !at('s_hook') });
+  // you
+  if (at('s_snow')) you(-100, gY(-100), 1.15, 'breath', t);
+  if (at('s_dig')) { you(-60, gY(-60), 1.15, 'dig', t); for (let q = 0; q < 5; q++) { const ph = (t * 1.6 + q / 5) % 1; X.fillStyle = `rgba(255,255,255,${1 - ph})`; X.beginPath(); X.arc(-150 + ph * 220, G - 80 - Math.sin(ph * Math.PI) * 160, 12, 0, 7); X.fill(); } }
+  if (at('s_wood')) you(lerp(-40, 120, sm(u)), G - 14, 1.0, 'stand', t);
+  if (at('s_water')) you(STOVE_X + 140, G - 14, 1.0, 'stand', t);
+  if (at('s_seal')) you(WIN_X - 140, G - 14, 1.0, 'hands', t);
+  if (at('s_night')) { X.save(); X.translate(10, G - 34); X.rotate(-Math.PI / 2); person(0, 0, 0.95, 'stand', 0, 1, '#2f6fb0'); X.restore(); for (let q = 0; q < 3; q++) { const ph = (t * 0.5 + q / 3) % 1; txt('z', 40 + ph * 30, G - 110 - ph * 80, 30 + q * 6, '#cfd8ff', 'center', (1 - ph) * sm(u / 0.3)); } X.globalAlpha = 1; }
+  if (at('s_morning')) { you(-185, gY(-185), 1.15, 'breath', t); for (let q = 0; q < 8; q++) { const x = -20 + q * 70; X.fillStyle = 'rgba(90,100,130,.55)'; X.beginPath(); X.ellipse(x, G + 40 + (q % 2) * 18, 26, 10, 0, 0, 7); X.fill(); } }
+  X.restore();
+  // falling snow
+  const heavy = at('s_snow') || at('s_night') || at('s_hook') ? 1.6 : 1; for (const [fx, fy, r, ph] of FLAKES) { const x = (fx * W + Math.sin(t + ph * 6) * 40 + t * 30 * heavy) % W, y = (fy * H + t * (140 + r * 40) * heavy) % H; X.fillStyle = 'rgba(255,255,255,.85)'; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); }
+  // aerial shots
+  if (at('s_hook')) { aerial(t, lerp(0.4, 1, cl(t / 2.2)), 1, 1, 0); const e = cl((t - 2.3) / 0.4); if (e > 0) { X.save(); X.globalAlpha = e; X.shadowColor = '#000'; X.shadowBlur = 30; X.fillStyle = '#0a0a12'; X.beginPath(); X.ellipse(640, 1150, 46, 34, 0, 0, 7); X.fill(); X.beginPath(); X.arc(640, 1146, 26, 0, 7); X.fill(); X.restore(); } }
+  if (at('s_prints')) aerial(t, Math.min(1, sm(u / 0.6) * 1.02), 0, sm(u / 0.1), sm((u - 0.7) / 0.1));
+  // frost window
+  if (at('s_frost')) frostWindow(t, sm((u - 0.15) / 0.7), 0, 1);
+  if (at('s_msg')) { frostWindow(t, 1, sm((u - 0.25) / 0.3), 1); if (u > 0.55) { const a = 0.35 * (1 - sm((u - 0.55) / 0.3)); X.fillStyle = `rgba(200,0,0,${a})`; X.fillRect(0, 0, W, H); } }
+  // headache / sleepy blur at night
+  if (at('s_night')) { const a = sm((u - 0.3) / 0.5) * (0.25 + 0.1 * Math.sin(t * 3)); X.fillStyle = `rgba(10,10,20,${a})`; X.fillRect(0, 0, W, H); }
+  // vignette
+  const vg = X.createRadialGradient(540, 960, 520, 540, 960, 1200); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  // labels
+  if (at('s_water') && u > 0.6) { const a = sm((u - 0.6) / 0.12); X.fillStyle = `rgba(0,0,0,${0.6 * a})`; X.beginPath(); X.roundRect(240, 1400, 600, 100, 26); X.fill(); txt('NEVER EAT SNOW', 540, 1468, 52, '#ffd23f', 'center', a); }
+  if (at('s_morning')) { const a = sm(u / 0.2); X.fillStyle = `rgba(0,0,0,${0.55 * a})`; X.beginPath(); X.roundRect(330, 1460, 420, 100, 26); X.fill(); txt('NEXT MORNING', 540, 1528, 46, '#fff', 'center', a); }
+  // hook text (frame 0)
+  if (t < 3.2) { const a = 1 - sm((t - 2.8) / 0.4), p = 1 + 0.05 * Math.sin(t * 6); X.save(); X.globalAlpha = a; X.translate(540, 1560); X.scale(p, p); X.fillStyle = '#d42d2d'; X.beginPath(); X.roundRect(-440, -50, 880, 96, 22); X.fill(); X.restore(); txt('THEY STOP AT YOUR WINDOW', 540, 1578, 52, '#fff', 'center', a);
+    X.save(); X.globalAlpha = a; X.fillStyle = '#ffd23f'; X.beginPath(); X.roundRect(240, 1650, 600, 90, 45); X.fill(); X.restore(); txt('NEW SERIES · PART 1', 540, 1710, 44, '#10141c', 'center', a); }
+  // choice screen
+  if (at('s_ask') || at('end')) { const a = at('s_ask') ? sm((u - 0.3) / 0.12) : 1; if (a > 0) { if (at('s_ask')) frostWindow(t, 1, 1, 1); X.fillStyle = `rgba(6,8,14,${0.86 * a})`; X.fillRect(0, 0, W, H);
+    txt('PART 2: YOU DECIDE', 540, 420, 70, '#ffd23f', 'center', a); txt('Someone circles your cabin.', 540, 505, 46, '#ffffff', 'center', a); txt('And they want you awake.', 540, 570, 46, '#ff6a5a', 'center', a);
+    const opts = [['1', 'Follow the footprints', '#6af0a8'], ['2', 'Stay up and watch', '#5ec3ff'], ['3', 'Board up the window', '#ff8a5e']];
+    opts.forEach(([nn, s2, col], i) => { const b = at('s_ask') ? back((u - 0.38 - i * 0.07) / 0.15) : 1; if (b <= 0) return; X.save(); X.translate(540, 790 + i * 240); X.scale(b, b); X.globalAlpha = a; X.fillStyle = 'rgba(255,255,255,.08)'; X.beginPath(); X.roundRect(-470, -95, 940, 190, 36); X.fill(); X.strokeStyle = col; X.lineWidth = 6; X.stroke();
+      X.fillStyle = col; X.beginPath(); X.arc(-370, 0, 62, 0, 7); X.fill(); txt(nn, -370, 26, 76, '#10141c'); txt(s2, -275, 18, 44, '#fff', 'left'); X.restore(); });
+    txt('Comment 1, 2 or 3', 540, 1560, 54, '#fff', 'center', a); txt('Top comment decides.', 540, 1640, 48, '#ffd23f', 'center', a); } }
+  // captions
+  const nocap = at('s_msg') || at('end') || (at('s_ask') && u > 0.3);
+  if (!nocap) { const seg = T.segs[sh.i]; let word = '', wt0 = 0; for (const [w, wt] of seg.words || []) if (t >= wt) { word = w; wt0 = wt; }
+    if (word) { const pop = 1 + 0.12 * Math.exp(-(t - wt0) * 12); X.save(); X.translate(540, 300); X.scale(pop, pop); txt(word.replace(/[.,?]/g, '').toUpperCase(), 0, 0, 100, /night|circles|window|snowed|alone|door|firewood|dry|water|never|heat|sleepy|headache|footprints|circle|frost|backwards|outside|decides/i.test(word) ? '#ffd23f' : '#ffffff'); X.restore(); } }
+};
+</script></body></html>

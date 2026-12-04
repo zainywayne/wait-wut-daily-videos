@@ -1,0 +1,66 @@
+{
+"voice": "am_michael",
+"speed": 1.28,
+"scenes": [
+{
+"shot": "s_hook",
+"text": "Every night, someone circles your cabin. And stops at your window.",
+"pause": 0.25
+},
+{
+"shot": "s_snow",
+"text": "You're snowed in. Alone.",
+"pause": 0.15
+},
+{
+"shot": "s_dig",
+"text": "Dig out the door, before the snow seals you in.",
+"pause": 0.1
+},
+{
+"shot": "s_wood",
+"text": "Firewood inside, so it stays dry.",
+"pause": 0.1
+},
+{
+"shot": "s_water",
+"text": "Melt snow for water. Eating it steals your body heat.",
+"pause": 0.15
+},
+{
+"shot": "s_seal",
+"text": "Blankets over the window.",
+"pause": 0.2
+},
+{
+"shot": "s_night",
+"text": "That night, you're weirdly sleepy. Headache. You pass out by the fire.",
+"pause": 0.35
+},
+{
+"shot": "s_morning",
+"text": "Next morning,",
+"pause": 0.1
+},
+{
+"shot": "s_prints",
+"text": "footprints. A circle around the whole cabin. Stopping at your window.",
+"pause": 0.35
+},
+{
+"shot": "s_frost",
+"text": "And in the frost, written backwards. From outside.",
+"pause": 0.3
+},
+{
+"shot": "s_msg",
+"text": "",
+"pause": 1.4
+},
+{
+"shot": "s_ask",
+"text": "Who's out there? Comment one, two or three.",
+"pause": 0.3
+}
+]
+}
