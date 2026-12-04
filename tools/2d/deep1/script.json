@@ -1,0 +1,66 @@
+{
+"voice": "am_michael",
+"speed": 1.25,
+"scenes": [
+{
+"shot": "k_hook",
+"text": "You're trapped on the ocean floor. And every hour, something knocks on the hull.",
+"pause": 0.2
+},
+{
+"shot": "k_dive",
+"text": "You were diving alone. Three hundred meters down.",
+"pause": 0.15
+},
+{
+"shot": "k_snap",
+"text": "Then the cable to the surface snapped.",
+"pause": 0.35
+},
+{
+"shot": "k_inside",
+"text": "Power, dead. Radio, dead. Oxygen, six hours.",
+"pause": 0.25
+},
+{
+"shot": "k_fix1",
+"text": "First, kill everything except the air scrubber.",
+"pause": 0.15
+},
+{
+"shot": "k_fix2",
+"text": "Then the leak. Seal it, before the pressure finds it.",
+"pause": 0.2
+},
+{
+"shot": "k_fix3",
+"text": "Last, a flare. So the surface can find you.",
+"pause": 0.3
+},
+{
+"shot": "k_wait",
+"text": "Then you wait. Breathing slow.",
+"pause": 0.3
+},
+{
+"shot": "k_knock",
+"text": "",
+"pause": 1.5
+},
+{
+"shot": "k_sonar",
+"text": "Three knocks. From outside. But sonar shows nothing out there.",
+"pause": 0.4
+},
+{
+"shot": "k_again",
+"text": "An hour later. Again.",
+"pause": 1.4
+},
+{
+"shot": "k_ask",
+"text": "What do you do? Comment one, two or three.",
+"pause": 0.3
+}
+]
+}
