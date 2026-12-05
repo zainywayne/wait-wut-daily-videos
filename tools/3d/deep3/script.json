@@ -1,0 +1,66 @@
+{
+"voice": "am_michael",
+"speed": 1.45,
+"scenes": [
+{
+"shot": "h",
+"text": "Three hours of air left. And a giant eye outside.",
+"pause": 0.15
+},
+{
+"shot": "q",
+"text": "You voted grabber arm. To push it away.",
+"pause": 0.15
+},
+{
+"shot": "b1",
+"text": "Rip the arm off your chair. Panel bolts for joints.",
+"pause": 0.1
+},
+{
+"shot": "b2",
+"text": "Pressure down here is thirty times the surface. One bad seal, and you're done.",
+"pause": 0.15
+},
+{
+"shot": "b3",
+"text": "So you seal the port with your last epoxy.",
+"pause": 0.15
+},
+{
+"shot": "push",
+"text": "Then you push it out. Straight at the eye.",
+"pause": 0.25
+},
+{
+"shot": "fake",
+"text": "But it doesn't fight back. The claw catches something.",
+"pause": 0.2
+},
+{
+"shot": "reveal",
+"text": "Your snapped cable. Wrapped around it, over and over.",
+"pause": 0.3
+},
+{
+"shot": "stuck",
+"text": "It's not hunting you. It's stuck to you.",
+"pause": 0.35
+},
+{
+"shot": "lift",
+"text": "Then, the sub lifts off the ground.",
+"pause": 0.6
+},
+{
+"shot": "swim",
+"text": "It's swimming. And you're coming with it.",
+"pause": 0.5
+},
+{
+"shot": "ask",
+"text": "What do you do? Comment one, two or three.",
+"pause": 0.2
+}
+]
+}

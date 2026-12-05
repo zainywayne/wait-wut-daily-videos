@@ -14,3 +14,9 @@ FORMAT CHANGE (Dec 4): from Part 2 on, The Deep is LOW-POLY 3D (three.js, tools/
 Part 1 vote: 2 TURN ON THE OUTSIDE LIGHTS. Part 2 built: battery revived with body heat (cold kills batteries), wired to floodlights, aimed up, lights on. The snapped cable is pulled tight. A wall outside the window... blinks (huge amber eye).
 Part 2 vote (build next): 1 Robot grabber arm / 2 Radio from spare parts / 3 Airlock to go outside.
 Builds so far: air scrubber only (P1), floodlights + body-heat battery pack (P2).
+
+STORYTELLING RULE (from Zain's reference, Dec 5): every part runs the dopamine loop, stacked (cascading loops):
+1) STAKES: character to root for + something at risk + urgency (air timer, the eye). 2) BIG QUESTION: give just enough context for a question to pop up. 3) HEAD FAKE: set up expectation A, snap to B. 4) RE-HOOK: deal the next question immediately; end on it.
+Part 2 vote: 1 ROBOT GRABBER ARM. Part 3 built (tools/3d/deep3): air 3 hours left; armrest ripped off chair + panel bolts = arm; pressure 31x surface; port sealed with epoxy; arm pushed at the eye -> HEAD FAKE: it doesn't fight; claw catches your snapped cable wrapped around it over and over. "It's not hunting you. It's stuck to you." RE-HOOK: the sub lifts off the seafloor; it's swimming and dragging you.
+Part 3 vote: 1 Cut the cable / 2 Strap in and ride it / 3 Launch a distress buoy.
+Permanent builds: air scrubber (P1), floodlight rack + chest battery (P2), robot grabber arm (P3).
