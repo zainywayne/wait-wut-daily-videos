@@ -22,3 +22,9 @@ Part 3 vote: 1 Cut the cable / 2 Strap in and ride it / 3 Launch a distress buoy
 Permanent builds: air scrubber (P1), floodlight rack + chest battery (P2), robot grabber arm (P3).
 
 Part 3 v2 (Dec 5): the full story loop. The diver is now named MAX. Stakes: his daughter's birthday is tomorrow (her drawing "HAPPY B-DAY / SEE YOU SAT!" is taped to the panel) + 3 hours of air + the eye. Two cascading loops: loop 1 = arm build -> head fake (it's stuck to him, not hunting) -> re-hook (when it moves, he moves: lift-off). Loop 2 = the cable is tied to his hatch (one hard pull rips it open) -> big Q: where is it taking him? -> head fake: depth meter DROPPING, it's taking him UP -> re-hook: first hatch bolt pops. The vote is read aloud slowly, options pop in one by one. ~58s.
+
+UNIVERSE (Dec 5): The Deep is now Series 2 of the Figment universe. Story bible (Claude Doc): https://claude.ai/artifact/5UuC2SDw9s3yuZiCvCLBbu
+Key canon: Max Miller = the bunker kid (age 8 in 2026); The Deep is 2048, Max 30, Mira turns 6. ABYSS-1 is his company's (Miller Deepworks) prototype; BARRY its software.
+Part 4 = THE SEAM: vote build (Arctype segment 5-6 s) -> whale dives into a violet wall of light -> depth negative, clock backwards, AIR LEFT climbs -> drifting objects (lighthouse lens, red shovel, VESPER-9 panel; 6-frame hidden hand on a white window) -> head fake "the sky?" -> ledge with a coral-crusted wreck: ABYSS-1 -> three knocks from inside. Vote: 1 Knock back / 2 Pry the wreck's hatch / 3 Follow the whale deeper.
+Part 5 = the voice ("Dad. Stay there. I'm coming."), old hand wearing Max's watch. Part 6 = Saturday finale; end card VESPER-9 crossing the dawn sky.
+Do NOT build Part 4 until Adam (Arctype) replies.
