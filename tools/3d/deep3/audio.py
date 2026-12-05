@@ -19,7 +19,7 @@ for sc in S["scenes"]:
     for w, l in zip(words, lens): wt.append([w, t + d * acc / tot]); acc += l
     segs.append({"shot": sc["shot"], "start": t, "dur": d + pause, "words": wt})
     parts += [a.astype(np.float32), np.zeros(int(pause * sr), np.float32)]; t += d + pause
-end = 1.2; total = t + end
+end = 2.2; total = t + end
 segs.append({"shot": "end", "start": t, "dur": end, "words": []})
 v = np.concatenate(parts); N = int(total * sr); voice = np.zeros(N); voice[:len(v)] = v
 # warmth + gentle compression + small room, so it sounds less synthetic
@@ -75,29 +75,38 @@ def moan(t0, d=2.6, amp=0.1):
     x = np.arange(n) / sr; f = 140 - 60 * x / d + 10 * np.sin(2 * np.pi * x * 1.3); ph = np.cumsum(f) / sr; mus[i0:i0 + n] += (np.sin(2 * np.pi * ph) + 0.4 * np.sin(4 * np.pi * ph)) * np.sin(np.pi * x / d) ** 2 * amp
 # underwater bed
 noise(0, total, 0.05, 220, lambda x: 0.7 + 0.3 * np.sin(2 * np.pi * x / 5.0))
-EV["h"] = 0.0; beep(0.15, 3, 0.035, 660); moan(0.6, 2.4, 0.07)
+EV["h"] = 0.0; beep(0.15, 3, 0.035, 660)
+EV["why"] = T_["why"]; EV["eye"] = T_["eye"]; moan(EV["eye"] + 0.3, 2.4, 0.08)
 EV["q"] = T_["q"]
-EV["b1"] = T_["b1"]; EV["rip"] = wt("b1", "rip"); EV["bolts"] = wt("b1", "bolts"); noise(EV["rip"], 0.4, 0.22, 3, lambda x: np.exp(-x * 8))
-for q in range(3): note(EV["bolts"] + 0.15 + q * 0.16, 1500 + q * 200, 0.05, 40, 0.06)
-EV["b2"] = T_["b2"]; EV["thirty"] = wt("b2", "thirty"); EV["cuts"] = wt("b2", "done"); creak(EV["b2"] + 0.2, 1.6, 0.06); noise(EV["cuts"], 0.6, 0.15, 1, lambda x: np.sin(np.pi * x / 0.6))
-EV["b3"] = T_["b3"]; EV["seal"] = wt("b3", "seal"); noise(EV["seal"] + 0.1, 0.9, 0.08, 2, lambda x: np.sin(np.pi * x / 0.9))
-EV["push"] = T_["push"]; EV["pushw"] = wt("push", "push"); EV["eyew"] = wt("push", "eye")
+EV["b1"] = T_["b1"]; EV["rip"] = wt("b1", "rips"); noise(EV["rip"] + 0.1, 0.4, 0.22, 3, lambda x: np.exp(-x * 8))
+EV["b2"] = T_["b2"]; EV["bolts"] = wt("b2", "spare")
+for q in range(4): note(EV["bolts"] + 0.1 + q * 0.18, 1500 + q * 200, 0.05, 40, 0.06)
+EV["b3"] = T_["b3"]; EV["punch"] = wt("b3", "punches"); creak(EV["b3"] + 0.2, 1.6, 0.06); noise(EV["punch"], 0.6, 0.15, 1, lambda x: np.sin(np.pi * x / 0.6))
+EV["b4"] = T_["b4"]; EV["seal"] = wt("b4", "seals"); noise(EV["seal"] + 0.1, 0.9, 0.08, 2, lambda x: np.sin(np.pi * x / 0.9))
+EV["push"] = T_["push"]; EV["pushw"] = wt("push", "pushes")
 for q in range(6): note(EV["pushw"] + q * 0.09, 200 + q * 40, 0.05, 20, 0.08)
-EV["fake"] = T_["fake"]; EV["claw"] = wt("fake", "claw"); EV["catches"] = wt("fake", "catches"); knock(EV["catches"] + 0.1, 0.3)
-EV["reveal"] = T_["reveal"]; EV["cable"] = wt("reveal", "cable")
-for f in (110.0, 130.8, 164.8): note(EV["cable"], f, 0.04, 0.9, 2.2)
-EV["stuck"] = T_["stuck"]; EV["stuckw"] = wt("stuck", "stuck"); moan(EV["stuck"] + 0.2, 2.6, 0.1)
-EV["lift"] = T_["lift"]; EV["lifts"] = wt("lift", "lifts")
-i0 = int(EV["lifts"] * sr); n = int(2.2 * sr); x = np.arange(n) / sr; mus[i0:i0 + n] += np.sin(2 * np.pi * (36 + 40 * np.exp(-x * 4)) * x) * np.exp(-x * 1.2) * 0.5 + np.random.default_rng(3).standard_normal(n) * np.exp(-x * 2) * 0.12
-creak(EV["lifts"] + 0.1, 1.8, 0.08)
-EV["swim"] = T_["swim"]; bubbles(EV["swim"], 2.0, 0.05)
-for f in (220.0, 233.1, 311.1): note(T_["swim"] + 0.1, f, 0.04, 0.8, 3)
-EV["ask"] = T_["ask"]
-# score: pulse; drops out for the head fake; swells on the lift
-for t0 in np.arange(0.05, EV["fake"], 0.45): note(t0, 41.2 if int(t0 / 0.45) % 4 else 55.0, 0.06, 5, 0.5)
+EV["fake"] = T_["fake"]; EV["catches"] = wt("fake", "catches"); knock(EV["catches"] + 0.1, 0.3)
+EV["reveal"] = T_["reveal"]
+for f in (110.0, 130.8, 164.8): note(EV["reveal"] + 0.2, f, 0.04, 0.9, 2.2)
+EV["stuck"] = T_["stuck"]; moan(EV["stuck"] + 0.3, 2.6, 0.1)
+EV["means"] = T_["means"]; EV["lift"] = T_["lift"]
+i0 = int(EV["lift"] * sr); n = int(2.2 * sr); x = np.arange(n) / sr; mus[i0:i0 + n] += np.sin(2 * np.pi * (36 + 40 * np.exp(-x * 4)) * x) * np.exp(-x * 1.2) * 0.55 + np.random.default_rng(3).standard_normal(n) * np.exp(-x * 2) * 0.12
+creak(EV["lift"] + 0.1, 1.8, 0.08)
+EV["hatch"] = T_["hatch"]; creak(EV["hatch"] + 0.4, 2.0, 0.07)
+EV["where"] = T_["where"]; bubbles(EV["where"], 2.0, 0.04)
+EV["depth"] = T_["depth"]; EV["down"] = wt("depth", "dropping")
+for q in range(6): note(EV["down"] + q * 0.35, 880, 0.03, 30, 0.1)
+EV["up"] = T_["up"]
+for f in (220.0, 277.2, 329.6): note(EV["up"] + 0.2, f, 0.04, 0.9, 2.4)
+EV["pop"] = T_["pop"]; EV["pops"] = wt("pop", "pops") + 0.15; knock(EV["pops"], 0.6); noise(EV["pops"], 1.2, 0.2, 1, lambda x: np.exp(-x * 2))
+EV["ask"] = T_["ask"]; EV["o1"] = wt("ask", "one"); EV["o2"] = wt("ask", "two"); EV["o3"] = wt("ask", "three")
+for k in ("o1", "o2", "o3"): note(EV[k], 880, 0.06, 12, 0.25)
+# score: tense pulse in loop 1, drops at the head fake, rises in loop 2, hit on the pop
+for t0 in np.arange(0.05, EV["fake"], 0.5): note(t0, 41.2 if int(t0 / 0.5) % 4 else 55.0, 0.05, 5, 0.5)
 pad = [(110.0, 130.8, 164.8), (98.0, 116.5, 146.8)]
-for k_, t0 in enumerate(np.arange(0.0, EV["fake"] - 0.3, 1.8)): [note(t0, f, 0.02, 0.7, 2.0) for f in pad[k_ % 2]]
-for t0 in np.arange(EV["lift"], total - 1.0, 0.3): note(t0, 55.0 if int(t0 / 0.3) % 2 else 82.4, 0.06, 6, 0.3)
+for k_, t0 in enumerate(np.arange(0.0, EV["fake"] - 0.3, 2.0)): [note(t0, f, 0.018, 0.7, 2.2) for f in pad[k_ % 2]]
+for t0 in np.arange(EV["lift"], EV["pop"], 0.34): note(t0, 55.0 if int(t0 / 0.34) % 2 else 82.4, 0.05, 6, 0.3)
+i0 = int(EV["ask"] * sr); n = int((total - EV["ask"]) * sr); xx = np.arange(n) / sr; mus[i0:i0 + n] += np.sin(2 * np.pi * 46 * xx) * np.minimum(1, xx) * 0.08
 mus[int((total - 1.0) * sr):] *= np.linspace(1, 0, N - int((total - 1.0) * sr))
 mix = voice + mus; mix *= np.minimum(1, (total - tt) / 0.08); mix /= max(1, np.abs(mix).max() / 0.95)
 sf.write("audio.wav", mix.astype(np.float32), sr)

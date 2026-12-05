@@ -1,66 +1,106 @@
 {
 "voice": "am_michael",
-"speed": 1.45,
+"speed": 1.3,
 "scenes": [
 {
 "shot": "h",
-"text": "Three hours of air left. And a giant eye outside.",
-"pause": 0.15
+"text": "This is Max. Three hundred meters down. Three hours of air.",
+"pause": 0.21
+},
+{
+"shot": "why",
+"text": "Tomorrow is his daughter's birthday. He promised he'd be there.",
+"pause": 0.28
+},
+{
+"shot": "eye",
+"text": "But something is outside his window.",
+"pause": 0.28
 },
 {
 "shot": "q",
-"text": "You voted grabber arm. To push it away.",
-"pause": 0.15
+"text": "You voted grabber arm. But can a chair and some bolts push back something that big?",
+"pause": 0.24
 },
 {
 "shot": "b1",
-"text": "Rip the arm off your chair. Panel bolts for joints.",
-"pause": 0.1
+"text": "He rips the armrest off his chair.",
+"pause": 0.14
 },
 {
 "shot": "b2",
-"text": "Pressure down here is thirty times the surface. One bad seal, and you're done.",
-"pause": 0.15
+"text": "Plus a spare motor, so it can grab.",
+"pause": 0.17
 },
 {
 "shot": "b3",
-"text": "So you seal the port with your last epoxy.",
-"pause": 0.15
+"text": "The pressure here is thirty times the surface. One bad seal, and the ocean punches through.",
+"pause": 0.21
+},
+{
+"shot": "b4",
+"text": "So he seals the port with his last epoxy.",
+"pause": 0.21
 },
 {
 "shot": "push",
-"text": "Then you push it out. Straight at the eye.",
-"pause": 0.25
+"text": "Then he pushes it out. Straight at the eye.",
+"pause": 0.28
 },
 {
 "shot": "fake",
 "text": "But it doesn't fight back. The claw catches something.",
-"pause": 0.2
+"pause": 0.21
 },
 {
 "shot": "reveal",
-"text": "Your snapped cable. Wrapped around it, over and over.",
-"pause": 0.3
+"text": "His snapped cable. Wrapped around it, over and over.",
+"pause": 0.28
 },
 {
 "shot": "stuck",
-"text": "It's not hunting you. It's stuck to you.",
-"pause": 0.35
+"text": "It isn't hunting him. It's stuck to him.",
+"pause": 0.24
+},
+{
+"shot": "means",
+"text": "Which means, when it moves,",
+"pause": 0.24
 },
 {
 "shot": "lift",
-"text": "Then, the sub lifts off the ground.",
-"pause": 0.6
+"text": "he moves.",
+"pause": 0.56
 },
 {
-"shot": "swim",
-"text": "It's swimming. And you're coming with it.",
-"pause": 0.5
+"shot": "hatch",
+"text": "And the cable is tied to his hatch. One hard pull, and it rips open.",
+"pause": 0.24
+},
+{
+"shot": "where",
+"text": "So where is it taking him?",
+"pause": 0.21
+},
+{
+"shot": "depth",
+"text": "He expects to go deeper. But the depth meter is dropping.",
+"pause": 0.21
+},
+{
+"shot": "up",
+"text": "It's not dragging him deeper. It's taking him up.",
+"pause": 0.28
+},
+{
+"shot": "pop",
+"text": "Then, the first bolt on the hatch pops.",
+"pause": 0.42
 },
 {
 "shot": "ask",
-"text": "What do you do? Comment one, two or three.",
-"pause": 0.2
+"text": "What should Max do? One, cut the cable. Two, strap in and ride it. Three, launch a distress buoy.",
+"pause": 0.21
 }
 ]
 }

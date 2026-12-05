@@ -200,61 +200,91 @@ const WRAPS = grp(0, 0, 0, WALLG); for (let k = 0; k < 6; k++) { const pts = [];
 // cable from the hatch now runs forward to the wall
 const cable3 = (t) => new THREE.CatmullRomCurve3([new THREE.Vector3(0, 2.35, 1.3), new THREE.Vector3(0.05, 3.3, 0.2), new THREE.Vector3(0.1 + Math.sin(t * 30) * 0.02, 3.8, -2.0), new THREE.Vector3(0.2, 3.9, -4.5), new THREE.Vector3(0.3, 3.7 - 0, -5.8)]);
 // sand cloud for the lift-off
-const DUST = []; for (let k = 0; k < 26; k++) { const d = mesh(new THREE.IcosahedronGeometry(0.5, 0), new THREE.MeshStandardMaterial({ color: 0xd8c8a0, transparent: true, opacity: 0, flatShading: true, depthWrite: false }), 0, 0, 0); d.castShadow = false; DUST.push([d, rnd() * 7, 0.6 + rnd()]); }
+const DUST = []; for (let k = 0; k < 26; k++) { const d = mesh(new THREE.SphereGeometry(0.5, 10, 8), new THREE.MeshStandardMaterial({ color: 0xd8c8a0, transparent: true, opacity: 0, depthWrite: false }), 0, 0, 0); d.castShadow = false; DUST.push([d, rnd() * 7, 0.6 + rnd()]); }
+
+// ===== part 3 v2 extras =====
+// his daughter's drawing, taped to the panel
+const drawT = canvasTex(256, 300, (g, w, h) => { g.fillStyle = '#fffdf6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e0d8c0'; g.lineWidth = 2; for (let y = 40; y < h; y += 28) { g.beginPath(); g.moveTo(10, y); g.lineTo(w - 10, y); g.stroke(); }
+  g.fillStyle = '#ff6f91'; g.font = '34px L, sans-serif'; g.textAlign = 'center'; g.fillText('HAPPY B-DAY', w / 2, 44); g.fillStyle = '#3d7bd9'; g.fillText('SEE YOU SAT!', w / 2, 278);
+  const fig = (x, y, s, c, hair) => { g.strokeStyle = '#333'; g.lineWidth = 4; g.fillStyle = '#f5c9a0'; g.beginPath(); g.arc(x, y, 18 * s, 0, 7); g.fill(); g.stroke(); g.fillStyle = hair; g.beginPath(); g.arc(x, y - 6 * s, 19 * s, Math.PI, 0); g.fill(); g.fillStyle = c; g.fillRect(x - 16 * s, y + 18 * s, 32 * s, 46 * s); g.beginPath(); g.moveTo(x - 10 * s, y + 64 * s); g.lineTo(x - 14 * s, y + 96 * s); g.moveTo(x + 10 * s, y + 64 * s); g.lineTo(x + 14 * s, y + 96 * s); g.stroke(); g.fillStyle = '#333'; g.beginPath(); g.arc(x - 6 * s, y - 2 * s, 2.5, 0, 7); g.arc(x + 6 * s, y - 2 * s, 2.5, 0, 7); g.fill(); g.beginPath(); g.arc(x, y + 5 * s, 7 * s, 0.2, Math.PI - 0.2); g.stroke(); };
+  fig(90, 100, 1.1, '#2f78d6', '#5a3a1a'); fig(170, 120, 0.85, '#ff8ab0', '#c8902a'); g.strokeStyle = '#333'; g.lineWidth = 4; g.beginPath(); g.moveTo(106, 150); g.lineTo(156, 160); g.stroke();
+  g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(210, 70, 18, 0, 7); g.fill(); g.fillStyle = '#ff4a6a'; g.beginPath(); g.moveTo(40, 200); g.lineTo(60, 170); g.lineTo(80, 200); g.fill(); });
+const DRAW = mesh(new THREE.PlaneGeometry(0.3, 0.35), new THREE.MeshStandardMaterial({ map: drawT, roughness: 0.9 }), 0.06, 0.13, 0.05, PANEL); DRAW.rotation.x = -1.22; DRAW.rotation.z = 0.15; DRAW.castShadow = false;
+mesh(new THREE.PlaneGeometry(0.08, 0.025), B(0xe8dca8), 0.06, 0.135, 0.05, PANEL).rotation.set(-1.22, 0, 0.6);
+// spare motor on the arm kit
+const MOTOR = grp(0.25, 0.08, 0, KIT); mesh(new THREE.BoxGeometry(0.16, 0.14, 0.14), M(0x3a7bd9), 0, 0, 0, MOTOR); mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.08, 8), M(0xd8dde2, { metalness: 0.7 }), 0.11, 0, 0, MOTOR).rotation.z = Math.PI / 2;
+// depth screen on the left wall
+const depthT = canvasTex(512, 256, (g, w, h, m, t) => { g.fillStyle = '#04150c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(80,255,150,.25)'; g.lineWidth = 2; for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.textAlign = 'center'; g.fillStyle = '#7dffb0'; g.font = '50px L, sans-serif'; g.fillText('DEPTH', w / 2, 62); g.font = '126px L, sans-serif'; g.fillText(Math.round(m) + ' m', w / 2, 200); g.fillStyle = '#ffd23f'; g.font = '40px L, sans-serif'; if (m < 300) g.fillText('▲ RISING', w / 2, 246); });
+const DEP = mesh(new THREE.PlaneGeometry(0.8, 0.4), new THREE.MeshBasicMaterial({ map: depthT }), -1.38, 0.62, 0.4, IN); DEP.rotation.y = Math.PI / 2; DEP.castShadow = false; mesh(new THREE.BoxGeometry(0.06, 0.48, 0.88), M(0x1e242a), -1.43, 0.62, 0.4, IN);
+// ceiling hatch with bolts (one pops)
+const HATCH = grp(0, 1.5, 2.25, IN); mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 18), M(0x55606a, { metalness: 0.5, roughness: 0.4 }), 0, 0, 0, HATCH); mesh(new THREE.TorusGeometry(0.3, 0.035, 6, 18), M(0x2a3038), 0, -0.05, 0, HATCH).rotation.x = Math.PI / 2;
+const HB = []; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; const b = mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.08, 6), M(0xd8dde2, { metalness: 0.7 }), Math.cos(a) * 0.36, -0.06, Math.sin(a) * 0.36, HATCH); HB.push([b, a]); }
+const JET = []; for (let k = 0; k < 24; k++) { const d = mesh(new THREE.SphereGeometry(0.02, 5, 4), B(0xbfefff), 0, 0, 0); d.castShadow = false; JET.push(d); }
+const optEls = [...document.querySelectorAll('#ask .opt')];
 // ================= shots =================
 window.renderAt = (t) => {
-  if (!window._ND) { window._ND = 1; for (const tx of [nameT, gaugeT, swT, stripeT]) redraw(tx, 4); }
+  if (!window._ND) { window._ND = 1; for (const tx of [nameT, gaugeT, swT, stripeT, drawT]) redraw(tx, 4); }
   const S = TIMING.segs; let i = 0; while (i < S.length - 1 && t >= S[i + 1].start) i++; const sh = S[i], n = sh.shot === 'end' ? 'ask' : sh.shot, u = cl((t - sh.start) / sh.dur), ts = sh.start, te = sh.start + sh.dur;
   updSnow(t); KELP.forEach(([segs, ph]) => segs.forEach((s, k) => { s.rotation.z = Math.sin(t * 0.9 + ph + k * 0.6) * 0.13; s.rotation.x = Math.cos(t * 0.7 + ph + k) * 0.08; }));
   FISH.forEach(([f, ph, r, h]) => { const a = t * 0.25 + ph; f.position.set(Math.cos(a) * r + 2, FLOOR_Y + h, Math.sin(a) * r - 3); f.rotation.y = -a; });
   blades.rotation.z = t * 1.5; strobe.material.color.set(Math.sin(t * 6) > 0.7 ? 0xff3030 : 0x5a1010);
-  // lift: the sub gets dragged up and forward
-  const tl = wt('lift', 'lifts'), lift = t < tl ? 0 : Math.pow(cl((t - tl) / 4.0), 1.6); SUB.position.set(0, Math.sin(t * 0.8) * 0.04 + lift * 6, -lift * 5); SUB.rotation.x = lift * 0.35;
-  WALLG.position.set(Math.sin(t * 0.3) * 0.2, 0.4 + lift * 7.5, -6.4 - lift * 5);
+  // after the lift the sub is dragged up and forward
+  const tl = seg('lift').start + 0.15, el = Math.max(0, t - tl), lift = el <= 0 ? 0 : (el < 1.5 ? 0.6 * ease(el / 1.5) : 0.6 + (el - 1.5) * 0.9);
+  SUB.position.set(Math.sin(t * 0.6) * 0.1 * (lift > 0 ? 1 : 0), Math.sin(t * 0.8) * 0.04 + lift * 1.6, -lift * 1.4); SUB.rotation.x = Math.min(0.3, lift * 0.2); SUB.rotation.z = lift > 0 ? Math.sin(t * 1.3) * 0.05 : 0;
+  WALLG.position.set(Math.sin(t * 0.3) * 0.2, 0.4 + lift * 1.6 + (lift > 0 ? 1.2 : 0) * Math.min(1, lift), -6.4 - lift * 1.4);
   RACK.visible = true; RACK.scale.setScalar(1); FLOODS.forEach((f, k) => { f.piv.rotation.x = 0.6; f.piv.rotation.y = (k ? -1 : 1) * 0.08; f.beam.material.uniforms.k.value = 0.95 + 0.05 * Math.sin(t * 11 + k); f.sp.intensity = 160; f.lens.material.color.set(0xfff8e6); });
-  const secs = 3 * 3600 - (t * 37); redraw(airT, secs, t); redraw(sonT, t); redraw(battT, 41); redraw(presT, n === 'b2' ? lerp(1, 31, ease((t - ts) / 1.4)) : 31);
-  cableM.geometry.dispose(); cableM.geometry = new THREE.TubeGeometry(cable3(t), 50, 0.07, 6);
+  const depthM = t < seg('depth').start ? 312 : 312 - Math.max(0, t - seg('depth').start - 0.8) * 14;
+  redraw(airT, 3 * 3600 - t * 31, t); redraw(sonT, t); redraw(battT, 41); redraw(presT, n === 'b3' ? lerp(1, 31, ease((t - ts) / 1.6)) : 31); redraw(depthT, depthM, t);
+  cableM.geometry.dispose(); cableM.geometry = new THREE.TubeGeometry(cable3(t * (lift > 0 ? 3 : 1)), 50, 0.07, 6);
   WALLG.visible = true; eyeOpen(1); WRAPS.visible = t >= wt('fake', 'claw');
-  // eye watches the claw during the head fake
-  EYE.rotation.y = ['fake', 'reveal'].includes(n) ? -0.25 + Math.sin(t * 0.8) * 0.05 : Math.sin(t * 0.7) * 0.05; EYE.rotation.x = ['fake'].includes(n) ? 0.2 : 0;
+  EYE.rotation.y = ['fake', 'reveal'].includes(n) ? -0.25 + Math.sin(t * 0.8) * 0.05 : Math.sin(t * 0.7) * 0.05; EYE.rotation.x = n === 'fake' ? 0.2 : 0;
   if (n === 'stuck') { const e = t - wt('stuck', 'stuck'); eyeOpen(e > 0 && e < 0.35 ? 1 - Math.sin(e / 0.35 * Math.PI) : 1); }
-  // arm state (persistent once pushed out)
-  const tp = wt('push', 'push'), ext = t < tp ? 0 : ease((t - tp) / 1.2), grip = t < wt('fake', 'catches') ? 0 : ease((t - wt('fake', 'catches')) / 0.25); XARM.visible = t >= seg('push').start;
-  armPose(ext, grip, n === 'fake' || n === 'reveal' || n === 'stuck' ? 0.18 : 0.1, 0.12);
+  const tp = wt('push', 'pushes'), ext = t < tp ? 0 : ease((t - tp) / 1.3), grip = t < wt('fake', 'catches') ? 0 : ease((t - wt('fake', 'catches')) / 0.25); XARM.visible = t >= seg('push').start;
+  armPose(ext, grip, t >= seg('fake').start ? 0.18 : 0.1, 0.12);
   let inside = true, gp = [-0.3, IFLOOR, 0.9], gr = Math.PI, ps = POSE.stand, fc = 'worry', C = [0, 0, 0], TG = [0, 0, 0], fov = 42; const shakes = []; const addShake = (k, a, d = 0.4) => { const e = t - k; if (e > 0 && e < d) shakes.push(a * (1 - e / d)); };
-  let armrestAt = null, kitShow = false, kitBolts = 0, tubeAt = null, epoxy = 0, drip = false;
-  if (n === 'h') { const t1 = wt('h', 'and'); if (t < t1) { C = kf(t, [[ts, [-0.5, 1.0, 0.1]], [t1, [-0.52, 0.9, 0.0]]]); TG = [-0.55, -0.1, -0.6]; } else { C = kf(t, [[t1, [0.4, 0.85, 2.5]], [te, [0.3, 0.75, 2.1]]]); TG = [1.2, 0.6, -6]; fc = 'wide'; } }
-  if (n === 'q') { gp = [-0.1, IFLOOR, 0.5]; gr = Math.PI; ps = { chest: 0.05, lS: [0.05, 0.12], rS: [-1.5, -0.1], rE: -0.1, head: [0.05, 0] }; fc = 'angry'; C = kf(u, [[0, [0.45, 1.0, -1.65]], [1, [0.35, 1.05, -1.4]]]); TG = [-0.05, 1.05, 0.5]; }
-  if (n === 'b1') { const tr = wt('b1', 'rip'), tb = wt('b1', 'panel');
-    if (t < tb) { gp = [0.98, IFLOOR, 1.72]; gr = -2.86; const yk = back((t - tr - 0.15) / 0.3); ps = lerpPose(POSE.pull, POSE.yank, yk); fc = 'grit'; GUY.position.set(...gp); GUY.rotation.y = gr; pose(GUY, ps, t); GUY.updateMatrixWorld(true); armrestAt = t < tr + 0.15 ? ARM_HOME.clone() : ARM_HOME.clone().lerp(handPt('r'), ease((t - tr - 0.15) / 0.3)); C = kf(t, [[ts, [0.1, 0.75, -0.55]], [tb, [0.2, 0.7, -0.4]]]); TG = [0.8, 0.3, 1.4]; fov = 50; }
-    else { kitShow = true; kitBolts = (t - tb) / 0.9; C = kf(t, [[tb, [0.55, 1.05, 0.15]], [te, [0.48, 0.98, 0.08]]]); TG = [0.25, -0.02, -0.55]; fov = 48; gp = [-0.75, IFLOOR, 0.3]; ps = POSE.panel; fc = 'grit'; } }
-  if (n === 'b2') { kitShow = true; kitBolts = 9; C = kf(u, [[0, [0.15, 0.3, -0.15]], [1, [0.35, 0.28, -0.15]]]); TG = [1.42, 0.25, -0.15]; addShake(wt('b2', 'done'), 0.01, 0.5); drip = t > wt('b2', 'one'); }
-  if (n === 'b3') { kitShow = true; kitBolts = 9; gp = [-0.72, IFLOOR, -0.3]; gr = -1.2; ps = { chest: 0.6, lS: [-1.4, 0.1], rS: [-1.3, -0.1], lE: -0.4, rE: -0.5, head: [0.3, 0], lK: 1.4, rK: 1.4, lH: -1.2, rH: -1.2, dip: -0.42 }; fc = 'grit'; epoxy = ease((t - wt('b3', 'seal')) / 1.2); C = kf(u, [[0, [-0.55, 0.45, 1.05]], [1, [-0.65, 0.35, 0.95]]]); TG = [-1.25, -0.45, 0.33]; fov = 48; drip = epoxy < 0.6; }
-  if (n === 'push') { inside = false; C = kf(u, [[0, [4.6, -0.6, -2.6]], [1, [4.0, 0.0, -3.4]]]); TG = [0.3, -0.4, -4.0]; }
+  let armrestAt = null, kitShow = false, kitBolts = 9, epoxy = t > seg('b4').start ? 1 : 0, drip = false, popped = t > ev('pops'), jet = false;
+  const sub = SUB.position; const rel = (x, y, z) => [x + sub.x, y + sub.y, z + sub.z];
+  if (lift > 0) addShake(tl, 0.0, 0); // constant gentle sway handled below
+  if (n === 'h') { const t1 = wt('h', 'down') + 0.35; if (t < t1) { gp = [0.0, IFLOOR, 0.6]; ps = POSE.panel; fc = 'worry'; C = kf(t, [[ts, [0.5, 1.0, -1.6]], [t1, [0.4, 1.05, -1.35]]]); TG = [0.0, 1.1, 0.6]; } else { C = kf(t, [[t1, [-0.5, 1.0, 0.1]], [te, [-0.52, 0.9, 0.0]]]); TG = [-0.55, -0.1, -0.6]; } }
+  if (n === 'why') { const t1 = wt('why', 'he'); if (t < t1) { C = kf(t, [[ts, [0.08, 0.72, -0.05]], [t1, [0.06, 0.6, -0.15]]]); TG = [0.06, -0.25, -0.5]; fov = 38; } else { gp = [0.0, IFLOOR, 0.6]; ps = { chest: 0.35, lS: [-0.6, 0.15], rS: [-0.6, -0.15], lE: -0.5, rE: -0.5, head: [0.45, 0] }; fc = 'worry'; C = kf(t, [[t1, [0.45, 0.85, -1.4]], [te, [0.35, 0.9, -1.25]]]); TG = [0.0, 0.95, 0.55]; } }
+  if (n === 'eye') { gp = [-0.3, IFLOOR, 0.9]; fc = 'wide'; C = kf(u, [[0, [0.45, 0.85, 2.5]], [1, [0.35, 0.75, 2.1]]]); TG = [1.2, 0.6, -6]; }
+  if (n === 'q') { const t1 = wt('q', 'but'); if (t < t1) { gp = [-0.1, IFLOOR, 0.5]; ps = { chest: 0.05, lS: [0.05, 0.12], rS: [-1.5, -0.1], rE: -0.1, head: [0.05, 0] }; fc = 'angry'; C = kf(t, [[ts, [0.45, 1.0, -1.65]], [t1, [0.35, 1.05, -1.4]]]); TG = [-0.05, 1.05, 0.5]; } else { inside = false; C = kf(t, [[t1, [-5.5, 1.5, -1.5]], [te, [-6.5, 2.2, 0.5]]]); TG = [0, 0.3, -4.0]; } }
+  if (n === 'b1') { const tr = wt('b1', 'rips'); gp = [0.98, IFLOOR, 1.72]; gr = -2.86; const yk = back((t - tr - 0.15) / 0.3); ps = lerpPose(POSE.pull, POSE.yank, yk); fc = 'grit'; GUY.position.set(...gp); GUY.rotation.y = gr; pose(GUY, ps, t); GUY.updateMatrixWorld(true); armrestAt = t < tr + 0.15 ? ARM_HOME.clone() : ARM_HOME.clone().lerp(handPt('r'), ease((t - tr - 0.15) / 0.3)); C = kf(u, [[0, [0.1, 0.75, -0.55]], [1, [0.2, 0.7, -0.4]]]); TG = [0.8, 0.3, 1.4]; fov = 50; }
+  if (n === 'b2') { kitShow = true; kitBolts = (t - ts) / 1.2; gp = [-0.75, IFLOOR, 0.3]; ps = POSE.panel; fc = 'grit'; C = kf(u, [[0, [0.75, 0.75, 0.35]], [1, [0.6, 0.65, 0.2]]]); TG = [0.25, -0.02, -0.55]; fov = 46; }
+  if (n === 'b3') { const t1 = wt('b3', 'one'); kitShow = true; if (t < t1) { C = kf(t, [[ts, [0.15, 0.3, -0.15]], [t1, [0.35, 0.28, -0.15]]]); TG = [1.42, 0.25, -0.15]; } else { gp = [-0.72, IFLOOR, -0.3]; gr = -1.2; fc = 'wide'; drip = true; C = kf(t, [[t1, [-0.55, 0.45, 1.05]], [te, [-0.65, 0.35, 0.95]]]); TG = [-1.25, -0.45, 0.33]; fov = 48; addShake(wt('b3', 'punches'), 0.012, 0.6); } }
+  if (n === 'b4') { kitShow = true; gp = [-0.72, IFLOOR, -0.3]; gr = -1.2; ps = { chest: 0.6, lS: [-1.4, 0.1], rS: [-1.3, -0.1], lE: -0.4, rE: -0.5, head: [0.3, 0], lK: 1.4, rK: 1.4, lH: -1.2, rH: -1.2, dip: -0.42 }; fc = 'grit'; epoxy = ease((t - wt('b4', 'seals')) / 1.2); drip = epoxy < 0.6; C = kf(u, [[0, [-0.55, 0.45, 1.05]], [1, [-0.65, 0.35, 0.95]]]); TG = [-1.25, -0.45, 0.33]; fov = 48; }
+  if (n === 'push') { inside = false; C = kf(u, [[0, [5.2, -0.4, -2.2]], [1, [4.6, 0.2, -3.0]]]); TG = [0.3, -0.4, -4.0]; }
   if (n === 'fake') { inside = false; const tc = wt('fake', 'catches'); C = kf(t, [[ts, [4.6, 1.3, -0.9]], [te, [4.2, 1.1, -1.3]]]); TG = [0.5, -0.1, -4.9]; addShake(tc + 0.1, 0.03, 0.35); }
-  if (n === 'reveal') { inside = false; C = kf(u, [[0, [2.0, 0.6, -2.6]], [1, [5.0, 2.5, 2.0]]]); TG = kf(u, [[0, [0.8, 0.3, -5.6]], [1, [0, 0.8, -6.5]]]); }
-  if (n === 'stuck') { gp = [-0.3, IFLOOR, 0.9]; gr = 0; ps = POSE.stand; fc = t > wt('stuck', 'stuck') ? 'worry' : 'o'; C = kf(u, [[0, [0.15, 1.0, 2.55]], [1, [0.05, 0.98, 2.3]]]); TG = [-0.3, 0.95, 0.9]; }
-  if (n === 'lift') { inside = false; addShake(tl, 0.12, 1.2); C = kf(u, [[0, [13.0, -1.2, 4.0]], [1, [14.0, 0.8, 2.5]]]); TG = kf(u, [[0, [0, 0, -2.5]], [1, [0, 2.5, -4.5]]]); }
-  if (n === 'swim' || n === 'ask') { inside = false; const zz = n === 'ask' ? 1 : u; C = [5.0 + zz * 0.5, SUB.position.y - 8.0, SUB.position.z + 7.0]; TG = [0, SUB.position.y + 3, SUB.position.z - 3]; addShake(ts, 0.03, 3); }
+  if (n === 'reveal') { inside = false; C = kf(u, [[0, [3.0, 0.8, -2.0]], [1, [6.5, 3.0, 3.0]]]); TG = kf(u, [[0, [0.6, 0.2, -5.4]], [1, [0, 0.8, -6.5]]]); }
+  if (n === 'stuck') { gp = [-0.3, IFLOOR, 0.9]; gr = 0; fc = t > wt('stuck', 'stuck') ? 'worry' : 'o'; C = kf(u, [[0, [0.15, 1.0, 2.55]], [1, [0.05, 0.98, 2.3]]]); TG = [-0.3, 0.95, 0.9]; }
+  if (n === 'means') { inside = false; C = kf(u, [[0, [3.5, 4.5, 3.0]], [1, [3.0, 4.2, 2.2]]]); TG = [0.1, 3.2, -1.5]; }
+  if (n === 'lift') { inside = false; addShake(tl, 0.12, 1.2); C = [14.0, 0.5, 3.5]; TG = rel(0, 1.0, -2.5); }
+  if (n === 'hatch') { gp = [-0.35, IFLOOR, 1.55]; gr = Math.PI * 0.85; ps = { head: [-0.7, 0], lS: [0.05, 0.12], rS: [0.05, -0.12], lE: -0.15, rE: -0.15 }; fc = 'wide'; C = kf(u, [[0, [0.95, 0.1, 0.45]], [1, [0.85, 0.05, 0.6]]]); TG = [-0.2, 0.85, 1.9]; addShake(ts + 0.3, 0.015, sh.dur); }
+  if (n === 'where' || n === 'up') { inside = false; const zz = n === 'up' ? 1 : u; C = rel(lerp(9, 7, zz), lerp(-2.5, -4.5, zz), lerp(5, 6, zz)); TG = rel(0, 2.5, -3); }
+  if (n === 'depth') { gp = [-0.65, IFLOOR, 1.15]; gr = -Math.PI * 0.7; fc = t > wt('depth', 'dropping') ? 'wide' : 'worry'; C = kf(u, [[0, [0.4, 0.5, 0.15]], [1, [0.2, 0.45, 0.2]]]); TG = [-1.4, 0.6, 0.45]; fov = 44; }
+  if (n === 'pop' || n === 'ask') { gp = [-0.35, IFLOOR, 1.55]; gr = Math.PI * 0.85; ps = popped ? POSE.shock : { head: [-0.7, 0] }; fc = popped ? 'shock' : 'wide'; jet = popped; C = [0.95, 0.1, 0.5]; TG = [-0.2, 0.8, 1.9]; addShake(ev('pops'), 0.05, 0.6); }
+  if (inside) { SUB.updateMatrixWorld(true); C = new THREE.Vector3(...C).applyMatrix4(SUB.matrixWorld).toArray(); TG = new THREE.Vector3(...TG).applyMatrix4(SUB.matrixWorld).toArray(); }
+  // the sea gets lighter as he's dragged up
+  const upk = t < seg('up').start ? 0 : sm((t - seg('up').start) / 2);
   GUY.position.set(...gp); GUY.rotation.y = gr; pose(GUY, ps, t); face(GUY, fc, t); GUY.updateMatrixWorld(true);
-  // battery stays strapped on (from part 2)
-  BATT.position.copy(chestPt(0, 0.3, 0.26)); BATT.rotation.set(0, gr, 0); strap.visible = true; strap.position.copy(chestPt(0, 0.3, 0)); strap.rotation.y = gr; battGlow.intensity = 1.2; BATT.visible = inside; strap.visible = inside;
-  ARMREST.visible = inside && !!armrestAt; if (armrestAt) ARMREST.position.copy(armrestAt);
-  if (!armrestAt && inside && t < wt('b1', 'rip')) { ARMREST.visible = true; ARMREST.position.copy(ARM_HOME); }
-  KIT.visible = inside && kitShow; BOLTS.forEach((b, k) => { const p = back(kitBolts * 4 - k); b.visible = p > 0.01; b.scale.setScalar(Math.max(0.01, p)); });
-  EPOXY.visible = epoxy > 0; EPOXY.scale.setScalar(Math.max(0.01, epoxy)); TUBE.visible = n === 'b3'; if (n === 'b3') { TUBE.position.copy(handPt('r')); TUBE.rotation.set(-0.8, 0, 0.3); }
+  BATT.position.copy(chestPt(0, 0.3, 0.26)); BATT.rotation.set(0, gr, 0); strap.visible = inside; strap.position.copy(chestPt(0, 0.3, 0)); strap.rotation.y = gr; battGlow.intensity = 1.2; BATT.visible = inside;
+  ARMREST.visible = inside && (!!armrestAt || t < wt('b1', 'rips')); ARMREST.position.copy(armrestAt || ARM_HOME);
+  KIT.visible = inside && (kitShow || (t > seg('b2').start && t < seg('push').start)); BOLTS.forEach((b, k) => { const p = back(kitBolts * 4 - k); b.visible = p > 0.01; b.scale.setScalar(Math.max(0.01, p)); }); MOTOR.scale.setScalar(Math.max(0.01, back(kitBolts * 2 - 1.5)));
+  EPOXY.visible = epoxy > 0; EPOXY.scale.setScalar(Math.max(0.01, epoxy)); TUBE.visible = n === 'b4'; if (n === 'b4') { TUBE.position.copy(handPt('r')); TUBE.rotation.set(-0.8, 0, 0.3); }
   DRIP.forEach((d, k) => { d.visible = drip && inside; const ph = (t * 1.6 + k / DRIP.length) % 1; d.position.set(-1.25 + ph * 0.25, -0.4 - ph * 0.35, 0.4 + Math.sin(k) * 0.05); });
-  IN.visible = inside; hullO.visible = !inside; EXT.visible = true; CHAIR.visible = inside; PRES.visible = inside;
+  HB.forEach(([b, a], k) => { if (k === 2 && popped) { const e = t - ev('pops'); b.position.set(Math.cos(a) * 0.36 + e * 1.2, -0.06 - e * 2.5 + e * e * 0, Math.sin(a) * 0.36 + e * 0.8); b.rotation.x = e * 12; } else b.position.y = -0.06 + (n === 'hatch' || n === 'pop' ? Math.sin(t * 40 + k) * 0.004 : 0); });
+  JET.forEach((d, k) => { d.visible = jet && inside; const ph = (t * 2.2 + k / JET.length) % 1; const a = HB[2][1]; d.position.set(Math.cos(a) * 0.36 + Math.sin(k * 3) * 0.04 * ph, 1.44 - ph * 2.2, 2.25 + Math.sin(a) * 0.36 + Math.cos(k * 5) * 0.04 * ph).applyMatrix4(SUB.matrixWorld); d.scale.setScalar(1 + ph * 2); });
+  IN.visible = inside; hullO.visible = !inside; EXT.visible = !inside || ['h', 'eye', 'q', 'push'].includes(n); CHAIR.visible = inside && !['hatch', 'pop', 'ask'].includes(n); PRES.visible = inside;
   if (inside) { scene.background = bgT; scene.fog.color.set(0x125e8c); scene.fog.density = 0.008; hemi.intensity = 1.1; amb.intensity = 0.35; inFill.intensity = 9; keyL.intensity = 0.7; GLASS.opacity = 0.06; FLOODS.forEach(f => f.beam.material.uniforms.k.value = 0); }
-  else { scene.background = DEEPBG; scene.fog.color.set(0x0a3556); scene.fog.density = 0.03; hemi.intensity = 1.2; amb.intensity = 0.1; keyL.intensity = 1.4; GLASS.opacity = 0.35; }
-  wallL.position.set(0.8, 1.2 + lift * 6, -3.6 - lift * 5); wallL.intensity = 12;
-  // dust cloud on lift
-  DUST.forEach(([d, a, s], k) => { const e = t - tl; if (e < 0 || e > 4) { d.visible = false; return; } d.visible = true; const r = 0.5 + e * (1.5 + s); d.position.set(Math.cos(a) * r, FLOOR_Y + 0.3 + e * 0.4 * s, Math.sin(a) * r - 0.5); d.scale.setScalar(0.6 + e * 0.9 * s); d.material.opacity = 0.55 * Math.max(0, 1 - e / 4); });
-  const shk = shakes.reduce((a, b) => a + b, 0); cam.fov = fov; cam.updateProjectionMatrix();
+  else { scene.background = upk > 0 ? bgT : DEEPBG; scene.fog.color.set(upk > 0 ? 0x1f7ab0 : 0x0a3556); scene.fog.density = lerp(0.03, 0.02, upk); hemi.intensity = lerp(1.2, 1.9, upk); amb.intensity = 0.1; keyL.intensity = lerp(1.4, 2.4, upk); GLASS.opacity = 0.35; }
+  wallL.position.set(0.8, 1.2 + sub.y, -3.6 + sub.z); wallL.intensity = 12;
+  DUST.forEach(([d, a, s]) => { const e = t - tl; if (e < 0 || e > 4) { d.visible = false; return; } d.visible = true; const r = 0.5 + e * (1.5 + s); d.position.set(Math.cos(a) * r, FLOOR_Y + 0.3 + e * 0.4 * s, Math.sin(a) * r - 0.5); d.scale.setScalar(0.6 + e * 0.9 * s); d.material.opacity = 0.45 * Math.max(0, 1 - e / 4); });
+  const shk = shakes.reduce((a, b) => a + b, 0) + (lift > 0 && !inside ? 0.02 : lift > 0 ? 0.004 : 0); cam.fov = fov; cam.updateProjectionMatrix();
   cam.position.set(C[0] + Math.sin(t * 1.7) * 0.01 + Math.sin(t * 61) * shk, C[1] + Math.cos(t * 1.3) * 0.01 + Math.cos(t * 53) * shk, C[2]); cam.lookAt(TG[0], TG[1], TG[2]);
   R.render(scene, cam);
   UI.hk.style.display = t < 2.8 ? 'block' : 'none'; UI.big.style.display = 'none';
-  const askOn = n === 'ask' && (sh.shot === 'end' || u > 0.1); UI.ask.style.display = askOn ? 'flex' : 'none'; UI.ask.style.opacity = sh.shot === 'end' ? 1 : cl((u - 0.1) / 0.1);
+  const askOn = n === 'ask'; UI.ask.style.display = askOn ? 'flex' : 'none'; UI.ask.style.opacity = sh.shot === 'end' ? 1 : cl(u / 0.06);
+  if (askOn) optEls.forEach((o, k) => { const tk = ev(['o1', 'o2', 'o3'][k]) - 0.1; const p = t < tk ? 0 : back((t - tk) / 0.35); o.style.opacity = cl(p * 3); o.style.transform = `scale(${0.6 + 0.4 * p})`; o.style.boxShadow = t > tk && t < tk + 0.6 ? '0 0 30px rgba(255,255,255,.35)' : 'none'; });
   return n;
 };
 function chunks(words) { const out = []; let cur = []; for (const w of words) { cur.push(w); const len = cur.reduce((a, c) => a + c[0].length + 1, 0); if (cur.length >= 3 || len > 13 || /[.,?!]$/.test(w[0])) { out.push(cur); cur = []; } } if (cur.length) out.push(cur); return out; }
