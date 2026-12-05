@@ -1,0 +1,91 @@
+{
+ "voice": "am_michael",
+ "speed": 1.36,
+ "scenes": [
+  {
+   "shot": "h",
+   "text": "I'm three hundred meters underwater. Why are there stars outside my window?",
+   "pause": 0.3
+  },
+  {
+   "shot": "rec",
+   "text": "Ten minutes ago, that thing started dragging me up.",
+   "pause": 0.2
+  },
+  {
+   "shot": "b1",
+   "text": "You told me to strap in. So, cargo straps.",
+   "pause": 0.12
+  },
+  {
+   "shot": "b2",
+   "text": "Bolted to the chair. Two buckles.",
+   "pause": 0.2
+  },
+  {
+   "shot": "barry",
+   "text": "My computer says that's not a harness. My computer isn't in charge.",
+   "pause": 0.25
+  },
+  {
+   "shot": "ride",
+   "text": "Fine. Strapped in. Let's ride it to the surface.",
+   "pause": 0.3
+  },
+  {
+   "shot": "fake",
+   "text": "Wait. Why is the depth going up?",
+   "pause": 0.15
+  },
+  {
+   "shot": "dive",
+   "text": "It turned around. It's going straight down.",
+   "pause": 0.12
+  },
+  {
+   "shot": "floor",
+   "text": "That's the bottom. We're gonna hit the",
+   "pause": 0.05
+  },
+  {
+   "shot": "surf",
+   "text": "I surfaced. It's night. I'm okay.",
+   "pause": 0.35
+  },
+  {
+   "shot": "below",
+   "text": "Then why are there stars under me too?",
+   "pause": 0.35
+  },
+  {
+   "shot": "under",
+   "text": "This isn't the ocean anymore.",
+   "pause": 0.3
+  },
+  {
+   "shot": "her",
+   "text": "Now I can see all of her.",
+   "pause": 0.3
+  },
+  {
+   "shot": "eye",
+   "text": "Her eye is the exact colour of my daughter's.",
+   "pause": 0.45
+  },
+  {
+   "shot": "watch",
+   "text": "Then my watch stops. Three twelve.",
+   "pause": 0.3
+  },
+  {
+   "shot": "knock",
+   "text": "And something knocks. From under the floor.",
+   "pause": 1.5
+  },
+  {
+   "shot": "ask",
+   "text": "What should I do? One, the lighthouse light. Two, follow her. Three, go back.",
+   "pause": 0.2
+  }
+ ]
+}
