@@ -23,10 +23,10 @@ Applies to every Deep part from Part 4. Older rules still hold: no swearing, cap
 - Running gag: the sub's onboard computer, BARRY. It only talks through a small screen in short flat status messages ("BARRY: that's bad." / "BARRY: noted."). Gives a recurring diegetic text prop and a callback machine.
 - Signs/labels for every new place or object (the build gets a stencil name plate).
 - Character card for anything new (the creature, the daughter's photo, Barry) on a solid colour + vignette.
-- Pacing target ~1.5 s per shot, length 62-75 s.
+- Pacing target ~1.5 s per shot, length 40-45 s.
 
 ## Research: the non-median stuff worth doing
-1. Length 61-70 s. Over 1 min keeps the series ready for Creator Rewards (1 min+ rule) later; total watch time rises as long as every 1.5 s earns its place. Never pad.
+1. Length 40-45 s (Zain: 60 s hurts retention). Every shot ~1.5 s, no filler. Sponsor parts: sponsor clip 5-6 s inside the 45.
 2. The first second decides it. Frame 0 is already mid-action with hook text on screen. Check TikTok Studio after each post: retention at 2 s and "watched full video" %; if the 2 s drop is steep, the hook failed, not the story.
 3. Hidden clue layer (rewatch engine). Each part hides one small clue to the series secret (the whale) on screen for under a second, e.g. a fin shape in the dust, a whale song blip on a screen. Never mentioned in narration. The comments find it, rewatches go up, theory comments go up. Same idea as Gravity Falls ciphers. Pinned comment: "something is hidden in this part".
 4. Post each part as a video reply to the top vote comment. The commenter's comment shows as a sticker on the video (proof the audience steered it) and they get notified, so the part's first viewers are invested ones.
