@@ -290,9 +290,9 @@ window.renderAt = (t) => {
   if (n === 'rec') { inside = false; C = rel(9, -2.5, 6.5); TG = rel(0, 2.6, -3.5); fov = 44; }
   if (n === 'b1') { strapK = (t - ev('s1') + 0.1) / 0.5; fc = 'grit'; C = kf(u, [[0, [0.5, 0.45, -0.55]], [1, [0.47, 0.42, -0.45]]]); TG = [0.45, 0.05, 1.15]; fov = 44; }
   if (n === 'b2') { strapK = 2 + (t - ev('k1') + 0.12) / 0.32; fc = 'grit'; ps = Object.assign({}, SIT, { head: [0.4, 0] }); C = kf(u, [[0, [1.05, 0.05, 0.45]], [1, [0.95, 0.0, 0.5]]]); TG = [0.45, -0.32, 1.15]; fov = 46; }
-  if (n === 'barry') { const t1 = wt('barry', 'my', 1) || te; const t2 = S[i].words[6] ? S[i].words[6][1] : te; if (t < t2) { C = [0.45, 0.99, -0.13]; TG = [0.45, -0.23, -0.57]; fov = 40; } else { fc = 'angry'; C = kf(t, [[t2, [0.47, 0.5, 0.45]], [te, [0.46, 0.5, 0.52]]]); TG = [0.45, 0.47, 1.15]; fov = 40; } }
+  if (n === 'barry') { const t1 = wt('barry', 'my', 1) || te; const t2 = S[i].words[6] ? S[i].words[6][1] : te; if (t < t2) { C = [0.45, 0.99, -0.13]; TG = [0.45, -0.23, -0.57]; fov = 40; } else { fc = 'angry'; C = kf(t, [[t2, [0.47, 0.55, -0.1]], [te, [0.46, 0.55, 0.0]]]); TG = [0.45, 0.42, 1.15]; fov = 40; } }
   if (n === 'ride') { fc = 'grit'; ps = Object.assign({}, SIT, { rS: [-0.9, -0.5], rE: -1.3 }); C = kf(u, [[0, [-0.55, 0.55, -0.25]], [1, [-0.45, 0.5, -0.1]]]); TG = [0.45, 0.15, 1.15]; fov = 46; }
-  if (n === 'fake') { const t1 = wt('fake', 'why'); if (t < t1 + 0.2) { C = [-0.78, 0.62, 0.4]; TG = [-1.38, 0.62, 0.4]; fov = 40; } else { fc = 'shock'; ps = Object.assign({}, SIT, { head: [0.05, 0, 0.7] }); C = kf(t, [[t1, [-0.2, 0.62, 0.0]], [te, [-0.15, 0.6, 0.1]]]); TG = [0.45, 0.42, 1.15]; fov = 42; } addShake(t1, 0.01, 0.5); }
+  if (n === 'fake') { const t1 = wt('fake', 'why'); if (t < t1 + 0.2) { C = [-0.15, 0.6, 0.3]; TG = [-1.38, 0.62, 0.4]; fov = 56; } else { fc = 'shock'; ps = Object.assign({}, SIT, { head: [0.05, 0, 0.7] }); C = kf(t, [[t1, [-0.2, 0.62, 0.0]], [te, [-0.15, 0.6, 0.1]]]); TG = [0.45, 0.42, 1.15]; fov = 42; } addShake(t1, 0.01, 0.5); }
   if (n === 'dive') { inside = false; C = rel(6.5, 3.5, 5.5); TG = rel(0, -2, -3); fov = 48; addShake(ts, 0.06, 1.0); }
   if (n === 'floor') { inside = false; C = [3.2, FLOOR_Y + 0.7, 7.5]; TG = rel(0, 0, 0); fov = 50; addShake(ts, 0.03, sh.dur); }
   if (n === 'surf') { inside = false; C = rel(7, -0.6, 7); TG = rel(0, 2.2, -2); fov = 46; }
