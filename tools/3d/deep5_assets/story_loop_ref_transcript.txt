@@ -1,0 +1,33 @@
+  0.0 Why is AI so bad at writing content?
+  2.0 Despite all of the YouTube videos and viral hooks that you fed it,
+  4.4 because all Claude takes from those videos is the steps.
+  6.8 Bold claim, numbered list, CTA.
+  8.6 It copies the steps and misses the thinking.
+ 10.7 And that costs you views,
+ 11.9 because Instagram ranks reels on whether people watch all the way through.
+ 14.8 The fix isn't a better prompt.
+ 16.2 It's teaching Claude how to think.
+ 17.7 It's called the story loop skill.
+ 19.0 Four steps.
+ 19.6 The stakes, the big question, the head fake, and the re-hook.
+ 22.3 And step two is the seven words that took one reel from 300 views
+ 25.5 to 34,451.
+ 27.5 Step one, the stakes.
+ 28.8 Someone to root for, something at risk, and a clock.
+ 31.0 Step two, the big question.
+ 32.6 A podcast account sat at about 300 views a reel.
+ 35.0 They changed only the first line.
+ 36.5 This is how to make money fast.
+ 37.6 Same clip, 34,451 views.
+ 40.3 And step four, fixes where a lot of videos lose people.
+ 43.0 Step three, the head fake.
+ 44.4 Point them at A, then snap to B.
+ 46.0 Step four, the re-hook.
+ 47.4 Open the next question before you close the last one.
+ 49.5 Paste any script and the skill flags where people might skip.
+ 52.3 Then re-write it.
+ 53.2 The posi plugin posts it and shows you which opening got more views.
+ 56.0 Did you notice?
+ 56.7 This video used all four.
+ 58.2 Comment skill, and I'll send you the story loop skill,
+ 60.4 the guide to set it up, and the posi plugin.

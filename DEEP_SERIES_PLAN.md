@@ -30,3 +30,5 @@ Part 4 "The stars": frame 0 stars outside the window at 300 m -> vote build (Arc
 Part 5 "The memory": he remembers things that haven't happened (woman in yellow raincoat screaming Dad, a town underwater) -> head fake CO2 -> Mira's drawing gone from the panel. Vote: cut her free / ride her up / patch the hatch.
 Part 6 "Saturday": frees her, diver knocks 3x, he opens; Mira (amber eyes): "Where's my drawing?"; at bedtime Max says "Grey Rock floods in 2069." End card: lighthouse 1985.
 Do NOT build Part 4 until Adam (Arctype) replies.
+
+Part 5: Zain sent the Story Loop reference video again (tools/3d/deep5_assets/story_loop_ref_transcript.txt) to use for Part 5. Apply all four: stakes (someone to root for, something at risk, a clock), big question in the first line, head fake (point at A, snap to B), re-hook (open the next question before closing the last).
