@@ -264,51 +264,49 @@ const seaCol = { wall: new THREE.Color(0x2c3a46), pale: new THREE.Color(0xd7dde3
 // ================= shots =================
 window.renderAt = (t) => {
   if (!window._ND) { window._ND = 1; for (const tx of [nameT, gaugeT, swT, stripeT, drawT]) redraw(tx, 4); }
-  const S = TIMING.segs; let i = 0; while (i < S.length - 1 && t >= S[i + 1].start) i++; const sh = S[i], n = sh.shot === 'end' ? 'ask' : sh.shot, u = cl((t - sh.start) / sh.dur), ts = sh.start, te = sh.start + sh.dur;
-  const UNDERSHOTS = ['h', 'surf', 'below', 'under', 'her', 'eye', 'watch', 'knock', 'ask']; const und = UNDERSHOTS.includes(n);
+  const S = TIMING.segs; let i = 0; while (i < S.length - 1 && t >= S[i + 1].start) i++; const sh = S[i], n = sh.shot === 'end' || sh.shot.startsWith('ask') ? 'ask' : sh.shot, u = cl((t - sh.start) / sh.dur), ts = sh.start, te = sh.start + sh.dur;
+  const UNDERSHOTS = ['h1', 'h2', 'surf', 'below', 'under', 'sub', 'eye', 'knock', 'ask']; const und = UNDERSHOTS.includes(n);
   updSnow(t); KELP.forEach(([segs, ph]) => segs.forEach((s, k) => { s.rotation.z = Math.sin(t * 0.9 + ph + k * 0.6) * 0.13; s.rotation.x = Math.cos(t * 0.7 + ph + k) * 0.08; }));
   FISH.forEach(([f, ph, r, h]) => { const a = t * 0.25 + ph; f.position.set(Math.cos(a) * r + 2, FLOOR_Y + h, Math.sin(a) * r - 3); f.rotation.y = -a; });
   blades.rotation.z = t * 1.5; strobe.material.color.set(Math.sin(t * 6) > 0.7 ? 0xff3030 : 0x5a1010);
   // where the sub is: dragged up, then yanked down past the seafloor, then floating in the Under
-  const tD = seg('dive').start, tF = ev('flash'); let sy = 0, sz = 0, pitch = 0, wy = 3.0;
-  if (!und) { if (t < tD) { sy = 2 + (t - seg('rec').start) * 0.12; pitch = 0.18; wy = 3.0; } else { const k = (t - tD) / (tF - tD); sy = lerp(2 + (tD - seg('rec').start) * 0.12, -1.0, sm(k)); pitch = lerp(0.18, -0.55, sm(k * 2)); wy = lerp(3.0, -4.0, sm(k * 1.6)); } }
+  const tD = ev('dive'), tF = ev('flash'); let sy = 0, sz = 0, pitch = 0, wy = 3.0;
+  if (!und) { if (t < tD) { sy = 2 + (t - seg('leg').start) * 0.12; pitch = 0.18; wy = 3.0; } else { const k = (t - tD) / (tF - tD); sy = lerp(2 + (tD - seg('leg').start) * 0.12, -1.0, sm(k)); pitch = lerp(0.18, -0.55, sm(k * 2)); wy = lerp(3.0, -4.0, sm(k * 1.6)); } }
   else { sy = Math.sin(t * 0.4) * 0.15; pitch = Math.sin(t * 0.3) * 0.04; wy = 0.4; }
   SUB.position.set(Math.sin(t * 0.6) * 0.08, sy, sz); SUB.rotation.x = pitch; SUB.rotation.z = Math.sin(t * 1.1) * 0.04;
-  const away = ['h', 'surf', 'below', 'under'].includes(n); WALLG.position.set(Math.sin(t * 0.3) * 0.2 + (away ? 16 : 0), sy + wy + (away ? -4 : 0), away ? -14 : -6.4); WALLG.visible = true; eyeOpen(1); WRAPS.visible = true; EYE.rotation.y = Math.sin(t * 0.7) * 0.05;
+  const away = ['h1', 'h2', 'surf', 'below', 'under', 'sub'].includes(n); const leave = n === 'ask' || (n === 'knock' && t > wt('knock', 'follow')) ? sm((t - wt('knock', 'follow')) / 3) : 0; WALLG.position.set(Math.sin(t * 0.3) * 0.2 + (away ? 16 : 0), sy + wy + (away ? -4 : 0), away ? -14 : -6.4 - leave * 9); WALLG.visible = true; eyeOpen(1); WRAPS.visible = true; EYE.rotation.y = Math.sin(t * 0.7) * 0.05;
   wallMat.color.copy(und ? seaCol.pale : seaCol.wall); wallMat.emissive = new THREE.Color(und ? 0x1c2530 : 0x000000);
   cableM.geometry.dispose(); cableM.geometry = new THREE.TubeGeometry(cable4(t * 2, wy), 50, 0.07, 6);
   RACK.visible = true; FLOODS.forEach((f, k) => { f.piv.rotation.x = 0.6; f.piv.rotation.y = (k ? -1 : 1) * 0.08; f.beam.material.uniforms.k.value = (und ? 0.45 : 0.95) + 0.05 * Math.sin(t * 11 + k); f.sp.intensity = 160; f.lens.material.color.set(0xfff8e6); });
   XARM.visible = true; armPose(0.35, 1, 0.1, 0.1); KIT.visible = false; TUBE.visible = false; EPOXY.visible = true; EPOXY.scale.setScalar(1); DRIP.forEach(d => d.visible = false); JET.forEach(d => d.visible = false); HB[2][0].visible = false; ARMREST.visible = false;
   // screens
-  const tFk = seg('fake').start; const dm = t < tFk - 0.3 ? 300 - (t - seg('rec').start) * 2.5 : 290 + Math.max(0, t - tFk + 0.3) * 22; const dmode = und ? 'err' : t < tFk - 0.3 ? 'rise' : 'dive';
+  const tFk = seg('fake').start; const dm = t < tFk - 0.3 ? 300 - (t - seg('leg').start) * 2.5 : 290 + Math.max(0, t - tFk + 0.3) * 22; const dmode = und ? 'err' : t < tFk - 0.3 ? 'rise' : 'dive';
   redraw(airT, 2 * 3600 + 41 * 60 - t * 31, t); redraw(battT, 38); redraw(presT, und ? 0 : 31); redraw(depth2T, dm, dmode, t);
   const bmsg = n === 'barry' ? 'THAT IS NOT A HARNESS.' : n === 'under' ? "I DON'T KNOW WHAT YEAR IT IS." : und ? 'ERROR. ERROR.' : n === 'dive' || n === 'floor' ? 'BRACE.' : 'HOLDING DEPTH.'; redraw(barT, bmsg, t);
   const tStop = ev('stop'); const secs = t < tStop ? 57 + Math.floor(cl((t - seg('watch').start) / Math.max(0.1, tStop - seg('watch').start)) * 2.99) : 0; redraw(watchT, t < tStop ? `3:11:${secs}` : '3:12:00');
   let inside = true, gp = [0.45, IFLOOR, 1.15], gr = Math.PI, ps = SIT, fc = 'worry', C = [0, 0, 0], TG = [0, 0, 0], fov = 42; const shakes = []; const addShake = (k, a, d = 0.4) => { const e = t - k; if (e > 0 && e < d) shakes.push(a * (1 - e / d)); };
   let strapK = 1; const rel = (x, y, z) => [x + SUB.position.x, y + SUB.position.y, z + SUB.position.z];
-  if (n === 'h') { strapK = 1; const t1 = wt('h', 'why'); gp = [-0.05, IFLOOR, 0.25]; ps = { head: [-0.45, 0], lS: [0.05, 0.12], rS: [-1.9, -0.25], rE: -0.35, chest: -0.1 }; fc = 'wide'; if (t < t1) { C = kf(t, [[ts, [0.85, 0.5, 1.8]], [t1, [0.75, 0.55, 1.55]]]); TG = [-0.3, 1.5, -3.0]; fov = 50; } else { C = kf(t, [[t1, [0.45, 0.8, -1.35]], [te, [0.4, 0.8, -1.25]]]); TG = [-0.05, 0.85, 0.25]; fov = 38; fc = 'o'; } }
-  if (n === 'rec') { inside = false; C = rel(9, -2.5, 6.5); TG = rel(0, 2.6, -3.5); fov = 44; }
-  if (n === 'b1') { strapK = (t - ev('s1') + 0.1) / 0.5; fc = 'grit'; C = kf(u, [[0, [0.5, 0.45, -0.55]], [1, [0.47, 0.42, -0.45]]]); TG = [0.45, 0.05, 1.15]; fov = 44; }
-  if (n === 'b2') { strapK = 2 + (t - ev('k1') + 0.12) / 0.32; fc = 'grit'; ps = Object.assign({}, SIT, { head: [0.4, 0] }); C = kf(u, [[0, [1.05, 0.05, 0.45]], [1, [0.95, 0.0, 0.5]]]); TG = [0.45, -0.32, 1.15]; fov = 46; }
-  if (n === 'barry') { const t1 = wt('barry', 'my', 1) || te; const t2 = S[i].words[6] ? S[i].words[6][1] : te; if (t < t2) { C = [0.45, 0.99, -0.13]; TG = [0.45, -0.23, -0.57]; fov = 40; } else { fc = 'angry'; C = kf(t, [[t2, [0.47, 0.55, -0.1]], [te, [0.46, 0.55, 0.0]]]); TG = [0.45, 0.42, 1.15]; fov = 40; } }
-  if (n === 'ride') { fc = 'grit'; ps = Object.assign({}, SIT, { rS: [-0.9, -0.5], rE: -1.3 }); C = kf(u, [[0, [-0.55, 0.55, -0.25]], [1, [-0.45, 0.5, -0.1]]]); TG = [0.45, 0.15, 1.15]; fov = 46; }
-  if (n === 'fake') { const t1 = wt('fake', 'why'); if (t < t1 + 0.2) { C = [-0.15, 0.6, 0.3]; TG = [-1.38, 0.62, 0.4]; fov = 56; } else { fc = 'shock'; ps = Object.assign({}, SIT, { head: [0.05, 0, 0.7] }); C = kf(t, [[t1, [-0.2, 0.62, 0.0]], [te, [-0.15, 0.6, 0.1]]]); TG = [0.45, 0.42, 1.15]; fov = 42; } addShake(t1, 0.01, 0.5); }
-  if (n === 'dive') { inside = false; C = rel(6.5, 3.5, 5.5); TG = rel(0, -2, -3); fov = 48; addShake(ts, 0.06, 1.0); }
+  if (n === 'h1') { gp = [-0.05, IFLOOR, 0.25]; ps = { head: [-0.45, 0], lS: [0.05, 0.12], rS: [-1.9, -0.25], rE: -0.35, chest: -0.1 }; fc = 'wide'; C = kf(u, [[0, [0.85, 0.5, 1.8]], [1, [0.75, 0.55, 1.55]]]); TG = [-0.3, 1.5, -3.0]; fov = 50; }
+  if (n === 'h2') { gp = [-0.05, IFLOOR, 0.25]; ps = { head: [-0.3, 0], lS: [0.05, 0.12], rS: [-1.9, -0.25], rE: -0.35, chest: -0.1 }; fc = 'o'; C = kf(u, [[0, [0.45, 0.8, -1.35]], [1, [0.38, 0.8, -1.15]]]); TG = [-0.05, 0.85, 0.25]; fov = 38; }
+  if (n === 'leg') { inside = false; C = rel(9, -2.5, 6.5); TG = rel(0, 2.6, -3.5); fov = 44; }
+  if (n === 'b1') { fc = 'grit'; C = kf(u, [[0, [0.5, 0.45, -0.55]], [1, [0.47, 0.42, -0.45]]]); TG = [0.45, 0.05, 1.15]; fov = 44; }
+  if (n === 'barry') { C = [0.45, 0.99, -0.13]; TG = [0.45, -0.23, -0.57]; fov = 40; }
+  if (n === 'fake') { if (t < tD + 0.45) { C = [-0.15, 0.6, 0.3]; TG = [-1.38, 0.62, 0.4]; fov = 56; addShake(wt('fake', 'wait'), 0.01, 0.5); } else { inside = false; C = rel(6.5, 3.5, 5.5); TG = rel(0, -2, -3); fov = 48; addShake(tD + 0.45, 0.06, 1.0); } }
   if (n === 'floor') { inside = false; C = [3.2, FLOOR_Y + 0.7, 7.5]; TG = rel(0, 0, 0); fov = 50; addShake(ts, 0.03, sh.dur); }
   if (n === 'surf') { inside = false; C = rel(7, -0.6, 7); TG = rel(0, 2.2, -2); fov = 46; }
   if (n === 'below') { inside = false; const k = sm(u * 1.4); C = rel(lerp(7, 4.5, k), lerp(-0.6, 4.5, k), lerp(7, 5, k)); TG = rel(0, lerp(2.2, -9, k), lerp(-2, 1, k)); fov = 50; }
-  if (n === 'under') { const t1 = wt('under', 'anymore') + 0.5; if (t < t1) { inside = false; C = rel(-4, -3.5, 12); TG = rel(2, 5, -22); fov = 52; } else { C = [0.45, 0.99, -0.13]; TG = [0.45, -0.23, -0.57]; fov = 40; } }
-  if (n === 'her') { inside = false; C = kf(u, [[0, rel(19, 2.5, 4)], [1, rel(21, 3.5, 6)]]); TG = rel(0, 0.4, -6); fov = 46; }
-  if (n === 'eye') { gp = [0.0, IFLOOR, 0.25]; ps = { head: [-0.05, 0], lS: [0.05, 0.12], rS: [-1.3, -0.2], rE: -0.4 }; fc = 'wide'; C = kf(u, [[0, [0.55, 0.85, 1.45]], [1, [0.4, 0.8, 0.9]]]); TG = [0.9, 0.62, -5.6]; fov = 40; }
-  if (n === 'watch') { ps = Object.assign({}, SIT, { lS: [-1.25, 0.45], lE: -1.75, head: [0.35, 0] }); fc = 'worry'; }
-  if (n === 'knock' || n === 'ask') { const tk = ev('kn'); if (n === 'knock' && t < tk + 1.3) { C = [-0.55, IFLOOR + 0.55, 0.0]; TG = [0.15, IFLOOR, 0.75]; fov = 55; for (let q = 0; q < 3; q++) addShake(tk + q * 0.42, 0.03, 0.3); } else { ps = Object.assign({}, SIT, { head: [0.6, 0], chest: 0.2 }); fc = 'shock'; C = [0.3, 0.6, 0.15]; TG = [0.45, 0.35, 1.15]; fov = 42; } }
+  if (n === 'under') { inside = false; const t1 = wt('under', "that"); if (t < t1) { C = kf(t, [[ts, rel(-4, -3.5, 12)], [t1, rel(-4.5, -3, 10)]]); TG = rel(2, 5, -22); fov = 52; } else { const k = sm((t - t1) / 1.4); C = rel(lerp(-4.5, -8, k), lerp(-3, 6.5, k), lerp(10, -16, k)); TG = [-11, 10, -34]; fov = 46; } }
+  if (n === 'sub') { inside = false; const k = sm(u * 1.3); C = rel(lerp(2, 4, k), lerp(-3, -7.5, k), lerp(-8, -21, k)); TG = [5, -10, -30]; fov = 44; }
+  if (n === 'eye') { for (let q = 0; q < 3; q++) addShake(ev('kn') + q * 0.42, 0.035, 0.3); gp = [0.0, IFLOOR, 0.25]; ps = { head: [-0.05, 0], lS: [0.05, 0.12], rS: [-1.3, -0.2], rE: -0.4 }; fc = 'wide'; C = kf(u, [[0, [0.55, 0.85, 1.45]], [1, [0.4, 0.8, 0.9]]]); TG = [0.9, 0.62, -5.6]; fov = 40; }
+  if (n === 'knock') { gp = [0.0, IFLOOR, 0.25]; ps = { head: [-0.05, 0], lS: [0.05, 0.12], rS: [-0.6, -0.2], rE: -0.4 }; fc = 'shock'; C = [0.45, 0.82, 1.2]; TG = [0.9, 0.62, -5.6]; fov = 44; for (let q = 0; q < 3; q++) addShake(ev('kn') + q * 0.42, 0.035, 0.3); }
+  if (n === 'ask') { gp = [0.0, IFLOOR, 0.25]; ps = { head: [-0.1, 0], lS: [0.05, 0.12], rS: [0.05, -0.12] }; fc = 'worry'; C = [0.3, 0.8, -1.1]; TG = [0.0, 0.85, 0.25]; fov = 40; }
   GUY.position.set(...gp); GUY.rotation.y = gr; pose(GUY, ps, t); face(GUY, fc, t); SUB.updateMatrixWorld(true); GUY.updateMatrixWorld(true);
-  if (n === 'watch') { const wp = new THREE.Vector3(), wq = new THREE.Quaternion(); wface.getWorldPosition(wp); wface.getWorldQuaternion(wq); const nrm = new THREE.Vector3(0, 0, 1).applyQuaternion(wq); const d = lerp(0.42, 0.3, u); C = wp.clone().add(nrm.multiplyScalar(d)).toArray(); TG = wp.toArray(); fov = 40; inside = false; IN.visible = true; }
+  if (false) { const wp = new THREE.Vector3(), wq = new THREE.Quaternion(); wface.getWorldPosition(wp); wface.getWorldQuaternion(wq); const nrm = new THREE.Vector3(0, 0, 1).applyQuaternion(wq); const d = lerp(0.42, 0.3, u); C = wp.clone().add(nrm.multiplyScalar(d)).toArray(); TG = wp.toArray(); fov = 40; inside = false; IN.visible = true; }
   else if (inside) { C = new THREE.Vector3(...C).applyMatrix4(SUB.matrixWorld).toArray(); TG = new THREE.Vector3(...TG).applyMatrix4(SUB.matrixWorld).toArray(); }
-  WATCH.visible = !['b2', 'ride', 'fake'].includes(n);
-  STR.forEach((s, k) => { const p = k < 3 ? back(strapK * 3 - k) : k < 5 ? back((strapK - 1) * 3 - (k - 3)) : back((strapK - 2) * 2 - (k - 5)); s.visible = p > 0.01; s.scale.setScalar(Math.max(0.01, p)); });
+  WATCH.visible = n !== 'b1';
+  const AP = [ev('s1'), ev('s1') + 0.15, ev('k1'), ev('s2'), ev('k2'), ev('s1') + 0.3, ev('s2') + 0.15]; STR.forEach((s, k) => { const p = n === 'b1' ? back((t - AP[k]) / 0.35) : n === 'leg' ? 0 : 1; s.visible = p > 0.01; s.scale.setScalar(Math.max(0.01, p)); });
   BATT.position.copy(chestPt(0, 0.3, 0.3)); BATT.rotation.set(0, gr, 0); BATT.visible = false; strap.visible = false; battGlow.intensity = 0;
-  const showIn = inside || n === 'watch';
+  const showIn = inside;
   IN.visible = showIn; hullO.visible = !showIn; EXT.visible = !showIn; CHAIR.visible = showIn; PRES.visible = showIn;
   SEAOBJ.forEach(o => o.visible = !und); UNDER.visible = und; PORTALS.gate.forEach(p => p.visible = n === 'under' && t > ts + 0.7 && t < ts + 0.8);
   if (showIn) { scene.background = und ? new THREE.Color(0x03050c) : bgT; scene.fog.density = und ? 0 : 0.008; scene.fog.color.set(0x125e8c); hemi.intensity = und ? 0.7 : 1.1; hemi.color.set(und ? 0xb8c8ff : 0xcdeeff); amb.intensity = 0.35; inFill.intensity = und ? 7 : 9; inFill.color.set(und ? 0xc8d8ff : 0xffe6c8); keyL.intensity = 0.7; GLASS.opacity = 0.06; FLOODS.forEach(f => f.beam.material.uniforms.k.value = 0); }
@@ -316,7 +314,7 @@ window.renderAt = (t) => {
   else { const deep = t >= tD; scene.background = deep ? DEEPBG : bgT; scene.fog.color.set(deep ? 0x0a3556 : 0x1f7ab0); scene.fog.density = deep ? 0.035 : 0.022; hemi.intensity = deep ? 1.1 : 1.7; hemi.color.set(0xcdeeff); amb.intensity = 0.1; keyL.intensity = deep ? 1.3 : 2.2; keyL.color.set(0xfff4e0); GLASS.opacity = 0.35; }
   wallL.position.set(0.8, 1.2 + SUB.position.y, -3.6); wallL.intensity = und ? 6 : 12;
   DUST.forEach(([d]) => d.visible = false);
-  if (n === 'knock') { const tk = ev('kn'); DRIP.forEach((d, k) => { let hop = 0; for (let q = 0; q < 3; q++) { const e = t - tk - q * 0.42; if (e > 0 && e < 0.35) hop = Math.max(hop, Math.sin(e / 0.35 * Math.PI) * (0.08 + (k % 3) * 0.03)); } d.visible = true; d.scale.setScalar(1.4); d.material.color.set(0xb0a890); d.position.set(-0.2 + (k % 5) * 0.12, IFLOOR + 0.03 + hop, 0.4 + Math.floor(k / 5) * 0.15).applyMatrix4(SUB.matrixWorld); }); }
+  if (false) { const tk = ev('kn'); DRIP.forEach((d, k) => { let hop = 0; for (let q = 0; q < 3; q++) { const e = t - tk - q * 0.42; if (e > 0 && e < 0.35) hop = Math.max(hop, Math.sin(e / 0.35 * Math.PI) * (0.08 + (k % 3) * 0.03)); } d.visible = true; d.scale.setScalar(1.4); d.material.color.set(0xb0a890); d.position.set(-0.2 + (k % 5) * 0.12, IFLOOR + 0.03 + hop, 0.4 + Math.floor(k / 5) * 0.15).applyMatrix4(SUB.matrixWorld); }); }
   const shk = shakes.reduce((a, b) => a + b, 0); cam.fov = fov; cam.updateProjectionMatrix();
   cam.position.set(C[0] + Math.sin(t * 1.7) * 0.008 + Math.sin(t * 61) * shk, C[1] + Math.cos(t * 1.3) * 0.008 + Math.cos(t * 53) * shk, C[2]); cam.lookAt(TG[0], TG[1], TG[2]);
   R.render(scene, cam);

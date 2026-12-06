@@ -1,46 +1,37 @@
 {
- "voice": "am_michael",
- "speed": 1.36,
+ "voice": "chatterbox:voice_ref.wav",
+ "exaggeration": 0.6,
+ "cfg": 0.45,
  "scenes": [
   {
-   "shot": "h",
-   "text": "I'm three hundred meters underwater. Why are there stars outside my window?",
-   "pause": 0.3
+   "shot": "h1",
+   "text": "I'm three hundred meters underwater.",
+   "pause": 0.35
   },
   {
-   "shot": "rec",
-   "text": "Ten minutes ago, that thing started dragging me up.",
-   "pause": 0.2
+   "shot": "h2",
+   "text": "So why are there stars outside my window?",
+   "pause": 0.5
+  },
+  {
+   "shot": "leg",
+   "text": "Fishermen in my town say this trench opens one night every twenty-one years. Tonight's that night.",
+   "pause": 0.4
   },
   {
    "shot": "b1",
-   "text": "You told me to strap in. So, cargo straps.",
-   "pause": 0.12
-  },
-  {
-   "shot": "b2",
-   "text": "Bolted to the chair. Two buckles.",
-   "pause": 0.2
+   "text": "You told me to strap in. So I did.",
+   "pause": 0.35
   },
   {
    "shot": "barry",
-   "text": "My computer says that's not a harness. My computer isn't in charge.",
-   "pause": 0.25
-  },
-  {
-   "shot": "ride",
-   "text": "Fine. Strapped in. Let's ride it to the surface.",
-   "pause": 0.3
+   "text": "My computer says that's not a harness.",
+   "pause": 0.45
   },
   {
    "shot": "fake",
-   "text": "Wait. Why is the depth going up?",
-   "pause": 0.15
-  },
-  {
-   "shot": "dive",
-   "text": "It turned around. It's going straight down.",
-   "pause": 0.12
+   "text": "Wait. The depth is going up. We're going down.",
+   "pause": 0.25
   },
   {
    "shot": "floor",
@@ -49,43 +40,53 @@
   },
   {
    "shot": "surf",
-   "text": "I surfaced. It's night. I'm okay.",
-   "pause": 0.35
+   "text": "I surfaced. It's night.",
+   "pause": 0.6
   },
   {
    "shot": "below",
    "text": "Then why are there stars under me too?",
-   "pause": 0.35
+   "pause": 0.7
   },
   {
    "shot": "under",
-   "text": "This isn't the ocean anymore.",
-   "pause": 0.3
+   "text": "Every light up there is a window. That one's a lighthouse.",
+   "pause": 0.4
   },
   {
-   "shot": "her",
-   "text": "Now I can see all of her.",
-   "pause": 0.3
+   "shot": "sub",
+   "text": "And that one is my sub. With the lights off. That's me, an hour ago.",
+   "pause": 0.8
   },
   {
    "shot": "eye",
    "text": "Her eye is the exact colour of my daughter's.",
-   "pause": 0.45
-  },
-  {
-   "shot": "watch",
-   "text": "Then my watch stops. Three twelve.",
-   "pause": 0.3
+   "pause": 1.7
   },
   {
    "shot": "knock",
-   "text": "And something knocks. From under the floor.",
-   "pause": 1.5
+   "text": "Three knocks. She wants me to follow her.",
+   "pause": 0.4
   },
   {
    "shot": "ask",
-   "text": "What should I do? One, the lighthouse light. Two, follow her. Three, go back.",
-   "pause": 0.2
+   "text": "What do I do?",
+   "pause": 0.45
+  },
+  {
+   "shot": "ask2",
+   "text": "One. The lighthouse.",
+   "pause": 0.45
+  },
+  {
+   "shot": "ask3",
+   "text": "Two. Follow her.",
+   "pause": 0.45
+  },
+  {
+   "shot": "ask4",
+   "text": "Three. Go back.",
+   "pause": 0.3
   }
  ]
 }
