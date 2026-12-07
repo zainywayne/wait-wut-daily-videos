@@ -1,0 +1,17 @@
+{
+"voice": "chatterbox:voice_ref.wav",
+"exaggeration": 0.6, "cfg": 0.4,
+"scenes": [
+{"shot": "hook", "text": "You've pressed this button forty seven times. And you don't remember a single one.", "pause": 0.5},
+{"shot": "rule", "text": "It erases your worst memory. Press it, and the worst moment of your life is just... gone.", "pause": 0.5},
+{"shot": "note1", "text": "In your drawer, there's a note. In your handwriting. Don't press it again.", "pause": 0.5},
+{"shot": "note2", "text": "Under it, there's another one. Same handwriting. Press it. Trust me.", "pause": 0.9},
+{"shot": "fake", "text": "So you go downstairs for breakfast. Everything's normal.", "pause": 0.3},
+{"shot": "empty", "text": "Except your mom's chair is empty. And your dad can't look at you.", "pause": 0.7},
+{"shot": "reveal", "text": "That's when it hits you. You never had forty seven bad memories. You had one. Forty seven times.", "pause": 0.5},
+{"shot": "loop", "text": "Every time you find out she's gone, it becomes the worst day of your life. So you press it. And tomorrow, you find out again.", "pause": 0.6},
+{"shot": "notes", "text": "One version of you wanted to remember her. The other one couldn't.", "pause": 0.6},
+{"shot": "dilemma", "text": "Now your thumb is on the button. Remember her, and hurt forever. Or forget, and lose her all over again tomorrow.", "pause": 0.6},
+{"shot": "ask", "text": "What would you do? Press it, or keep it?", "pause": 0.2}
+]
+}
