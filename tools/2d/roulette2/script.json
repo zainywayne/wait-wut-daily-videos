@@ -1,0 +1,19 @@
+{
+"voice": "chatterbox:voice_ref.wav",
+"exaggeration": 0.6, "cfg": 0.45,
+"scenes": [
+{"shot": "hook", "text": "What will you roll today?", "pause": 2.4},
+{"shot": "spin", "text": "You just rolled... Infinite Money.", "pause": 0.7},
+{"shot": "def", "text": "Say any amount out loud, and the cash appears in your hand.", "pause": 0.35},
+{"shot": "u1", "text": "A hundred dollars. Done.", "pause": 0.3},
+{"shot": "u2", "text": "New shoes. New phone. A car, before you can even drive.", "pause": 0.35},
+{"shot": "u3", "text": "Then you say ten million, and buy your mom her dream house.", "pause": 0.6},
+{"shot": "catch", "text": "But every power has a catch.", "pause": 1.2},
+{"shot": "catch2", "text": "The money isn't new. It's taken from someone else's bank account.", "pause": 0.4},
+{"shot": "fake", "text": "But that's fine. It's spread across millions of strangers. A penny each, right?", "pause": 0.5},
+{"shot": "call", "text": "Then your mom calls. Her card got declined. Her savings? Zero.", "pause": 0.5},
+{"shot": "twist", "text": "It doesn't take from strangers. It takes from whoever loves you most.", "pause": 0.5},
+{"shot": "math", "text": "That dream house? She paid for it. And she still owes nine million.", "pause": 0.5},
+{"shot": "ask", "text": "So. Would you still say a number? Comment yes, or no.", "pause": 0.2}
+]
+}
