@@ -12,7 +12,7 @@ function ACC(o, t) {
 function hero(x, y, s, o, t) { HAIRC.kid = mixCol('#3a2a1e', '#dcdcdc', o.age || 0); guy(x, y, s, Object.assign({ shirt: HERO, hair: 'kid' }, o), t); HAIRC.kid = '#3a2a1e'; }
 // ---------- icons for the reels ----------
 function icon(k, x, y, r) { X.save(); X.translate(x, y); X.lineCap = 'round'; X.lineJoin = 'round';
-  const bgc = { clock: CYAN, fire: '#ff8a3a', bolt: GOLD, eye: '#a77bff', wing: '#e9f2ff', shield: '#5ad27a', skull: '#f2f2f2', glass: '#ffb347', heart: '#ff6b8a', chain: '#b9c2cc' }[k];
+  const bgc = { clock: CYAN, fire: '#ff8a3a', bolt: GOLD, eye: '#a77bff', wing: '#e9f2ff', shield: '#5ad27a', ghost: '#9fe3d0', skull: '#f2f2f2', glass: '#ffb347', heart: '#ff6b8a', chain: '#b9c2cc' }[k];
   el(0, 0, r, r, '#1b2238'); el(0, 0, r * 0.8, r * 0.8, bgc);
   X.fillStyle = INK; X.strokeStyle = INK; X.lineWidth = r * 0.12;
   if (k === 'clock') { X.beginPath(); X.arc(0, 0, r * 0.55, 0, 7); X.stroke(); X.beginPath(); X.moveTo(0, 0); X.lineTo(0, -r * 0.38); X.moveTo(0, 0); X.lineTo(r * 0.28, r * 0.12); X.stroke(); }
@@ -24,6 +24,7 @@ function icon(k, x, y, r) { X.save(); X.translate(x, y); X.lineCap = 'round'; X.
   if (k === 'skull') { el(0, -r * 0.08, r * 0.45, r * 0.42, INK); rr(-r * 0.26, r * 0.2, r * 0.52, r * 0.3, r * 0.06, INK); el(-r * 0.17, -r * 0.08, r * 0.12, r * 0.13, '#f2f2f2'); el(r * 0.17, -r * 0.08, r * 0.12, r * 0.13, '#f2f2f2'); }
   if (k === 'glass') { X.beginPath(); X.moveTo(-r * 0.4, -r * 0.55); X.lineTo(r * 0.4, -r * 0.55); X.lineTo(0, 0); X.lineTo(r * 0.4, r * 0.55); X.lineTo(-r * 0.4, r * 0.55); X.lineTo(0, 0); X.closePath(); X.stroke(); X.beginPath(); X.moveTo(-r * 0.22, r * 0.5); X.lineTo(r * 0.22, r * 0.5); X.lineTo(0, r * 0.22); X.fill(); }
   if (k === 'heart') { X.beginPath(); X.moveTo(0, r * 0.5); X.bezierCurveTo(-r * 0.8, -r * 0.1, -r * 0.3, -r * 0.65, 0, -r * 0.25); X.bezierCurveTo(r * 0.3, -r * 0.65, r * 0.8, -r * 0.1, 0, r * 0.5); X.fill(); }
+  if (k === 'ghost') { X.beginPath(); X.moveTo(-r * 0.4, r * 0.5); X.lineTo(-r * 0.4, -r * 0.1); X.arc(0, -r * 0.1, r * 0.4, Math.PI, 0); X.lineTo(r * 0.4, r * 0.5); for (let q = 0; q < 4; q++) X.lineTo(r * 0.4 - (q + 0.5) * r * 0.2, r * (q % 2 ? 0.5 : 0.36)); X.closePath(); X.fillStyle = '#fff'; X.fill(); X.lineWidth = r * 0.08; X.stroke(); el(-r * 0.14, -r * 0.1, r * 0.08, r * 0.11, INK); el(r * 0.14, -r * 0.1, r * 0.08, r * 0.11, INK); }
   if (k === 'chain') { for (const sd of [-1, 1]) { X.beginPath(); X.ellipse(sd * r * 0.2, sd * r * 0.12, r * 0.3, r * 0.17, -0.6, 0, 7); X.stroke(); } }
   X.restore(); }
 // reel: icons scroll left and decelerate onto `landIdx` at tLand
@@ -69,10 +70,49 @@ const frz = (t, t0) => cl((t - t0) / 0.18);
 function label(s, a = 1, col = GOLD, fg = NAVY) { pill(s, 540, 250, col, fg, 50, a); }
 function counter(txtTop, val, col, y = 640, a = 1) { if (a <= 0) return; X.save(); X.globalAlpha = a; rr(180, y - 170, 720, 250, 40, 'rgba(10,14,28,.85)'); X.font = '48px P'; X.textAlign = 'center'; X.fillStyle = '#cfd6e4'; X.fillText(txtTop, 540, y - 100); X.font = '120px P'; X.lineWidth = 16; X.strokeStyle = '#05070c'; X.lineJoin = 'round'; X.strokeText(val, 540, y + 30); X.fillStyle = col; X.fillText(val, 540, y + 30); X.restore(); }
 function calendarFly(t, t0, x, y) { for (let q = 0; q < 10; q++) { const e = t - t0 - q * 0.07; if (e < 0) continue; const k = cl(e / 0.9); X.save(); X.globalAlpha = 1 - k; X.translate(x + k * (q % 2 ? 260 : -260) * (0.6 + q * 0.05), y - k * 300 + k * k * 500); X.rotate(k * (q % 2 ? 2 : -2)); rr(-50, -60, 100, 120, 10, '#fff'); rr(-50, -60, 100, 32, 10, RED); X.font = '44px P'; X.textAlign = 'center'; X.fillStyle = INK; X.fillText(String(1 + q), 0, 40); X.restore(); } rr(x - 70, y - 80, 140, 160, 14, '#fff'); rr(x - 70, y - 80, 140, 44, 14, RED); X.font = '56px P'; X.textAlign = 'center'; X.fillStyle = INK; X.fillText('20', x, y + 50); }
-const POW = ['fire', 'bolt', 'eye', 'wing', 'clock', 'shield'], POWN = ['FIRE', 'LIGHTNING', 'MIND READ', 'FLIGHT', 'TIME STOP', 'SHIELD'];
+const POW = ['fire', 'bolt', 'eye', 'wing', 'clock', 'shield', 'ghost', 'heart'], POWN = ['FIRE', 'LIGHTNING', 'MIND READ', 'FLIGHT', 'TIME STOP', 'SHIELD', 'INVISIBLE', 'HEALING'];
+const RAR = ['#b06cff', '#3d9bff', '#ffb020', '#b06cff', '#ff3d6e', '#9aa3b2', '#ffb020', '#3d9bff'];
+// the big opening roll: quartic slowdown (matches audio.py ticks), chase lights, blur, flash, confetti
+function rollPos(t) { const s0 = ev('s0'), L = ev('land'), D = ev('reelD'); if (t <= s0) return { p: 0, v: 0, k: 0 }; if (t >= L) { const e = t - L; return { p: D + 0.18 * Math.sin(e * 22) * Math.exp(-e * 7), v: 0, k: 1 }; } const k = (t - s0) / (L - s0); return { p: D * (1 - Math.pow(1 - k, 2.2)), v: D * 2.2 * Math.pow(1 - k, 1.2) / (L - s0), k }; }
+function bigReel(t) { const y = 480, gap = 210, n = POW.length, L = ev('land'), { p, v, k } = rollPos(t), landed = t >= L, el2 = t - L;
+  rr(46, y - 134, 988, 268, 50, '#2a1630'); rr(60, y - 120, 960, 240, 40, '#0d1222');
+  const bl = []; for (let j = 0; j < 14; j++) { bl.push([92 + j * 69.5, y - 127]); bl.push([92 + j * 69.5, y + 127]); } bl.push([53, y - 50], [53, y + 50], [1027, y - 50], [1027, y + 50]);
+  const ph = Math.floor(p * 2 + t * 3); bl.forEach(([bx, by], j) => { const on = landed ? (Math.floor(el2 * 8) % 2 === 0 || el2 > 1.2) : (j + ph) % 3 === 0; el(bx, by, 9, 9, on ? '#fff4c2' : '#5a3a40'); if (on) addGlow(bx, by, 26, 'rgba(255,220,120,A)', 0.8); });
+  X.save(); X.beginPath(); X.roundRect(76, y - 104, 928, 208, 30); X.clip(); rr(76, y - 104, 928, 208, 30, '#1a2136');
+  const i0 = Math.floor(p); for (let i = i0 - 3; i <= i0 + 4; i++) { const fx = 540 + (i - p) * gap, it = ((i % n) + n) % n;
+    if (v > 4) { for (let g = 3; g >= 1; g--) { X.save(); X.globalAlpha = 0.18; icon(POW[it], fx + g * Math.min(60, v * 2.2), y - 6, 70); X.restore(); } }
+    icon(POW[it], fx, y - 6, 70); rr(fx - 56, y + 74, 112, 12, 6, RAR[it]); }
+  const fade = X.createLinearGradient(76, 0, 1004, 0); fade.addColorStop(0, 'rgba(13,18,34,.95)'); fade.addColorStop(0.3, 'rgba(13,18,34,0)'); fade.addColorStop(0.7, 'rgba(13,18,34,0)'); fade.addColorStop(1, 'rgba(13,18,34,.95)'); X.fillStyle = fade; X.fillRect(76, y - 104, 928, 208); X.restore();
+  X.strokeStyle = landed ? CYAN : GOLD; X.lineWidth = 10; X.beginPath(); X.roundRect(436, y - 108, 208, 216, 34); X.stroke();
+  X.fillStyle = GOLD; for (const sd of [-1, 1]) { X.beginPath(); X.moveTo(520, y + sd * 124); X.lineTo(560, y + sd * 124); X.lineTo(540, y + sd * 98); X.fill(); }
+  if (landed) addGlow(540, y, 300, 'rgba(60,220,255,A)', 0.9 * Math.exp(-el2 * 2) + 0.25);
+  const cur = ((Math.round(p) % n) + n) % n; X.save(); X.textAlign = 'center'; X.lineJoin = 'round';
+  if (!landed) { if (t > ev('s0')) { X.font = '66px P'; X.lineWidth = 14; X.strokeStyle = '#05070c'; X.strokeText(POWN[cur], 540, y + 210); X.fillStyle = RAR[cur]; X.fillText(POWN[cur], 540, y + 210); } }
+  else { const pop = back(el2 / 0.3); X.translate(540, y + 215); X.scale(pop, pop); X.font = '112px P'; X.lineWidth = 20; X.strokeStyle = '#05070c'; X.strokeText('TIME STOP', 0, 0); X.fillStyle = CYAN; X.fillText('TIME STOP', 0, 0); }
+  X.restore(); }
+function rays(x, y, a, t) { if (a <= 0) return; X.save(); X.translate(x, y); X.rotate(t * 0.4); X.globalAlpha = a; for (let q = 0; q < 14; q++) { X.rotate(Math.PI / 7); X.fillStyle = q % 2 ? '#fff6c8' : '#bff3ff'; X.beginPath(); X.moveTo(0, 0); X.lineTo(1500, -150); X.lineTo(1500, 150); X.fill(); } X.restore(); }
+function confetti(t, t0, x, y) { const e = t - t0; if (e < 0 || e > 2.5) return; const cols = [GOLD, CYAN, '#ff5a8a', '#7bff9a', '#fff', '#b06cff'];
+  for (let q = 0; q < 110; q++) { const a = (q * 2.399) % (Math.PI * 2), sp = 700 + (q * 137 % 900), px = x + Math.cos(a) * sp * e * Math.exp(-e * 0.8), py = y + Math.sin(a) * sp * e * Math.exp(-e * 0.8) + 600 * e * e; X.save(); X.globalAlpha = cl(2.5 - e); X.translate(px, py); X.rotate(e * (6 + q % 5) + q); rr(-9, -5, 18, 10, 2, cols[q % 6]); X.restore(); } }
+function rollScene(t) { const s0 = ev('s0'), L = ev('land'), { k } = rollPos(t), landed = t >= L, e = t - L;
+  const z = 1 + 0.07 * sm((k - 0.55) / 0.45) * (landed ? Math.exp(-e * 3) : 1) + (landed ? 0.06 * Math.exp(-e * 8) : 0);
+  X.save(); X.translate(540, 640); X.scale(z, z); X.translate(-540, -640);
+  room(t); X.fillStyle = 'rgba(14,10,30,.5)'; X.fillRect(0, 0, W, H); rays(540, 480, landed ? 0.12 + 0.3 * Math.exp(-e * 2) : 0.06 * k, t);
+  X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = 'rgba(255,230,170,.10)'; X.beginPath(); X.moveTo(400, 620); X.lineTo(680, 620); X.lineTo(820, 1400); X.lineTo(260, 1400); X.fill(); X.restore();
+  pad(470, 1330, landed ? 0.9 : 0.2 + 0.4 * k);
+  const press = cl((t - (s0 - 0.25)) / 0.2) - cl((t - (s0 + 0.15)) / 0.25), bx = 760, byy = 1170;
+  rr(bx - 70, byy, 140, 160, 16, '#3a3f52'); rr(bx - 82, byy - 10, 164, 30, 12, '#4b5168'); el(bx, byy - 18 + press * 12, 62, 26 - press * 8, '#ff3b3b'); el(bx, byy - 26 + press * 12, 50, 16 - press * 6, '#ff7a7a');
+  X.font = '30px P'; X.textAlign = 'center'; X.fillStyle = '#fff'; X.fillText('SPIN', bx, byy + 80);
+  let o; if (t < s0 + 0.2) o = { eyes: 'open', mouth: 'grin', look: 1, hr: [263, lerp(-330, -190, press)], hl: [-84, -120] };
+  else if (!landed) o = { eyes: k > 0.7 ? 'wide' : 'open', lookY: -1, mouth: k > 0.7 ? 'o' : 'flat', hl: [-24, -175], hr: [24, -175], sweat: k > 0.75, bob: k > 0.6 ? Math.sin(t * 30) * 3 : undefined };
+  else o = { eyes: 'wide', mouth: 'shock', lookY: -1, hl: [-170, -340], hr: [170, -340] };
+  const jump = landed ? Math.max(0, Math.sin(Math.min(Math.PI, e * 5))) * 70 : 0; hero(470, 1330 - jump, 1.1, o, t);
+  bigReel(t); pill('POWER ROULETTE', 540, 236, GOLD, NAVY, 52);
+  X.restore(); confetti(t, L, 540, 480);
+  if (landed && e < 0.35) { X.fillStyle = `rgba(255,255,255,${0.75 * (1 - e / 0.35)})`; X.fillRect(0, 0, W, H); } if (landed && e < 0.3) shake(12); }
 const CAT = ['skull', 'heart', 'chain', 'glass', 'eye'], CATN = ['DEATH', 'HEARTBREAK', 'CHAINED', 'YOU AGE', 'WATCHED'];
 const SC = {
-  spin(t, u) { room(t); pad(540, 1330, t > ev('land') ? 0.8 : 0); hero(540, 1330, 1.15, { eyes: t > ev('land') ? 'wide' : 'open', lookY: -1, mouth: t > ev('land') ? 'o' : 'flat' }, t); reel(t, 0, ev('land'), POW, 4, GOLD, 'POWER ROULETTE', POWN); if (t > ev('land') && t < ev('land') + 0.25) shake(8); },
+  hook(t, u) { rollScene(t); },
+  spin(t, u) { rollScene(t); },
   rare(t, u) { room(t); pad(540, 1330, 0.9); const g = 0.5 + 0.5 * Math.sin(t * 6); addGlow(400, 1080, 120, 'rgba(60,220,255,A)', 0.6 * g); addGlow(680, 1080, 120, 'rgba(60,220,255,A)', 0.6 * g);
     hero(540, 1360, 1.0, { eyes: 'happy', mouth: 'grin', hl: [-140, -230], hr: [140, -230] }, t);
     X.save(); X.font = '130px P'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 20; X.strokeStyle = '#05070c'; X.strokeText('TIME STOP', 540, 330); X.fillStyle = CYAN; X.fillText('TIME STOP', 540, 330); X.restore(); icon('clock', 540, 145, 68);
@@ -147,7 +187,7 @@ window.frame = (t) => {
   X.save(); X.globalCompositeOperation = 'overlay'; X.fillStyle = X.createPattern(GRAIN, 'repeat'); X.translate((t * 977) % 256, (t * 613) % 256); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
   const vg = X.createRadialGradient(540, 900, 600, 540, 960, 1300); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
   if (n === 'end') return;
-  const list = CH[sh.i]; let cur = null; for (const c of list) if (t >= c[0][1]) cur = c; if (!cur) return; const pop = 1 + 0.16 * Math.exp(-Math.max(0, t - cur[0][1]) * 14); X.save(); X.translate(540, 1610); X.scale(pop, pop); X.font = '88px P'; X.textAlign = 'left'; const ws = cur.map(c => c[0].replace(/[.,?]/g, '').toUpperCase()), wd = ws.map(w => X.measureText(w + ' ').width), tot = wd.reduce((a, b) => a + b, 0) - X.measureText(' ').width; let x = -tot / 2; X.lineJoin = 'round';
+  const list = CH[sh.i]; let cur = null; for (const c of list) if (t >= c[0][1]) cur = c; if (!cur && sh.i === 0 && list.length) cur = list[0]; if (!cur) return; const pop = 1 + 0.16 * Math.exp(-Math.max(0, t - cur[0][1]) * 14); X.save(); X.translate(540, 1610); X.scale(pop, pop); X.font = '88px P'; X.textAlign = 'left'; const ws = cur.map(c => c[0].replace(/[.,?]/g, '').toUpperCase()), wd = ws.map(w => X.measureText(w + ' ').width), tot = wd.reduce((a, b) => a + b, 0) - X.measureText(' ').width; let x = -tot / 2; X.lineJoin = 'round';
   ws.forEach((w, k) => { const on = t >= cur[k][1] && (k === cur.length - 1 || t < cur[k + 1][1]); X.lineWidth = 20; X.strokeStyle = '#05070c'; X.strokeText(w, x, 0); X.fillStyle = on ? '#ffffff' : GOLD; X.fillText(w, x, 0); x += wd[k]; }); X.restore();
 };
 const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 16; } g.putImageData(d, 0, 0); return c; })();

@@ -45,9 +45,15 @@ def bed(t0, t1, chord, amp=0.018, wave="sin"):
     for f in chord: mus[i0:i0 + n] += np.sin(2 * np.pi * f * x) * env * amp
 EV = {k: v_ for k, v_ in T_.items()}
 # --- spin: decelerating reel ticks, then the land
-land = wt("spin", "time") - 0.08; EV["land"] = land; q = 0.0; gap = 0.045
-while q < land - 0.05: tick(q, 0.09, 2200 + (q * 300) % 600); q += gap; gap *= 1.11
-ding(land, 784, 0.16); boom(land, 0.25)
+land = wt("spin", "time") - 0.08; EV["land"] = land; s0 = wt("hook", "roll") + 0.1; EV["s0"] = s0; D = 52; EV["reelD"] = D
+add(s0 - 0.05, tone(180, 0.15, 0.25, 25)); add(s0 - 0.05, nz(0.06, 0.2, lambda x: np.exp(-x * 80))); whoosh(s0, 0.7, 0.22)
+prev = 0
+for i in range(int((land - s0) * 2000)):
+    tt = s0 + i / 2000; k = (tt - s0) / (land - s0); pos = D * (1 - (1 - k) ** 2.2); idx = int(pos + 0.5)
+    if idx != prev: prev = idx; tick(tt, 0.06 + 0.08 * k, 2000 + 700 * k)
+x = np.arange(int((land - s0) * sr)) / sr; add(s0, np.sin(2 * np.pi * np.cumsum(220 + 330 * (x / x[-1]) ** 2) / sr) * (x / x[-1]) ** 2 * 0.05)
+ding(land, 784, 0.18); boom(land, 0.35); add(land, nz(0.9, 0.1, lambda x: np.exp(-x * 5), 2))
+for k in range(10): add(land + 0.05 + k * 0.045, tone(1568 * (1.04 ** k), 0.25, 0.03, 12))
 # rarity stars pop
 EV["stars"] = wt("rare", "mythical")
 for k in range(7): add(EV["stars"] + 0.18 * k, tone(1046.5 * (1.06 ** k), 0.3, 0.06, 9))
