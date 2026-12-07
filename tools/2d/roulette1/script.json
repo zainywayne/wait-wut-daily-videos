@@ -3,8 +3,7 @@
 "exaggeration": 0.6, "cfg": 0.45,
 "scenes": [
 {"shot": "hook", "text": "What will you roll today?", "pause": 2.4},
-{"shot": "spin", "text": "You just rolled... Time Stop.", "pause": 0.35},
-{"shot": "rare", "text": "Mythical. One in ten thousand people get this power.", "pause": 0.3},
+{"shot": "spin", "text": "You just rolled... Time Stop.", "pause": 0.7},
 {"shot": "def", "text": "You can freeze the entire world. Everything stops. Except you.", "pause": 0.35},
 {"shot": "l1", "text": "Level one. Your phone slips off the table. You freeze it, and catch it.", "pause": 0.3},
 {"shot": "l2", "text": "Level two. You're never late again. You freeze time, and walk to school.", "pause": 0.3},

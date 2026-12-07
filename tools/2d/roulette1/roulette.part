@@ -81,13 +81,13 @@ function bigReel(t) { const y = 480, gap = 210, n = POW.length, L = ev('land'), 
   X.save(); X.beginPath(); X.roundRect(76, y - 104, 928, 208, 30); X.clip(); rr(76, y - 104, 928, 208, 30, '#1a2136');
   const i0 = Math.floor(p); for (let i = i0 - 3; i <= i0 + 4; i++) { const fx = 540 + (i - p) * gap, it = ((i % n) + n) % n;
     if (v > 4) { for (let g = 3; g >= 1; g--) { X.save(); X.globalAlpha = 0.18; icon(POW[it], fx + g * Math.min(60, v * 2.2), y - 6, 70); X.restore(); } }
-    icon(POW[it], fx, y - 6, 70); rr(fx - 56, y + 74, 112, 12, 6, RAR[it]); }
+    icon(POW[it], fx, y - 6, 70);  }
   const fade = X.createLinearGradient(76, 0, 1004, 0); fade.addColorStop(0, 'rgba(13,18,34,.95)'); fade.addColorStop(0.3, 'rgba(13,18,34,0)'); fade.addColorStop(0.7, 'rgba(13,18,34,0)'); fade.addColorStop(1, 'rgba(13,18,34,.95)'); X.fillStyle = fade; X.fillRect(76, y - 104, 928, 208); X.restore();
   X.strokeStyle = landed ? CYAN : GOLD; X.lineWidth = 10; X.beginPath(); X.roundRect(436, y - 108, 208, 216, 34); X.stroke();
   X.fillStyle = GOLD; for (const sd of [-1, 1]) { X.beginPath(); X.moveTo(520, y + sd * 124); X.lineTo(560, y + sd * 124); X.lineTo(540, y + sd * 98); X.fill(); }
   if (landed) addGlow(540, y, 300, 'rgba(60,220,255,A)', 0.9 * Math.exp(-el2 * 2) + 0.25);
   const cur = ((Math.round(p) % n) + n) % n; X.save(); X.textAlign = 'center'; X.lineJoin = 'round';
-  if (!landed) { if (t > ev('s0')) { X.font = '66px P'; X.lineWidth = 14; X.strokeStyle = '#05070c'; X.strokeText(POWN[cur], 540, y + 210); X.fillStyle = RAR[cur]; X.fillText(POWN[cur], 540, y + 210); } }
+  if (!landed) { if (t > ev('s0')) { X.font = '66px P'; X.lineWidth = 14; X.strokeStyle = '#05070c'; X.strokeText(POWN[cur], 540, y + 210); X.fillStyle = '#e8ecf4'; X.fillText(POWN[cur], 540, y + 210); } }
   else { const pop = back(el2 / 0.3); X.translate(540, y + 215); X.scale(pop, pop); X.font = '112px P'; X.lineWidth = 20; X.strokeStyle = '#05070c'; X.strokeText('TIME STOP', 0, 0); X.fillStyle = CYAN; X.fillText('TIME STOP', 0, 0); }
   X.restore(); }
 function rays(x, y, a, t) { if (a <= 0) return; X.save(); X.translate(x, y); X.rotate(t * 0.4); X.globalAlpha = a; for (let q = 0; q < 14; q++) { X.rotate(Math.PI / 7); X.fillStyle = q % 2 ? '#fff6c8' : '#bff3ff'; X.beginPath(); X.moveTo(0, 0); X.lineTo(1500, -150); X.lineTo(1500, 150); X.fill(); } X.restore(); }

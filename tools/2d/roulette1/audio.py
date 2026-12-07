@@ -55,8 +55,7 @@ x = np.arange(int((land - s0) * sr)) / sr; add(s0, np.sin(2 * np.pi * np.cumsum(
 ding(land, 784, 0.18); boom(land, 0.35); add(land, nz(0.9, 0.1, lambda x: np.exp(-x * 5), 2))
 for k in range(10): add(land + 0.05 + k * 0.045, tone(1568 * (1.04 ** k), 0.25, 0.03, 12))
 # rarity stars pop
-EV["stars"] = wt("rare", "mythical")
-for k in range(7): add(EV["stars"] + 0.18 * k, tone(1046.5 * (1.06 ** k), 0.3, 0.06, 9))
+
 # freezes: the definition, the phone, the walk, the car, the city
 EV["f_def"] = wt("def", "freeze"); freeze(EV["f_def"])
 EV["f_l1"] = wt("l1", "freeze"); freeze(EV["f_l1"]); EV["catchphone"] = wt("l1", "catch"); add(EV["catchphone"] + 0.1, tone(400, 0.12, 0.12, 30))
