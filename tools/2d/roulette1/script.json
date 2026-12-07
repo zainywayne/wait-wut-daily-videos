@@ -1,0 +1,22 @@
+{
+"voice": "chatterbox:voice_ref.wav",
+"exaggeration": 0.6, "cfg": 0.45,
+"scenes": [
+{"shot": "spin", "text": "You just rolled... Time Stop.", "pause": 0.35},
+{"shot": "rare", "text": "Mythical. One in ten thousand people get this power.", "pause": 0.3},
+{"shot": "def", "text": "You can freeze the entire world. Everything stops. Except you.", "pause": 0.35},
+{"shot": "l1", "text": "Level one. Your phone slips off the table. You freeze it, and catch it.", "pause": 0.3},
+{"shot": "l2", "text": "Level two. You're never late again. You freeze time, and walk to school.", "pause": 0.3},
+{"shot": "l3", "text": "Level three. A car is about to hit a little girl. You stop it one inch away, and carry her to the sidewalk.", "pause": 0.35},
+{"shot": "l4", "text": "Level four. You freeze the whole city. Rain hangs in the air. Birds stop mid flight.", "pause": 0.5},
+{"shot": "catch", "text": "But every power has a catch.", "pause": 1.2},
+{"shot": "catch2", "text": "Every minute you freeze time, you age one day.", "pause": 0.45},
+{"shot": "cost1", "text": "Your walk to school? Twenty minutes. That's twenty days. Every morning.", "pause": 0.35},
+{"shot": "cost2", "text": "The frozen city? One afternoon. Eight months of your life, gone.", "pause": 0.4},
+{"shot": "fake", "text": "But you can live with that. You're careful.", "pause": 0.4},
+{"shot": "mirror", "text": "Until one morning, you look in the mirror. And there's grey in your hair.", "pause": 0.45},
+{"shot": "twist", "text": "Because you've been freezing time in your sleep. Every night. Eight hours.", "pause": 0.4},
+{"shot": "math", "text": "Every night costs you more than a year. You're sixteen. By next month, you'll be fifty five.", "pause": 0.5},
+{"shot": "ask", "text": "So. Is it worth it? Comment yes, or no.", "pause": 0.2}
+]
+}
