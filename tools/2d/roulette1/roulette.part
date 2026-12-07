@@ -134,15 +134,15 @@ const SC = {
     [[160, '#3d7bd9', 'slick'], [780, '#5aa86a', 'bun'], [980, '#e2a43a', 'curl']].forEach(([x, c, h], k) => { const xx = ((x - sc * (t > t0 ? 1 : 0.6)) % 1300 + 1300) % 1300 - 120; guy(xx, 1310, 0.8, { shirt: c, hair: h, flip: k % 2 === 1, hr: [100, -150 + k * 20], hl: [-100, -90] }, t > t0 ? t0 : t); });
     car(((700 - sc * 1.4) % 1500 + 1500) % 1500 - 200, 1460, 1, '#3aa0e0');
     frozenFx(F, t0, t, 400, 1100); hero(420, 1330, 1.05, { eyes: 'happy', mouth: 'smile', bob: Math.abs(Math.sin(t * 7)) * 10 }, t);
-    rr(820, 330, 200, 90, 18, '#fff'); X.font = '60px P'; X.textAlign = 'center'; X.fillStyle = INK; X.fillText('7:59', 920, 398); label('LEVEL 2 · NEVER LATE', after(t, t0, 0.3)); },
+    rr(820, 330, 200, 90, 18, '#fff'); X.font = '60px P'; X.textAlign = 'center'; X.fillStyle = INK; X.fillText('7:59', 920, 398); label('NEVER LATE', after(t, t0, 0.3)); },
   l3(t, u) { const ts = seg('l3').start, t0 = ev('f_l3'), F = frz(t, t0); street(t, 0); for (let x = 300; x < 800; x += 70) rr(x, 1340, 44, 150, 6, '#f2f2f2');
     const cx = t < t0 ? lerp(-300, 420, sm((t - ts) / (t0 - ts))) : 420; car(cx, 1500, 1.1, '#d43a3a'); if (t < t0 && t > ts + 0.5) shake(3);
-    const carry = cl((t - t0 - 1.6) / 2.0), gx = lerp(640, 180, sm(carry)), gy = lerp(1430, 1300, sm(carry)) - (carry > 0 && carry < 1 ? 60 : 0);
+    const carry = cl((t - t0 - 0.9) / 1.6), gx = lerp(640, 180, sm(carry)), gy = lerp(1430, 1300, sm(carry)) - (carry > 0 && carry < 1 ? 60 : 0);
     guy(gx, gy, 0.62, { shirt: '#ff7fb0', hair: 'bun', eyes: 'wide', mouth: 'o' }, t < t0 ? t : t0);
     frozenFx(F, t0, t, 600, 1300);
-    const hx = t < t0 ? 900 : carry <= 0 ? lerp(900, 700, sm((t - t0) / 1.4)) : gx + 100; hero(hx, 1330, 1.05, { eyes: carry > 0 ? 'happy' : 'wide', mouth: carry > 0 ? 'smile' : 'shock', hl: carry > 0 ? [-120, -200] : [-84, -120] }, t);
-    label('LEVEL 3 · HERO', after(t, t0 + 1.6, 0.3)); },
-  l4(t, u) { const t0 = ev('f_l4'), F = frz(t, t0); city(t, t >= t0 ? t0 : -1); frozenFx(F, t0, t, 540, 1050); hero(540, 1150, 1.05, { eyes: F > 0 ? 'happy' : 'open', mouth: F > 0 ? 'grin' : 'flat', hl: F > 0 ? [-170, -330] : [-84, -120], hr: F > 0 ? [170, -330] : [84, -120] }, t); label('LEVEL 4 · CITY FROZEN', after(t, t0, 0.3)); },
+    const hx = t < t0 ? 900 : carry <= 0 ? lerp(900, 740, sm((t - t0) / 0.8)) : gx + 100; hero(hx, 1330, 1.05, { eyes: carry > 0 ? 'happy' : 'wide', mouth: carry > 0 ? 'smile' : 'shock', hl: carry > 0 ? [-120, -200] : [-84, -120] }, t);
+    label('SAVE A LIFE', after(t, t0 + 0.2, 0.3)); },
+  l4(t, u) { const t0 = ev('f_l4'), F = frz(t, t0); city(t, t >= t0 ? t0 : -1); frozenFx(F, t0, t, 540, 1050); hero(540, 1150, 1.05, { eyes: F > 0 ? 'happy' : 'open', mouth: F > 0 ? 'grin' : 'flat', hl: F > 0 ? [-170, -330] : [-84, -120], hr: F > 0 ? [170, -330] : [84, -120] }, t); label('THE WHOLE CITY', after(t, t0, 0.3)); },
   catch(t, u) { room(t, 1); pad(540, 1330, t > ev('c_land') ? 2 : 0); hero(540, 1330, 1.15, { eyes: 'wide', mouth: 'o', lookY: -1, sweat: true }, t); reel(t, ev('c_spin'), ev('c_land'), CAT, 3, RED, 'THE CATCH', CATN); },
   catch2(t, u) { room(t, 1); const th = ev('hourglass'); reel(t, -10, -1, CAT, 3, RED, 'THE CATCH', CATN);
     const a = after(t, seg('catch2').start, 0.3); X.save(); X.globalAlpha = cl(a); rr(140, 820, 800, 300, 40, 'rgba(10,14,28,.9)'); X.font = '64px P'; X.textAlign = 'center'; X.fillStyle = CYAN; X.fillText('1 MINUTE FROZEN', 540, 920); X.fillStyle = '#fff'; X.fillText('=', 540, 1000); X.fillStyle = '#ff5a4f'; X.globalAlpha = cl(after(t, th, 0.3)); X.fillText('1 DAY OLDER', 540, 1080); X.restore();

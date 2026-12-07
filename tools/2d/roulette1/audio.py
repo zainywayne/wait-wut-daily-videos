@@ -58,10 +58,9 @@ for k in range(10): add(land + 0.05 + k * 0.045, tone(1568 * (1.04 ** k), 0.25, 
 
 # freezes: the definition, the phone, the walk, the car, the city
 EV["f_def"] = wt("def", "freeze"); freeze(EV["f_def"])
-EV["f_l1"] = wt("l1", "freeze"); freeze(EV["f_l1"]); EV["catchphone"] = wt("l1", "catch"); add(EV["catchphone"] + 0.1, tone(400, 0.12, 0.12, 30))
 EV["f_l2"] = wt("l2", "freeze"); freeze(EV["f_l2"])
-EV["car"] = T_["l3"] + 0.9; add(EV["car"], tone(440, 0.6, 0.06, 1, "sq") + tone(554, 0.6, 0.05, 1, "sq")); add(EV["car"] + 0.4, nz(1.0, 0.12, lambda x: np.exp(-x * 2), 3))
-EV["f_l3"] = wt("l3", "stop"); freeze(EV["f_l3"])
+EV["car"] = wt("l3", "hit") - 0.2; add(EV["car"], tone(440, 0.6, 0.06, 1, "sq") + tone(554, 0.6, 0.05, 1, "sq")); add(EV["car"] + 0.4, nz(1.0, 0.12, lambda x: np.exp(-x * 2), 3))
+EV["f_l3"] = wt("l3", "freeze"); freeze(EV["f_l3"])
 EV["f_l4"] = wt("l4", "freeze"); freeze(EV["f_l4"]); add(T_["l4"], nz(EV["f_l4"] - T_["l4"], 0.05, lambda x: np.ones_like(x), 2))
 # the catch: red reel, slower, heavier
 EV["c_spin"] = T_["catch"] + 0.2; EV["c_land"] = T_["catch2"] - 0.25; q = EV["c_spin"]; gap = 0.07
