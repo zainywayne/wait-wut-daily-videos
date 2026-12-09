@@ -5,93 +5,129 @@
  "scenes": [
   {
    "shot": "h1",
-   "text": "You picked the lighthouse. Someone inside it is screaming Dad.",
-   "pause": 0.3
+   "text": "You picked the lighthouse... Someone inside it is screaming Dad!",
+   "pause": 0.3,
+   "exaggeration": 0.95,
+   "cfg": 0.3
   },
   {
    "shot": "h2",
    "text": "My only kid is five.",
-   "pause": 0.8
+   "pause": 0.8,
+   "exaggeration": 0.8,
+   "cfg": 0.3
   },
   {
    "shot": "air",
    "text": "It's two miles away. I've got forty minutes of air. And my sub has no engine.",
-   "pause": 0.35
+   "pause": 0.35,
+   "exaggeration": 0.75,
+   "cfg": 0.35
   },
   {
    "shot": "build",
-   "text": "So I'm strapping a rocket to it.",
-   "pause": 0.3
+   "text": "So... I'm strapping a rocket to it.",
+   "pause": 0.3,
+   "exaggeration": 0.9,
+   "cfg": 0.35
   },
   {
    "shot": "spons",
    "text": "And this booster is real. I asked Arctype's AI for it, and it opened Blender on its own computer and built it, piece by piece.",
-   "pause": 0.3
+   "pause": 0.3,
+   "exaggeration": 0.8,
+   "cfg": 0.4
   },
   {
    "shot": "spons2",
    "text": "That's the exact model on my sub. It's at arctype dot org.",
-   "pause": 0.45
+   "pause": 0.45,
+   "exaggeration": 0.8,
+   "cfg": 0.4
   },
   {
    "shot": "launch",
-   "text": "Three. Two. One.",
-   "pause": 0.9
+   "text": "Three... Two... One!",
+   "pause": 0.9,
+   "exaggeration": 1.0,
+   "cfg": 0.35
   },
   {
    "shot": "mem",
    "text": "The closer I get, the more I remember. A woman in a yellow raincoat. A town under water.",
-   "pause": 0.3
+   "pause": 0.3,
+   "exaggeration": 0.85,
+   "cfg": 0.3
   },
   {
    "shot": "mem2",
    "text": "But none of that ever happened to me.",
-   "pause": 0.4
+   "pause": 0.4,
+   "exaggeration": 0.85,
+   "cfg": 0.3
   },
   {
    "shot": "barry",
    "text": "My computer says my air's going bad. I'm seeing things. That's all.",
-   "pause": 0.35
+   "pause": 0.35,
+   "exaggeration": 0.8,
+   "cfg": 0.35
   },
   {
    "shot": "snap",
-   "text": "Then where did my daughter's drawing go?",
-   "pause": 1.0
+   "text": "Then where did my daughter's drawing go?!",
+   "pause": 1.0,
+   "exaggeration": 1.1,
+   "cfg": 0.3
   },
   {
    "shot": "win",
    "text": "She's holding it. Up in the window. Like it's twenty years old.",
-   "pause": 0.4
+   "pause": 0.4,
+   "exaggeration": 0.9,
+   "cfg": 0.3
   },
   {
    "shot": "eyes",
    "text": "And her eyes are the exact colour of the thing that dragged me down here.",
-   "pause": 1.0
+   "pause": 1.0,
+   "exaggeration": 0.95,
+   "cfg": 0.3
   },
   {
    "shot": "knock",
-   "text": "It's right behind me.",
-   "pause": 0.5
+   "text": "It's... right behind me.",
+   "pause": 0.5,
+   "exaggeration": 1.0,
+   "cfg": 0.3
   },
   {
    "shot": "ask",
    "text": "What do I do?",
-   "pause": 0.45
+   "pause": 0.45,
+   "exaggeration": 0.7,
+   "cfg": 0.4
   },
   {
    "shot": "ask2",
    "text": "One. Climb up to her.",
-   "pause": 0.45
+   "pause": 0.45,
+   "exaggeration": 0.7,
+   "cfg": 0.4
   },
   {
    "shot": "ask3",
    "text": "Two. Open the hatch.",
-   "pause": 0.45
+   "pause": 0.45,
+   "exaggeration": 0.7,
+   "cfg": 0.4
   },
   {
    "shot": "ask4",
    "text": "Three. Run.",
-   "pause": 0.3
+   "pause": 0.3,
+   "exaggeration": 0.7,
+   "cfg": 0.4
   }
  ]
 }
