@@ -98,8 +98,7 @@ import os
 dad = "dad_0.wav" if os.path.exists("dad_0.wav") else None
 if dad: place(dad, 0.03, 0.9, 0.6); place("dad_2.wav" if os.path.exists("dad_2.wav") else dad, T_["h2"] + 0.9, 0.35, 0.9)
 noise(0.0, 0.5, 0.25, 3, lambda x: np.exp(-x * 6))
-i0 = 0; n = int(1.6 * sr); x = np.arange(n) / sr; mus[i0:i0 + n] += np.sin(2 * np.pi * (36 + 30 * np.exp(-x * 5)) * x) * np.exp(-x * 1.6) * 0.45   # sub hit under the scream
-pad(0.0, T_["build"], (55.0, 82.4, 110.0, 130.8), 0.02); noise(0.3, T_["build"], 0.5, 90, lambda x: 0.6 + 0.4 * np.sin(x * 0.9))   # low drone + deep-water rumble
+pad(0.0, T_["build"], (220.0, 261.6, 329.6, 392.0), 0.016)
 for b in np.arange(T_["air"], T_["build"], 1.0): beep(b, 1, 0.025, 1320)
 # build + sponsor: lighter, curious pulse
 for t0 in np.arange(T_["build"], T_["launch"], 0.25): note(t0, [392.0, 523.3, 587.3, 659.3][int(t0 / 0.25) % 4], 0.03, 14, 0.25)
@@ -120,7 +119,7 @@ for w_ in ("woman", "town"):
 beep(T_["barry"] + 0.05, 3, 0.03, 990)
 EV["snap"] = T_["snap"]; i0 = int(EV["snap"] * sr); n = int(1.5 * sr); x = np.arange(n) / sr; mus[i0:i0 + n] += np.sin(2 * np.pi * (40 + 70 * np.exp(-x * 9)) * x) * np.exp(-x * 2.5) * 0.5
 # the lighthouse window
-shimmer(T_["win"], T_["knock"] - T_["win"], 0.008); pad(T_["win"], T_["knock"] - T_["win"] + 0.5, (138.6, 164.8, 207.7, 277.2), 0.022)
+shimmer(T_["win"], T_["knock"] - T_["win"], 0.02); pad(T_["win"], T_["knock"] - T_["win"] + 0.5, (138.6, 164.8, 207.7, 277.2), 0.022)
 moan(wt("eyes", "thing") - 0.2, 2.6, 0.1)
 EV["kn"] = T_["knock"] + 0.05
 for q in range(3): knock(EV["kn"] + q * 0.42, 0.75)
