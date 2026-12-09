@@ -365,16 +365,16 @@ window.renderAt = (t) => {
   let inside = true, gp = [0.45, IFLOOR, 1.15], gr = Math.PI, ps = SIT, fc = 'worry', C = [0, 0, 0], TG = [0, 0, 0], fov = 42; const shakes = []; const addShake = (k, a, d = 0.4) => { const e = t - k; if (e > 0 && e < d) shakes.push(a * (1 - e / d)); };
   const rel = (x, y, z) => [x + SUB.position.x, y + SUB.position.y, z + SUB.position.z]; const lhp = (x, y, z) => [x + LH.position.x, y + LH.position.y, z + LH.position.z];
   let wp = { head: [0.05, 0], lS: [-1.2, 0.3], rS: [-1.2, -0.3], lE: -0.9, rE: -0.9 }, wf = 'o';
-  if (n === 'h1') { inside = false; const t1 = wt('h1', 'someone'); if (t < t1 - 0.25) { const k = sm((t - 0) / (t1 - 0.25)); C = lhp(lerp(0.9, 1.6, k), lerp(12.0, 11.9, k), lerp(3.9, 5.6, k)); TG = lhp(0, 11.75, 0.3); fov = 44; wp = { head: [-0.1, 0], lS: [-2.9, 0.25], rS: [-2.9, -0.25], lE: -0.2, rE: -0.2 }; wf = 'shock'; addShake(0.02, 0.025, 0.6); }
+  if (n === 'h1') { inside = false; const t1 = wt('h1', 'someone'); if (t < t1 - 0.25) { const k = sm((t - 0) / (t1 - 0.25)); C = lhp(lerp(0.9, 1.6, k), lerp(12.2, 12.1, k), lerp(4.2, 5.8, k)); TG = lhp(0, 12.35, 0.3); fov = 44; wp = { head: [-0.1, 0], lS: [-2.9, 0.25], rS: [-2.9, -0.25], lE: -0.2, rE: -0.2 }; wf = 'shock'; addShake(0.02, 0.025, 0.6); }
     else { const k = sm((t - t1 + 0.25) / 2.2); C = rel(lerp(2.8, 3.4, k), lerp(1.2, 2.2, k), lerp(9.5, 11.5, k)); TG = [LH.position.x * 0.3, lerp(2, 0, k), -30]; fov = 50; } }
   if (n === 'h2') { C = kf(u, [[0, [0.22, 0.42, -0.12]], [1, [0.18, 0.36, -0.2]]]); TG = [0.06, -0.24, -0.5]; fov = 40; }
   if (n === 'air') { const tE = wt('air', 'and'); if (t < tE) { C = [-0.3, 0.85, -0.05]; TG = [-0.55, -0.25, -0.57]; fov = 44; } else { inside = false; C = rel(2.6, 0.6, 8.5); TG = rel(0, 0, 4.7); fov = 40; } }
   if (n === 'build') { gp = [0.0, IFLOOR, 0.25]; ps = { head: [-0.05, 0], lS: [-0.3, 1.2], rS: [-0.3, -1.2], lE: -1.8, rE: -1.8, chest: -0.05 }; fc = 'grit'; C = kf(u, [[0, [0.35, 0.8, -1.35]], [1, [0.28, 0.8, -1.15]]]); TG = [0.0, 0.8, 0.25]; fov = 42; }
   if (n === 'spons') { inside = false; C = rel(7, 2.5, 7); TG = rel(0, 1, 0); fov = 46; }
   if (n === 'spons2') { inside = false; const a = 0.9 + u * 0.9; C = rel(Math.cos(a) * 9, 3.6, Math.sin(a) * 9 + 1.5); TG = rel(0, 2.2, 1.6); fov = 44; addShake(tB + 0.9, 0.05, 0.4); }
-  if (n === 'launch') { inside = false; const k = sm(u); C = rel(lerp(8.5, 7.5, k), lerp(3.0, 3.4, k), lerp(4.5, 6.5, k)); TG = rel(0, 2.2, -1.5); fov = lerp(48, 58, sm((t - tI) / 0.6)); addShake(tI, 0.09, 1.2); }
+  if (n === 'launch') { inside = false; const k = sm(u); C = rel(lerp(8.5, 7.0, k), lerp(3.2, 3.6, k), lerp(8.0, 10.0, k)); TG = rel(0, 2.4, 2.5); fov = lerp(48, 58, sm((t - tI) / 0.6)); addShake(tI, 0.09, 1.2); }
   if (n === 'mem') { gp = [0.0, IFLOOR, 0.25]; ps = { chest: 0.15, lS: [-1.0, 0.15], rS: [-1.0, -0.15], lE: -0.5, rE: -0.5, head: [0.0, 0] }; fc = 'worry'; C = [0.25, 0.85, -1.0]; TG = [0.0, 0.85, 0.25]; fov = 40; addShake(ts, 0.004, sh.dur); }
-  if (n === 'mem2') { gp = [0.0, IFLOOR, 0.25]; ps = { head: [0.15, 0.1], lS: [0.05, 0.12], rS: [0.05, -0.12] }; fc = 'worry'; C = kf(u, [[0, [0.12, 0.88, -0.55]], [1, [0.08, 0.88, -0.42]]]); TG = [0.0, 0.88, 0.25]; fov = 38; }
+  if (n === 'mem2') { gp = [0.0, IFLOOR, 0.25]; ps = { head: [0.15, 0.1], lS: [0.05, 0.12], rS: [0.05, -0.12] }; fc = 'worry'; C = kf(u, [[0, [0.18, 0.85, -0.95]], [1, [0.12, 0.85, -0.75]]]); TG = [0.0, 0.86, 0.25]; fov = 40; }
   if (n === 'barry') { C = [0.45, 0.99, -0.13]; TG = [0.45, -0.23, -0.57]; fov = 40; }
   if (n === 'snap') { const k = sm(u * 2.5); C = [lerp(0.22, 0.12, k), lerp(0.42, 0.24, k), lerp(-0.12, -0.3, k)]; TG = [0.06, -0.24, -0.5]; fov = 40; addShake(ts + 0.05, 0.012, 0.5); }
   if (n === 'win') { inside = false; const t1 = wt('win', 'up'); WOMAN.rotation.y = 0; wp = { head: [0.1, 0], lS: [-1.25, 0.25], rS: [-1.25, -0.25], lE: -1.1, rE: -1.1 }; wf = 'worry';
