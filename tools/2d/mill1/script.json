@@ -1,0 +1,72 @@
+{
+ "voice": "chatterbox:voice_ref.wav",
+ "exaggeration": 0.6,
+ "cfg": 0.45,
+ "scenes": [
+  {
+   "shot": "hook",
+   "text": "These ants can walk in this circle until they die.",
+   "pause": 0.25
+  },
+  {
+   "shot": "hook2",
+   "text": "No wall. No trap. Each one is just following the ant in front of it.",
+   "pause": 0.5
+  },
+  {
+   "shot": "turn",
+   "text": "You'd never do that, right?",
+   "pause": 0.5
+  },
+  {
+   "shot": "asch1",
+   "text": "In 1951, a scientist sat students in a room and showed them three lines. Which one matches this one?",
+   "pause": 0.4
+  },
+  {
+   "shot": "asch2",
+   "text": "Easy. Except everyone else in the room was an actor. And one by one, they all said the wrong answer.",
+   "pause": 0.4
+  },
+  {
+   "shot": "asch3",
+   "text": "Three out of four real students went along with them at least once.",
+   "pause": 0.6
+  },
+  {
+   "shot": "recall",
+   "text": "No wall. No trap. Just the person in front of you.",
+   "pause": 0.5
+  },
+  {
+   "shot": "you",
+   "text": "It's why you laugh at jokes you didn't hear. Why everyone owns the same shoes. Why your plans sound exactly like your friends' plans.",
+   "pause": 0.4
+  },
+  {
+   "shot": "out1",
+   "text": "But the same scientist found the way out. When just one actor gave the right answer...",
+   "pause": 0.3
+  },
+  {
+   "shot": "out2",
+   "text": "the going along dropped by eighty percent.",
+   "pause": 0.6
+  },
+  {
+   "shot": "phil",
+   "text": "One person. That's all it took. The ants can't step off the circle. You can.",
+   "pause": 0.5
+  },
+  {
+   "shot": "phil2",
+   "text": "And the person behind you is waiting for someone to go first.",
+   "pause": 0.6
+  },
+  {
+   "shot": "ask",
+   "text": "So... who are you following right now?",
+   "pause": 0.3
+  }
+ ]
+}

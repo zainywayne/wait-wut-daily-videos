@@ -1,0 +1,97 @@
+// ================= THE ANT MILL =================
+const HERO = '#e2453a', RED = '#ff4d5e', GOLD = '#ffd23f', NAVY = '#14182b', GRN = '#4fd17a', ACTC = '#8a93a6';
+let SHK = 0; const shake = a => { SHK = Math.max(SHK, a); };
+function ACC(o, t) {}
+function hero(x, y, s, o, t) { guy(x, y, s, Object.assign({ shirt: HERO, hair: 'kid' }, o), t); }
+function addGlow(x, y, r, col, a) { if (a <= 0) return; X.save(); X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace('A', (0.55 * a).toFixed(3))); g.addColorStop(1, col.replace('A', '0')); X.fillStyle = g; X.fillRect(x - r, y - r, r * 2, r * 2); X.restore(); }
+function label(s, a = 1, col = '#fff', fg = NAVY, y = 250) { pill(s, 540, y, col, fg, 50, a); }
+function flash(t, t0, d = 0.3, a = 0.8, col = '255,255,255') { const e = t - t0; if (e < 0 || e > d) return; X.fillStyle = `rgba(${col},${a * (1 - e / d)})`; X.fillRect(0, 0, W, H); }
+function bigText(s, x, y, size, col, a = 1, sc = 1) { if (a <= 0) return; X.save(); X.globalAlpha = a; X.translate(x, y); X.scale(sc, sc); X.font = `${size}px P`; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = size * 0.16; X.strokeStyle = '#05070c'; X.strokeText(s, 0, 0); X.fillStyle = col; X.fillText(s, 0, 0); X.restore(); }
+// ---------- ants, top-down ----------
+function ant(x, y, ang, s, t, ph = 0, col = '#3a1d14') { X.save(); X.translate(x, y); X.rotate(ang); X.scale(s, s); X.strokeStyle = col; X.lineWidth = 2.6; X.lineCap = 'round';
+  for (let k = 0; k < 3; k++) for (const sd of [-1, 1]) { const sw = Math.sin(t * 22 + ph + k * 2.1 + (sd > 0 ? Math.PI : 0)) * 0.35; const bx = -4 + k * 7; X.beginPath(); X.moveTo(bx, 0); X.lineTo(bx + 4 + sw * 8, sd * 11); X.lineTo(bx + 2 + sw * 12, sd * 18); X.stroke(); }
+  X.fillStyle = col; X.beginPath(); X.ellipse(-13, 0, 9, 6.5, 0, 0, 7); X.fill(); X.beginPath(); X.ellipse(0, 0, 6, 4, 0, 0, 7); X.fill(); X.beginPath(); X.ellipse(10, 0, 5.5, 5, 0, 0, 7); X.fill();
+  X.beginPath(); X.moveTo(13, -2); X.quadraticCurveTo(20, -8, 24, -6); X.moveTo(13, 2); X.quadraticCurveTo(20, 8, 24, 6); X.lineWidth = 1.8; X.stroke(); X.fillStyle = 'rgba(255,255,255,.25)'; X.beginPath(); X.ellipse(-15, -2, 3, 2, 0, 0, 7); X.fill(); X.restore(); }
+function ground(t) { X.fillStyle = '#9b7a52'; X.fillRect(0, 0, W, H); for (let q = 0; q < 220; q++) { const x = (q * 137.5) % W, y = (q * 251.3) % H, r = 3 + (q * 7) % 9; X.fillStyle = q % 3 ? 'rgba(80,58,36,.35)' : 'rgba(200,170,120,.3)'; X.beginPath(); X.ellipse(x, y, r, r * 0.7, q, 0, 7); X.fill(); }
+  for (const [x, y, r, rot, c] of [[150, 420, 70, 0.6, '#5f8a3a'], [930, 1250, 90, -0.4, '#6f9a44'], [860, 380, 50, 1.2, '#b0703a'], [200, 1350, 60, 2.2, '#c08a3a']]) { X.save(); X.translate(x, y); X.rotate(rot); X.fillStyle = c; X.beginPath(); X.ellipse(0, 0, r, r * 0.45, 0, 0, 7); X.fill(); X.strokeStyle = 'rgba(0,0,0,.25)'; X.lineWidth = 3; X.beginPath(); X.moveTo(-r, 0); X.lineTo(r, 0); X.stroke(); X.restore(); }
+  for (const [x, y, r] of [[780, 700, 26], [300, 1080, 34], [640, 1420, 20], [420, 560, 18]]) { X.fillStyle = '#7d6a58'; X.beginPath(); X.ellipse(x, y, r, r * 0.8, 0, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.18)'; X.beginPath(); X.ellipse(x - r * 0.3, y - r * 0.3, r * 0.4, r * 0.25, 0, 0, 7); X.fill(); } }
+const MILL = [[200, 34, 0], [260, 44, 0.3], [320, 54, 0.6]]; // radius, count, offset
+function antMill(t, cx, cy, sc = 1, speed = 0.35, hl = -1) { X.save(); X.translate(cx, cy); X.scale(sc, sc); MILL.forEach(([r, n, o], ri) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + o + t * speed * (200 / r); const x = Math.cos(a) * r, y = Math.sin(a) * r; ant(x, y, a + Math.PI / 2, 1.15, t, i * 1.7, ri === 1 && i === hl ? '#c0392b' : '#3a1d14'); } }); X.restore(); }
+// ---------- people, top-down ----------
+function tperson(x, y, ang, shirt, hair, t, ph = 0, s = 1) { X.save(); X.translate(x, y); X.rotate(ang); X.scale(s, s); const sw = Math.sin(t * 8 + ph) * 6;
+  X.fillStyle = 'rgba(0,0,0,.18)'; X.beginPath(); X.ellipse(-4, 6, 30, 44, 0, 0, 7); X.fill();
+  X.fillStyle = '#e8b98f'; X.beginPath(); X.ellipse(sw, -40, 9, 9, 0, 0, 7); X.fill(); X.beginPath(); X.ellipse(-sw, 40, 9, 9, 0, 0, 7); X.fill();
+  X.fillStyle = shirt; X.beginPath(); X.ellipse(0, 0, 22, 40, 0, 0, 7); X.fill(); X.fillStyle = '#e8b98f'; X.beginPath(); X.arc(4, 0, 17, 0, 7); X.fill(); X.fillStyle = hair; X.beginPath(); X.arc(-1, 0, 16, 0, 7); X.fill(); X.restore(); }
+const SHIRTS = ['#3d7bd9', '#5aa86a', '#e2a43a', '#7b6cff', '#3fb5b0', '#c96a9a', '#6b7a8f', '#e07a3a'], HAIRS = ['#3a2a1e', '#1d1410', '#6b4a2a', '#2a2a2a', '#8a5a2a'];
+function peopleRing(t, cx, cy, R, n, speed, heroIdx, opts = {}) { const out = []; for (let i = 0; i < n; i++) { let a = i / n * Math.PI * 2 + t * speed, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R, ang = a + Math.PI / 2; const off = (opts.off && opts.off[i]) || 0;
+    if (off > 0) { const ox = Math.cos(a) * off * 330, oy = Math.sin(a) * off * 330; x += ox; y += oy; ang = lerp(ang, a, Math.min(1, off * 3)); }
+    out.push([x, y]); tperson(x, y, ang, i === heroIdx ? HERO : SHIRTS[i % 8], HAIRS[i % 5], t, i, 1.55); } return out; }
+// ---------- classroom (Asch) ----------
+const SEATS = 8, HEROSEAT = 6; const seatX = i => 110 + i * 123;
+function room(t, dim = 0) { X.fillStyle = '#e9e2d2'; X.fillRect(0, 0, W, 1300); X.fillStyle = '#ddd4c0'; X.fillRect(0, 1000, W, 300); X.fillStyle = '#b39a74'; X.fillRect(0, 1300, W, 620); if (dim) { X.fillStyle = `rgba(20,24,40,${dim})`; X.fillRect(0, 0, W, H); } }
+function card(x, y, s, a = 1, hiC = 0) { if (a <= 0) return; X.save(); X.globalAlpha = a; X.translate(x, y); X.scale(s, s); X.fillStyle = 'rgba(0,0,0,.18)'; X.fillRect(-356, -186, 720, 380); rr(-360, -190, 720, 380, 14, '#fff');
+  X.strokeStyle = INK; X.lineWidth = 12; X.lineCap = 'butt'; X.beginPath(); X.moveTo(-250, -100); X.lineTo(-250, 120); X.stroke(); X.font = '34px P'; X.textAlign = 'center'; X.fillStyle = INK; X.fillText('X', -250, 165);
+  X.strokeStyle = '#ddd'; X.lineWidth = 3; X.beginPath(); X.moveTo(-160, -140); X.lineTo(-160, 160); X.stroke();
+  [[-40, 140, 'A'], [90, 300, 'B'], [220, 220, 'C']].forEach(([lx, len, L]) => { const hl = L === 'C' && hiC > 0; X.strokeStyle = hl ? GRN : INK; X.lineWidth = 12; X.beginPath(); X.moveTo(lx, 120 - len); X.lineTo(lx, 120); X.stroke(); X.fillStyle = hl ? GRN : INK; X.fillText(L, lx, 165); }); X.restore(); }
+function table() { rr(30, 1180, 1020, 46, 10, '#8a5a3a'); rr(30, 1226, 1020, 120, 0, '#7a4e32'); }
+function seatPeople(t, o = {}) { for (let i = 0; i < SEATS; i++) { const isH = i === HEROSEAT, x = seatX(i); const sh = isH ? HERO : (o.grey ? lerp(0, 1, 1) && ACTC : SHIRTS[i]);
+    const opts = Object.assign({ shirt: isH ? HERO : (o.grey ? ACTC : SHIRTS[i]), hair: isH ? 'kid' : ['slick', 'curl', 'bun', 'slick', 'curl', 'bun', 'slick', 'curl'][i], noLegs: true, eyes: 'open', mouth: 'flat', look: isH ? -1 : 0 }, isH ? (o.hero || {}) : ((o.each && o.each(i)) || {}));
+    guy(x, 1290, 0.68, opts, t); } table(); }
+function bubble(x, y, s, txt, col, p) { if (p <= 0) return; X.save(); X.translate(x, y); X.scale(p, p); rr(-44, -44, 88, 76, 22, '#fff'); X.fillStyle = '#fff'; X.beginPath(); X.moveTo(-10, 30); X.lineTo(0, 52); X.lineTo(12, 30); X.fill(); X.font = '52px P'; X.textAlign = 'center'; X.fillStyle = col; X.fillText(txt, 0, 14); X.restore(); }
+// ---------- scenes ----------
+const SC = {
+  hook(t, u) { const z = lerp(1.0, 1.18, sm(t / 4)); X.save(); X.translate(540, 900); X.rotate(t * 0.04); X.scale(z, z); X.translate(-540, -900); ground(t); antMill(t, 540, 900, 1.25); X.restore();
+    addGlow(540, 900, 520, 'rgba(255,230,180,A)', 0.25); bigText("THEY'LL WALK", 540, 300, 96, '#fff'); bigText('UNTIL THEY DIE', 540, 400, 96, RED); },
+  hook2(t, u) { const ts = seg('hook2').start, tf = ev('front'), z = lerp(1.6, 2.1, sm(u)); X.save(); X.translate(540, 900); X.scale(z, z); X.translate(-540 - 260, -900); ground(t); const hl = 5; antMill(t, 540, 900, 1.05, 0.35, hl);
+    if (t > tf - 0.1) { const r = 260 * 1.05, n = 44, o = 0.3, sp = 0.35 * (200 / 260); for (let i = 0; i < 9; i++) { const a0 = (hl + i) / n * Math.PI * 2 + o + t * sp, a1 = (hl + i + 1) / n * Math.PI * 2 + o + t * sp; const p = after(t, tf + i * 0.06, 0.2); if (p <= 0) continue; X.save(); X.globalAlpha = p; X.strokeStyle = GOLD; X.lineWidth = 4; X.beginPath(); X.arc(540, 900, r - 26, a0 + 0.02, a1 - 0.02); X.stroke(); const ax = 540 + Math.cos(a1 - 0.02) * (r - 26), ay = 900 + Math.sin(a1 - 0.02) * (r - 26); X.translate(ax, ay); X.rotate(a1 + Math.PI / 2); X.fillStyle = GOLD; X.beginPath(); X.moveTo(8, 0); X.lineTo(-6, -7); X.lineTo(-6, 7); X.fill(); X.restore(); } }
+    X.restore(); const tw = ev('nowall'), tt = ev('notrap'); pill('NO WALL', 330, 330, '#fff', NAVY, 54, after(t, tw - 0.05, 0.25)); pill('NO TRAP', 750, 330, '#fff', NAVY, 54, after(t, tt - 0.05, 0.25)); label('JUST FOLLOWING', after(t, tf, 0.3), GOLD, NAVY, 450); },
+  turn(t, u) { X.fillStyle = '#f2e6d0'; X.fillRect(0, 0, W, H); hero(540, 1420, 1.25, { eyes: 'happy', mouth: 'smile', hl: [60, -190], hr: [-60, -190], headTilt: 0.12 }, t); label('YOU\'D NEVER...', after(t, seg('turn').start + 0.1, 0.25)); },
+  asch1(t, u) { room(t); const tc = ev('card'), tw = ev('which'); pill('1951', 540, 250, NAVY, '#fff', 54, after(t, seg('asch1').start, 0.25) * cl((tw - 0.1 - t) / 0.15)); card(540, 620, 1.0, cl(back((t - tc + 0.1) / 0.35)));
+    seatPeople(t, { hero: { eyes: 'open', mouth: 'flat', look: 0, lookY: -1 }, each: () => ({ lookY: -1 }) }); label('WHICH ONE MATCHES X?', after(t, tw - 0.1, 0.25), GOLD, NAVY, 250); },
+  asch2(t, u) { room(t); card(540, 620, 1.0, 1); const ta = ev('actor'), tb = ev('obo'), grey = t > ta;
+    seatPeople(t, { grey, hero: { eyes: t > tb + 1.2 ? 'wide' : 'open', mouth: t > tb + 1.2 ? 'shock' : 'flat', look: -1, sweat: t > tb + 1 }, each: i => ({ mouth: t > tb + i * 0.3 ? 'o' : 'flat', look: 1 }) });
+    let k = 0; for (let i = 0; i < SEATS; i++) { if (i === HEROSEAT) continue; bubble(seatX(i), 860, 1, 'B', RED, back((t - tb - k * 0.3) / 0.25)); k++; }
+    if (grey) pill('ALL ACTORS', 540, 250, RED, '#fff', 50, after(t, ta, 0.25)); bubble(seatX(HEROSEAT), 860, 1, '?', NAVY, after(t, tb + 2.2, 0.25)); },
+  asch3(t, u) { X.fillStyle = NAVY; X.fillRect(0, 0, W, H); const t0 = ev('tof'); for (let k = 0; k < 4; k++) { const p = back((t - t0 - k * 0.18) / 0.3); if (p <= 0) continue; const x = 165 + k * 250, went = k < 3; X.save(); X.translate(x, 900); X.scale(p, p); el(0, -90, 70, 70, went ? RED : '#9aa3b2'); rr(-90, 0, 180, 190, 80, went ? RED : '#9aa3b2'); X.restore(); }
+    bigText('3 OUT OF 4', 540, 560, 120, '#fff', after(t, t0, 0.3)); bigText('WENT ALONG AT LEAST ONCE', 540, 1260, 56, RED, after(t, t0 + 0.8, 0.3)); },
+  recall(t, u) { ground(t); X.fillStyle = 'rgba(20,24,40,.35)'; X.fillRect(0, 0, W, H); peopleRing(t, 540, 860, 340, 12, 0.28, 3); bigText('NO WALL. NO TRAP.', 540, 300, 80, '#fff', after(t, seg('recall').start, 0.3)); },
+  you(t, u) { const tl = ev('laugh'), ts = ev('shoes'), tp = ev('plans');
+    if (t < ts) { X.fillStyle = '#ffe9c4'; X.fillRect(0, 0, W, H); for (let i = 0; i < 4; i++) guy(170 + i * 250, 1380, 0.9, { shirt: SHIRTS[i + 1], hair: ['slick', 'curl', 'bun', 'slick'][i], eyes: 'happy', mouth: 'grin', bob: Math.abs(Math.sin(t * 9 + i)) * 14 }, t); hero(920, 1380, 0.9, { eyes: 'happy', mouth: 'grin', bob: Math.abs(Math.sin(t * 9 + 5)) * 14 }, t); bubble(990, 900, 1.2, '?', NAVY, after(t, tl + 0.4, 0.25));
+      for (let q = 0; q < 6; q++) { const e = ((t * 1.3 + q / 6) % 1); bigText('HA', 120 + q * 170, 700 - e * 160, 60, GOLD, 1 - e); } label('LAUGH ANYWAY', after(t, tl, 0.25)); }
+    else if (t < tp) { X.fillStyle = '#e6eef7'; X.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) { const x = 140 + (i % 3) * 400, y = 620 + Math.floor(i / 3) * 440, p = back((t - ts - i * 0.07) / 0.3); if (p <= 0) continue; X.save(); X.translate(x, y); X.scale(p * 1.4, p * 1.4); rr(-110, -20, 220, 70, 30, '#fff'); rr(-110, 30, 220, 26, 10, '#e2453a'); rr(-70, -48, 90, 40, 18, '#fff'); for (let l = 0; l < 4; l++) rr(-60 + l * 22, -16, 12, 8, 3, '#e2453a'); X.restore(); } label('SAME SHOES', after(t, ts, 0.25)); }
+    else { X.fillStyle = '#efe6ff'; X.fillRect(0, 0, W, H); for (let i = 0; i < 4; i++) { const x = 170 + i * 250, isH = i === 3; guy(x, 1420, 0.85, { shirt: isH ? HERO : SHIRTS[i + 2], hair: isH ? 'kid' : ['slick', 'curl', 'bun'][i], eyes: 'open', mouth: 'smile', lookY: -1 }, t); const p = back((t - tp - i * 0.12) / 0.3); if (p <= 0) continue;
+        X.save(); X.translate(x, 760); X.scale(p, p); el(0, 0, 105, 85, '#fff'); el(-40, 110, 14, 14, '#fff'); el(-30, 150, 8, 8, '#fff'); rr(-48, -20, 96, 60, 6, '#3d7bd9'); X.fillStyle = '#d43a3a'; X.beginPath(); X.moveTo(-58, -20); X.lineTo(0, -62); X.lineTo(58, -20); X.fill(); rr(-12, 10, 24, 30, 3, '#fff'); X.restore(); }
+      label('SAME PLANS', after(t, tp, 0.25)); } },
+  out1(t, u) { room(t); const tr = ev('right'), hc = t > tr; card(540, 620, 1.0, 1, hc ? 1 : 0); const ally = 2;
+    seatPeople(t, { grey: true, hero: { eyes: hc ? 'wide' : 'open', mouth: hc ? 'o' : 'flat', look: -1 }, each: i => ({ shirt: i === ally && hc ? GRN : ACTC }) });
+    let k = 0; for (let i = 0; i < SEATS; i++) { if (i === HEROSEAT) continue; const isA = i === ally; bubble(seatX(i), 860, 1, isA && hc ? 'C' : 'B', isA && hc ? GRN : RED, isA ? (hc ? back((t - tr) / 0.3) : 1) : 0.75); k++; }
+    if (hc) addGlow(seatX(ally), 860, 160, 'rgba(80,220,120,A)', 0.6); label('ONE HONEST ANSWER', after(t, tr, 0.25), GRN, NAVY); },
+  out2(t, u) { X.fillStyle = NAVY; X.fillRect(0, 0, W, H); const te = ev('eighty'), k = sm((t - te + 0.4) / 0.7), v = lerp(32, 5, k);
+    X.font = '44px P'; X.textAlign = 'center'; X.fillStyle = '#cfd6e4'; X.fillText('WENT ALONG WITH THE ROOM', 540, 420);
+    rr(240, 1180 - 600 * 32 / 32, 220, 600, 16, 'rgba(255,77,94,.35)'); rr(620, 1180 - 600 * v / 32, 220, 600 * v / 32, 16, v < 10 ? GRN : RED);
+    X.font = '64px P'; X.fillStyle = '#fff'; X.fillText('32%', 350, 560); X.fillText(Math.round(v) + '%', 730, 1180 - 600 * v / 32 - 30); X.font = '34px P'; X.fillStyle = '#9aa3b2'; X.fillText('EVERYONE', 350, 1240); X.fillText('AGREES', 350, 1282); X.fillText('ONE PERSON', 730, 1240); X.fillText('DOESN\'T', 730, 1282);
+    bigText('-80%', 540, 300, 140, GRN, after(t, te, 0.3), back((t - te) / 0.35)); },
+  phil(t, u) { const ty = wordT('phil', 'you'), tc = wordT('phil', 'ants'); ground(t);
+    if (t < ty) { X.save(); X.globalAlpha = t < tc ? 0.3 : 1; antMill(t, 540, 880, 1.0); X.restore(); if (t >= tc) bigText("THEY CAN'T STEP OFF", 540, 300, 72, '#fff', after(t, tc, 0.3)); else { bigText('ONE PERSON', 540, 300, 96, GRN, after(t, seg('phil').start, 0.3)); } }
+    else { const off = sm((t - ty) / 1.6); peopleRing(t, 540, 860, 340, 12, 0.28, 3, { off: { 3: off } }); addGlow(540 + 0, 860, 600, 'rgba(255,90,80,A)', 0.12); bigText('YOU CAN', 540, 300, 110, GRN, after(t, ty, 0.3), back((t - ty) / 0.35)); } },
+  phil2(t, u) { ground(t); const ts = seg('phil2').start, tf = ev('first'); const off = { 3: 1 }; [2, 1, 0].forEach((j, k) => off[j] = sm((t - ts - 0.6 - k * 0.7) / 1.4)); peopleRing(t, 540, 860, 340, 12, 0.28 * (1 - sm((t - ts) / 2)), 3, { off }); label('SOMEONE GOES FIRST', after(t, tf - 0.2, 0.3), GRN, NAVY); },
+  ask(t, u) { X.fillStyle = NAVY; X.fillRect(0, 0, W, H); X.save(); X.globalAlpha = 0.18; antMill(t, 540, 900, 1.1); X.restore(); const a = after(t, seg('ask').start, 0.3);
+    bigText('WHO ARE YOU', 540, 640, 110, '#fff', a); bigText('FOLLOWING?', 540, 770, 110, GOLD, a); pill('COMMENT BELOW', 540, 1150, GOLD, NAVY, 48, after(t, ev('who') + 0.8, 0.3)); },
+};
+SC.end = SC.ask;
+// ---------- loop + captions ----------
+function chunks(words) { const out = []; let cur = []; for (const w of words) { cur.push(w); const len = cur.reduce((a, c) => a + c[0].length + 1, 0); if (cur.length >= 3 || len > 13 || /[.,?!]$/.test(w[0])) { out.push(cur); cur = []; } } if (cur.length) out.push(cur); return out; }
+let CH = null;
+window.frame = (t) => {
+  if (!T) return; if (!CH) CH = T.segs.map(s => chunks(s.words || [])); const sh = shotAt(t), n = sh.name; SHK = 0;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H); X.save(); SC[n](t, sh.u); X.restore();
+  if (SHK > 0) { const img = X.getImageData(0, 0, W, H); X.fillStyle = '#000'; X.fillRect(0, 0, W, H); X.putImageData(img, Math.sin(t * 97) * SHK, Math.cos(t * 83) * SHK); }
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.save(); X.globalCompositeOperation = 'overlay'; X.fillStyle = X.createPattern(GRAIN, 'repeat'); X.translate((t * 977) % 256, (t * 613) % 256); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
+  const vg = X.createRadialGradient(540, 900, 550, 540, 960, 1300); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.4)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  if (n === 'end') return;
+  const list = CH[sh.i]; let cur = null; for (const c of list) if (t >= c[0][1]) cur = c; if (!cur && sh.i === 0 && list.length) cur = list[0]; if (!cur) return; const pop = 1 + 0.16 * Math.exp(-Math.max(0, t - cur[0][1]) * 14); X.save(); X.translate(540, 1610); X.scale(pop, pop); X.font = '88px P'; X.textAlign = 'left'; const ws = cur.map(c => c[0].replace(/[.,?]/g, '').toUpperCase()), wd = ws.map(w => X.measureText(w + ' ').width), tot = wd.reduce((a, b) => a + b, 0) - X.measureText(' ').width; let x = -tot / 2; X.lineJoin = 'round';
+  ws.forEach((w, k) => { const on = t >= cur[k][1] && (k === cur.length - 1 || t < cur[k + 1][1]); X.lineWidth = 20; X.strokeStyle = '#05070c'; X.strokeText(w, x, 0); X.fillStyle = on ? '#ffffff' : GOLD; X.fillText(w, x, 0); x += wd[k]; }); X.restore();
+};
+const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 16; } g.putImageData(d, 0, 0); return c; })();
+</script></body></html>
