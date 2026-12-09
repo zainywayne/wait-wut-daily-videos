@@ -1,0 +1,80 @@
+{
+ "voice": "cartesia:7edf9efb-58fc-46ba-a648-3a00a86b111b",
+ "scenes": [
+  {
+   "shot": "s1",
+   "text": "If a dragon egg hatches in your backyard, you've got a new pet. But he's shivering, and turning grey. He's cold blooded.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s2",
+   "text": "So you drag out the barbecue, and he curls up on the hot coals. That's the nest.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s3",
+   "text": "Then he sneezes, and the fence catches fire. So you fill a kiddie pool, right next to the grill.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s4",
+   "text": "He won't touch the dog food. He eats the bag of charcoal instead. Now his sneezes are bigger.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s5",
+   "text": "Then your spoons start disappearing. Your keys. The neighbor's hubcaps. He's building a pile.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s6",
+   "text": "So you lock everything shiny in the garage. That night, he melts the garage door, and sleeps on the pile.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s7",
+   "text": "On Friday, you find him on the coals. Grey. Cold. Not moving. You think he's dead.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s8",
+   "text": "But that's just his old skin. The real one is behind you. And he's the size of the garage.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s9",
+   "text": "Then your neighbor films him over the fence. Now there's a truck outside, and a man with a net at your gate.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s10",
+   "text": "So you throw a tarp over him, and say he's a hot air balloon. The man asks for a ride.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s11",
+   "text": "The dragon breathes once. The tarp fills up, and floats away, with the man still holding on.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s12",
+   "text": "That night, the sky turns orange. Something huge is circling your house. His mom came to take him home.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s13",
+   "text": "But he won't leave without you.",
+   "pause": 0.7
+  },
+  {
+   "shot": "s14",
+   "text": "So now you live in a cave, on a mountain of gold. He built you a backyard. Your fence. Your grill. And charcoal for dinner.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s15",
+   "text": "Because you're the shiniest thing he owns.",
+   "pause": 1.2
+  }
+ ]
+}
