@@ -55,7 +55,7 @@ def crickets(t0, t1, amp=0.008):
 def ping(t0, amp=0.05): add(t0, tone(1568, 0.5, amp, 8)); add(t0 + 0.07, tone(2093, 0.6, amp, 7))
 def piano(t0, f, amp=0.05, d=3): add(t0, tone(f, d, amp, 1.6) + tone(f * 2, d, amp * 0.3, 2.6) + tone(f * 3, d, amp * 0.1, 4))
 EV["bulb"] = wt("s3", "bulb"); click(EV["bulb"] - 0.05); hum(EV["bulb"], T_["s7"], 0.01)
-crickets(0, T_["s7"]); flut(0, T_["s7"], 0.018)
+crickets(0, T_["s7"])
 hits = [0.35, 1.25, 2.1]; EV["hits"] = hits
 for h in hits: bonk(h, 0.1)
 EV["tilts"] = wt("s4", "tilts"); EV["turns"] = wt("s4", "turns"); EV["turns2"] = wt("s4", "turns", 1)
