@@ -1,0 +1,16 @@
+h1|A fish once spent three months smashing its face into a wall it couldn't see.|0.4
+s1|A scientist put a hungry pike in a tank. On the other side of a glass wall, he put the small fish it loves to eat.|0.3
+s2|The pike charged. And hit the glass. Again. And again. Sometimes so hard, it knocked itself out cold.|0.3
+s3|For three months, it kept attacking. Then one day, it just stopped.|0.4
+s4|So the scientist pulled the glass out.|0.4
+s5|The little fish swam right up to its mouth. And the pike didn't move.|0.3
+s6|It never attacked those fish again.|0.6
+s7|But here's the strange part. When the scientist dropped in new fish, the pike ate them instantly.|0.3
+s8|It could still hunt. It had just learned that those fish were impossible.|0.5
+s9|Charles Darwin wrote about this pike. A century later, psychologists gave it a name. Learned helplessness.|0.6
+s10|And you have glass walls too.|0.5
+s11|The test you failed once, so now you're just bad at math. The person who said no, so you never ask again. The tryout you didn't make.|0.4
+s12|You hit the glass when you were smaller. And you're still swimming around a wall that isn't there anymore.|0.5
+s13|Notice how new things feel easy? Nobody ever told you those were impossible.|0.5
+s14|So the next time something feels impossible, swim at it one more time.|0.4
+s15|The glass might have been pulled out years ago.|1.4
