@@ -4,82 +4,77 @@
   {
    "shot": "h1",
    "text": "A fish once spent three months smashing its face into a wall it couldn't see.",
-   "pause": 0.4
+   "pause": 0.3
   },
   {
    "shot": "s1",
    "text": "A scientist put a hungry pike in a tank. On the other side of a glass wall, he put the small fish it loves to eat.",
-   "pause": 0.3
+   "pause": 0.22
   },
   {
    "shot": "s2",
-   "text": "The pike charged. And hit the glass. Again. And again. Sometimes so hard, it knocked itself out cold.",
-   "pause": 0.3
+   "text": "The pike charged. And hit the glass. Again. And again.",
+   "pause": 0.22
   },
   {
    "shot": "s3",
    "text": "For three months, it kept attacking. Then one day, it just stopped.",
-   "pause": 0.4
+   "pause": 0.3
   },
   {
    "shot": "s4",
    "text": "So the scientist pulled the glass out.",
-   "pause": 0.4
+   "pause": 0.3
   },
   {
    "shot": "s5",
    "text": "The little fish swam right up to its mouth. And the pike didn't move.",
-   "pause": 0.3
-  },
-  {
-   "shot": "s6",
-   "text": "It never attacked those fish again.",
-   "pause": 0.6
+   "pause": 0.22
   },
   {
    "shot": "s7",
    "text": "But here's the strange part. When the scientist dropped in new fish, the pike ate them instantly.",
-   "pause": 0.3
+   "pause": 0.22
   },
   {
    "shot": "s8",
    "text": "It could still hunt. It had just learned that those fish were impossible.",
-   "pause": 0.5
+   "pause": 0.38
   },
   {
    "shot": "s9",
-   "text": "Charles Darwin wrote about this pike. A century later, psychologists gave it a name. Learned helplessness.",
-   "pause": 0.6
+   "text": "Learned helplessness.",
+   "pause": 0.7
   },
   {
    "shot": "s10",
    "text": "And you have glass walls too.",
-   "pause": 0.5
+   "pause": 0.38
   },
   {
    "shot": "s11",
-   "text": "The test you failed once, so now you're just bad at math. The person who said no, so you never ask again. The tryout you didn't make.",
-   "pause": 0.4
+   "text": "The test you failed once, so now you're just bad at math. The person who said no, so you never ask again.",
+   "pause": 0.3
   },
   {
    "shot": "s12",
    "text": "You hit the glass when you were smaller. And you're still swimming around a wall that isn't there anymore.",
-   "pause": 0.5
+   "pause": 0.38
   },
   {
    "shot": "s13",
    "text": "Notice how new things feel easy? Nobody ever told you those were impossible.",
-   "pause": 0.5
+   "pause": 0.38
   },
   {
    "shot": "s14",
    "text": "So the next time something feels impossible, swim at it one more time.",
-   "pause": 0.4
+   "pause": 0.3
   },
   {
    "shot": "s15",
    "text": "The glass might have been pulled out years ago.",
-   "pause": 1.4
+   "pause": 1.05
   }
  ]
 }
