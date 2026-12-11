@@ -1,0 +1,70 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "A waiter once remembered every order in a packed caf\u00e9, without writing one down.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s1",
+   "text": "But the second a table paid, he forgot it. Completely.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s2",
+   "text": "A psychologist named Kurt Lewin asked him why. He didn't know.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s3",
+   "text": "So Lewin's student, Bluma Zeigarnik, tested it. She stopped people halfway through simple tasks.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s4",
+   "text": "The unfinished ones stuck.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s5",
+   "text": "Your brain treats anything unfinished like an unpaid bill. It keeps the tab open.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s6",
+   "text": "And you're carrying more open tabs than you think.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s7",
+   "text": "The text you never answered. The thing you started, and dropped. The argument that never ended.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s8",
+   "text": "That's why your head gets so loud at 2 AM.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s9",
+   "text": "So how do you close them?",
+   "pause": 0.4
+  },
+  {
+   "shot": "s10",
+   "text": "You don't have to finish them. Researchers found that just writing down a plan was enough to quiet them.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s11",
+   "text": "The waiter forgot the moment he got paid. Your brain just needs to know when it's getting paid.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s12",
+   "text": "This whole video was made of open tabs. You just closed the last one.",
+   "pause": 1.2
+  }
+ ]
+}
