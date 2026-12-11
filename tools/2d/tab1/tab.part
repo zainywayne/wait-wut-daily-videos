@@ -3,6 +3,42 @@ let SHX = 0, SHY = 0;
 function kick(t, t0, amp, d = 0.35) { const e = t - t0; if (e < 0 || e > d) return; const k = (1 - e / d) * amp; SHX += Math.sin(e * 90) * k; SHY += Math.cos(e * 77) * k; }
 function cam2(z, cx, cy) { camT(z, cx + SHX / z, cy + SHY / z); }
 const pop = (t, t0, d = 0.35) => t < t0 ? 0 : back((t - t0) / d);
+// ---------- faces (skin heads with hair) ----------
+const BOY = { hd: 'messy', hairC: '#3a2418', skin: '#e9b98f' }, WAITER = { plain: true, hd: 'slick', hairC: '#1e140e', skin: '#f1c39c', stache: true }, LEWIN = { plain: true, hd: 'bald', hairC: '#5a4636', skin: '#f0c7a4', glasses: true }, ZEIG = { plain: true, hd: 'bun', hairC: '#3a2018', skin: '#f5d2b6' }, PART = { hd: 'curly', hairC: '#24160e', skin: '#a8714e' };
+const PAT = [{ hd: 'bun', hairC: '#8a4a2a', skin: '#f5d2b6' }, { hd: 'slick', hairC: '#2a1a12', skin: '#c58a5e' }, { hd: 'curly', hairC: '#1a120c', skin: '#7a4a32' }, { hd: 'bald', hairC: '#9a9a9a', skin: '#f0c7a4', glasses: true }, { hd: 'messy', hairC: '#c9a050', skin: '#f3cdb0' }, { hd: 'curly', hairC: '#5a2a18', skin: '#d9a074' }];
+function headSkin(o, t) { const f = o.face || 'neutral', lk = (o.look || 0) * 7, S = o.skin || '#f1c39c', Hc = o.hairC || '#2a1a12', st = o.hd; X.lineJoin = 'round'; X.lineCap = 'round';
+  X.strokeStyle = FL; X.lineWidth = 4; X.fillStyle = shd(S, -0.2); X.beginPath(); X.roundRect(-16, 30, 32, 40, 8); X.fill(); X.stroke();
+  X.fillStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.ellipse(0, 52, 26, 8, 0, 0, 7); X.fill();
+  if (st === 'bun') { X.fillStyle = Hc; X.strokeStyle = FL; X.beginPath(); X.arc(-30, -52, 24, 0, 7); X.fill(); X.stroke(); }
+  for (const sd of [-1, 1]) { X.fillStyle = shd(S, -0.08); X.strokeStyle = FL; X.beginPath(); X.ellipse(sd * 51, 6, 11, 15, 0, 0, 7); X.fill(); X.stroke(); X.strokeStyle = shd(S, -0.3); X.lineWidth = 2.5; X.beginPath(); X.arc(sd * 51, 6, 5, sd > 0 ? -1.2 : 1.9, sd > 0 ? 1.2 : 4.3); X.stroke(); X.lineWidth = 4; }
+  X.strokeStyle = FL; X.beginPath(); X.ellipse(0, 0, 52, 57, 0, 0, 7); X.fillStyle = RG(-18, -22, 4, 72, [[0, shd(S, 0.16)], [0.6, S], [1, shd(S, -0.16)]]); X.fill(); X.stroke();
+  X.fillStyle = 'rgba(255,100,100,.2)'; for (const sd of [-1, 1]) { X.beginPath(); X.ellipse(sd * 30 + lk * 0.4, 20, 11, 7, 0, 0, 7); X.fill(); }
+  X.fillStyle = Hc; X.strokeStyle = FL; X.lineWidth = 4;
+  if (st === 'slick') { X.beginPath(); X.moveTo(-54, 6); X.bezierCurveTo(-62, -62, -10, -76, 30, -66); X.bezierCurveTo(58, -58, 64, -20, 54, 6); X.bezierCurveTo(48, -22, 30, -36, 6, -38); X.quadraticCurveTo(-30, -40, -42, -20); X.quadraticCurveTo(-50, -8, -54, 6); X.fill(); X.stroke();
+    X.strokeStyle = 'rgba(255,255,255,.35)'; X.beginPath(); X.moveTo(-28, -54); X.quadraticCurveTo(2, -66, 30, -57); X.stroke(); X.strokeStyle = 'rgba(0,0,0,.45)'; X.lineWidth = 3; X.beginPath(); X.moveTo(-16, -62); X.quadraticCurveTo(-12, -48, -20, -38); X.stroke(); }
+  else if (st === 'messy') { X.beginPath(); X.moveTo(-54, 8); X.bezierCurveTo(-64, -52, -30, -80, 6, -74); X.bezierCurveTo(46, -72, 66, -40, 54, 8); X.lineTo(47, -16); X.lineTo(36, -8); X.lineTo(30, -30); X.lineTo(16, -18); X.lineTo(6, -36); X.lineTo(-8, -20); X.lineTo(-20, -36); X.lineTo(-30, -16); X.lineTo(-44, -26); X.closePath(); X.fill(); X.stroke();
+    X.strokeStyle = 'rgba(255,255,255,.3)'; X.beginPath(); X.moveTo(-26, -58); X.quadraticCurveTo(0, -70, 26, -60); X.stroke(); }
+  else if (st === 'bun') { X.beginPath(); X.moveTo(-54, 8); X.bezierCurveTo(-60, -58, -20, -72, 6, -70); X.bezierCurveTo(46, -66, 62, -30, 54, 8); X.bezierCurveTo(44, -30, 22, -40, 2, -40); X.bezierCurveTo(-24, -40, -46, -26, -54, 8); X.fill(); X.stroke(); X.strokeStyle = 'rgba(255,255,255,.3)'; X.beginPath(); X.moveTo(-24, -58); X.quadraticCurveTo(0, -68, 24, -60); X.stroke(); }
+  else if (st === 'bald') { for (const sd of [-1, 1]) { X.beginPath(); X.moveTo(sd * 54, 12); X.quadraticCurveTo(sd * 62, -30, sd * 36, -46); X.quadraticCurveTo(sd * 46, -20, sd * 44, 12); X.closePath(); X.fill(); X.stroke(); } X.fillStyle = 'rgba(255,255,255,.28)'; X.beginPath(); X.ellipse(-14, -40, 16, 8, -0.4, 0, 7); X.fill(); }
+  else if (st === 'curly') { for (let q = 0; q < 9; q++) { const a = -Math.PI * 0.98 + q / 8 * Math.PI * 0.96; X.beginPath(); X.arc(Math.cos(a) * 46, Math.sin(a) * 50 - 8, 19, 0, 7); X.fill(); X.stroke(); } X.beginPath(); X.ellipse(0, -36, 40, 20, 0, 0, 7); X.fill(); }
+  const BR = { neutral: [-23, -25], smile: [-25, -26], happy: [-28, -27], sad: [-32, -20], det: [-15, -27], shock: [-34, -32], closed: [-22, -24] }[f] || [-23, -25];
+  X.strokeStyle = shd(Hc === '#9a9a9a' ? '#777777' : Hc, -0.15); X.lineWidth = 6; for (const sd of [-1, 1]) { X.beginPath(); X.moveTo(sd * 9 + lk, BR[0]); X.quadraticCurveTo(sd * 20 + lk, BR[0] + (BR[1] - BR[0]) * 0.5 - 4, sd * 31 + lk, BR[1]); X.stroke(); }
+  const blink = f !== 'shock' && ((t + hsh((o.skin || '').length + (o.ph || 0)) * 3) % 3.6) < 0.11;
+  if (f === 'happy' || f === 'closed' || blink) { X.strokeStyle = FL; X.lineWidth = 5; for (const sd of [-1, 1]) { X.beginPath(); if (f === 'happy') X.arc(sd * 19 + lk, 6, 9, Math.PI * 1.1, Math.PI * 1.9); else { X.moveTo(sd * 19 + lk - 9, 2); X.quadraticCurveTo(sd * 19 + lk, 7, sd * 19 + lk + 9, 2); } X.stroke(); } }
+  else { const ex = f === 'shock' ? 12 : 10, ey = f === 'shock' ? 15 : 12; for (const sd of [-1, 1]) { X.fillStyle = '#fff'; X.strokeStyle = FL; X.lineWidth = 3; X.beginPath(); X.ellipse(sd * 19 + lk * 0.5, 2, ex, ey, 0, 0, 7); X.fill(); X.stroke();
+      X.fillStyle = '#3a2414'; X.beginPath(); X.arc(sd * 19 + lk, 3, f === 'shock' ? 5 : 7, 0, 7); X.fill(); X.fillStyle = '#fff'; X.beginPath(); X.arc(sd * 19 + lk + 2.5, -0.5, 2.4, 0, 7); X.fill();
+      if (f === 'sad' || f === 'det') { X.strokeStyle = shd(S, -0.35); X.lineWidth = 3; X.beginPath(); X.moveTo(sd * 19 + lk * 0.5 - 10, -6); X.quadraticCurveTo(sd * 19, -10, sd * 19 + lk * 0.5 + 10, -6); X.stroke(); } } }
+  const mx = lk * 0.6; X.strokeStyle = shd(S, -0.38); X.lineWidth = 3.5; X.beginPath(); X.moveTo(2 + mx, 8); X.quadraticCurveTo(9 + mx, 20, 0 + mx, 22); X.stroke();
+  X.strokeStyle = FL; X.lineWidth = 4;
+  if (f === 'happy') { X.fillStyle = '#7a2a2a'; X.beginPath(); X.moveTo(mx - 16, 30); X.quadraticCurveTo(mx, 54, mx + 16, 30); X.closePath(); X.fill(); X.stroke(); X.fillStyle = '#fff'; X.fillRect(mx - 11, 30, 22, 5); }
+  else if (f === 'smile') { X.beginPath(); X.arc(mx, 24, 14, 0.22 * Math.PI, 0.78 * Math.PI); X.stroke(); }
+  else if (f === 'sad') { X.beginPath(); X.arc(mx, 48, 12, 1.22 * Math.PI, 1.78 * Math.PI); X.stroke(); }
+  else if (f === 'shock') { X.fillStyle = '#5a1a1a'; X.beginPath(); X.ellipse(mx, 38, 7, 10, 0, 0, 7); X.fill(); X.stroke(); }
+  else if (f === 'det') { X.beginPath(); X.moveTo(mx - 9, 37); X.lineTo(mx + 9, 37); X.stroke(); }
+  else { X.beginPath(); X.moveTo(mx - 9, 35); X.quadraticCurveTo(mx, 38, mx + 9, 35); X.stroke(); }
+  if (o.stache) { X.fillStyle = Hc; X.strokeStyle = FL; X.lineWidth = 3; for (const sd of [-1, 1]) { X.beginPath(); X.moveTo(mx, 25); X.bezierCurveTo(mx + sd * 10, 18, mx + sd * 26, 20, mx + sd * 30, 30); X.bezierCurveTo(mx + sd * 22, 31, mx + sd * 10, 31, mx, 30); X.closePath(); X.fill(); X.stroke(); } }
+  if (o.glasses) { X.strokeStyle = '#1a1410'; X.lineWidth = 3.5; X.fillStyle = 'rgba(200,230,255,.18)'; for (const sd of [-1, 1]) { X.beginPath(); X.arc(sd * 19 + lk * 0.5, 2, 15, 0, 7); X.fill(); X.stroke(); } X.beginPath(); X.moveTo(-4 + lk * 0.5, 0); X.lineTo(4 + lk * 0.5, 0); X.stroke(); }
+  X.strokeStyle = 'rgba(255,240,210,.4)'; X.lineWidth = 3; X.beginPath(); X.arc(0, 0, 47, Math.PI * 1.1, Math.PI * 1.42); X.stroke(); }
 // ---------- props ----------
 function slipP(x, y, s, a, rot, t, o) { o = o || {}; if (a <= 0) return; X.save(); X.translate(x, y + Math.sin(t * 2 + x) * 6); X.rotate(rot + Math.sin(t * 1.3 + y) * 0.05); X.scale(s, s); X.globalAlpha = cl(a);
   glow(0, 0, 120, o.col || '255,210,120', 0.55); X.strokeStyle = FL; X.lineWidth = 4; X.lineJoin = 'round';
@@ -16,9 +52,9 @@ function thread(x0, y0, x1, y1, a, t, col = '255,205,110') { if (a <= 0) return;
 function poofFx(x, y, t0, t, s = 1, col = '255,230,190') { const e = t - t0; if (e < 0 || e > 0.9) return; X.save(); X.globalAlpha = 1 - e / 0.9; for (let q = 0; q < 9; q++) { const a = q / 9 * 7 + hsh(q + t0) , r = (20 + 120 * Math.sqrt(e)) * s; X.fillStyle = `rgba(${col},.8)`; X.beginPath(); X.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8, (26 - 20 * e) * s, 0, 7); X.fill(); } X.restore(); burst(x, y, t0, t, 10); }
 // browser tab with an icon; close-x on the right
 function tabP(x, y, s, a, k, t, o) { o = o || {}; if (a <= 0 || s <= 0.01) return; X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha = cl(a); X.lineJoin = 'round';
-  glow(0, 0, 170, o.warm ? '255,210,120' : '150,190,255', 0.5 + 0.4 * (o.hi || 0));
+  glow(0, 0, 200, o.warm ? '255,210,120' : '170,200,255', 0.7 + 0.4 * (o.hi || 0));
   X.beginPath(); X.moveTo(-110, 40); X.quadraticCurveTo(-96, 40, -92, 24); X.lineTo(-80, -30); X.quadraticCurveTo(-76, -46, -58, -46); X.lineTo(58, -46); X.quadraticCurveTo(76, -46, 80, -30); X.lineTo(92, 24); X.quadraticCurveTo(96, 40, 110, 40); X.closePath();
-  X.strokeStyle = FL; X.lineWidth = 5; O(LG(0, -46, 0, 40, [[0, '#f6f8ff'], [1, '#cfd8ee']]));
+  X.strokeStyle = FL; X.lineWidth = 5; O(LG(0, -46, 0, 40, [[0, '#f6f8ff'], [1, '#cfd8ee']])); X.save(); X.clip(); X.fillStyle = ['#3a8bff', '#ffb02e', '#ff5a5a', '#7a5cff', '#3fbf6a', '#ff4d6e'][k % 6]; X.fillRect(-120, -50, 240, 16); X.restore(); X.strokeStyle = FL; X.lineWidth = 5; X.stroke();
   X.fillStyle = 'rgba(80,90,130,.35)'; X.beginPath(); X.roundRect(-14, -12, 64, 9, 4); X.fill(); X.beginPath(); X.roundRect(-14, 6, 44, 9, 4); X.fill();
   const cx = 64, cy = 0, xr = o.xglow || 0; X.fillStyle = xr > 0 ? `rgba(255,${80 + 120 * (1 - xr) | 0},90,${0.4 + 0.6 * xr})` : 'rgba(90,100,140,.25)'; X.beginPath(); X.arc(cx, cy, 15, 0, 7); X.fill();
   X.strokeStyle = xr > 0 ? '#fff' : '#5a6488'; X.lineWidth = 4; X.lineCap = 'round'; X.beginPath(); X.moveTo(cx - 6, cy - 6); X.lineTo(cx + 6, cy + 6); X.moveTo(cx + 6, cy - 6); X.lineTo(cx - 6, cy + 6); X.stroke();
@@ -35,7 +71,7 @@ function tabIcon(k, t) { X.strokeStyle = FL; X.lineWidth = 3.5; X.lineCap = 'rou
 // ---------- cafe ----------
 const TB = [[120, 1290, 0.62, '#7d4f8f'], [420, 1290, 0.62, '#3e7a6a'], [720, 1290, 0.62, '#b0553a'], [1020, 1290, 0.62, '#4a6fb0'], [-60, 1580, 0.95, '#d1a03a'], [1140, 1580, 0.95, '#5b8f4a']];
 const SLIP = TB.map(([x, y, s], i) => [x + (i % 2 ? 20 : -20), y - (i < 4 ? 520 : 760)]);
-function cafe(t) { X.fillStyle = LG(0, -500, 0, 1250, [[0, '#4a2422'], [1, '#6a3428']]); X.fillRect(-700, -700, 2500, 1960);
+function cafe(t) { X.fillStyle = LG(0, -500, 0, 1250, [[0, '#7a3a2c'], [1, '#a35238']]); X.fillRect(-700, -700, 2500, 1960);
   X.fillStyle = 'rgba(255,220,170,.05)'; for (let x = -700; x < 1800; x += 60) X.fillRect(x, -700, 22, 1900);
   X.save(); X.translate(-120, 520); X.fillStyle = '#26140e'; X.fillRect(-230, -330, 460, 560); X.fillStyle = LG(0, -310, 0, 210, [[0, '#0f1a3a'], [1, '#2a3a66']]); X.fillRect(-206, -306, 412, 512);
   glow(120, -40, 220, '255,200,120', 0.5); X.strokeStyle = 'rgba(190,210,255,.35)'; X.lineWidth = 2; for (let q = 0; q < 26; q++) { const rx = -200 + hsh(q) * 400, ry = ((hsh(q + 3) * 520 + t * 700) % 520) - 306; X.beginPath(); X.moveTo(rx, ry); X.lineTo(rx - 6, ry + 28); X.stroke(); }
@@ -44,9 +80,9 @@ function cafe(t) { X.fillStyle = LG(0, -500, 0, 1250, [[0, '#4a2422'], [1, '#6a3
     X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = LG(0, 270, 0, 1200, [[0, 'rgba(255,200,120,.16)'], [1, 'rgba(255,200,120,0)']]); X.beginPath(); X.moveTo(lx - 66, 270); X.lineTo(lx + 66, 270); X.lineTo(lx + 300, 1250); X.lineTo(lx - 300, 1250); X.fill(); X.restore(); glow(lx, 280, 160, '255,220,150', 0.9); }
   X.fillStyle = '#2a1810'; X.fillRect(560, 760, 900, 20); for (let q = 0; q < 12; q++) { const cx = 600 + q * 64; X.fillStyle = q % 3 ? '#e8e0d0' : '#5a8a7a'; X.strokeStyle = FL; X.lineWidth = 3; X.beginPath(); X.roundRect(cx, 712 - (q % 3 ? 0 : 20), 34, q % 3 ? 48 : 68, 6); X.fill(); X.stroke(); }
   X.fillStyle = LG(0, 1050, 0, 1250, [[0, '#3b2416'], [1, '#2a180e']]); X.fillRect(-700, 1050, 2500, 200); X.strokeStyle = 'rgba(0,0,0,.35)'; X.lineWidth = 4; for (let x = -700; x < 1800; x += 170) X.strokeRect(x + 14, 1070, 140, 160); X.fillStyle = '#1e120a'; X.fillRect(-700, 1040, 2500, 14);
-  X.fillStyle = LG(0, 1250, 0, 2300, [[0, '#4a2c1c'], [1, '#1a0e08']]); X.fillRect(-700, 1250, 2500, 1100); X.strokeStyle = 'rgba(0,0,0,.25)'; X.lineWidth = 3; for (let y = 1270; y < 2300; y += 40 + (y - 1250) * 0.12) { X.beginPath(); X.moveTo(-700, y); X.lineTo(1800, y); X.stroke(); } }
+  X.fillStyle = LG(0, 1250, 0, 2300, [[0, '#6a4028'], [1, '#2a1810']]); X.fillRect(-700, 1250, 2500, 1100); X.strokeStyle = 'rgba(0,0,0,.25)'; X.lineWidth = 3; for (let y = 1270; y < 2300; y += 40 + (y - 1250) * 0.12) { X.beginPath(); X.moveTo(-700, y); X.lineTo(1800, y); X.stroke(); } }
 function table(i, t, o) { o = o || {}; const [x, y, s, sh] = TB[i]; X.save(); X.translate(x, y); X.scale(s, s); X.fillStyle = '#2a170e'; X.strokeStyle = FL; X.lineWidth = 5; X.beginPath(); X.roundRect(-60, -330, 120, 200, 20); X.fill(); X.stroke(); X.restore();
-  fig(x, y, s * 0.95, { shirt: sh, pants: '#2a2a36', face: o.face || 'neutral', look: o.look || 0, la: [-20, 100], ra: o.ra || [-30, 96], still: false, ph: i }, t);
+  fig(x, y, s * 0.95, { ...PAT[i], shirt: sh, pants: '#2a2a36', face: o.face || 'neutral', look: o.look || 0, la: [-20, 100], ra: o.ra || [-30, 96], still: false, ph: i }, t);
   X.save(); X.translate(x, y); X.scale(s, s); X.strokeStyle = FL; X.lineWidth = 5; X.fillStyle = LG(-150, 0, 150, 0, [[0, '#d8ccb6'], [0.4, '#fbf5e8'], [1, '#cbbd9f']]);
   X.beginPath(); X.ellipse(0, -140, 150, 30, 0, Math.PI, 0); X.lineTo(150, -30); X.quadraticCurveTo(110, -10, 70, -28); X.quadraticCurveTo(30, -8, -10, -28); X.quadraticCurveTo(-60, -8, -100, -26); X.quadraticCurveTo(-130, -14, -150, -30); X.closePath(); X.fill(); X.stroke();
   X.fillStyle = '#fffdf6'; X.beginPath(); X.ellipse(0, -140, 150, 30, 0, 0, 7); X.fill(); X.stroke();
@@ -54,19 +90,19 @@ function table(i, t, o) { o = o || {}; const [x, y, s, sh] = TB[i]; X.save(); X.
   X.fillStyle = '#7a5a3a'; X.beginPath(); X.roundRect(-70, -200, 14, 56, 6); X.fill(); X.stroke(); X.fillStyle = '#e04a5a'; X.beginPath(); X.arc(-63, -206, 12, 0, 7); X.fill(); X.stroke();
   if (o.coin !== undefined && t > o.coin) { const k = cl((t - o.coin) / 0.25), cy = lerp(-260, -150, k * k); glow(-10, cy, 70, '255,220,120', 1 - cl((t - o.coin - 0.3) / 1)); X.fillStyle = '#f5c542'; X.beginPath(); X.ellipse(-10, cy, 18, 18 * (k < 1 ? 1 : 0.35), 0, 0, 7); X.fill(); X.stroke(); }
   X.restore(); }
-function waiter(x, y, s, t, o) { o = o || {}; const r = fig(x, y, s, { shirt: '#f3f1ea', pants: '#15161d', face: o.face || 'neutral', look: o.look || 0, walk: o.walk, la: o.la || [-24, 128], ra: o.ra || [44, -44], flip: o.flip, tilt: o.tilt || 0 }, t);
+function waiter(x, y, s, t, o) { o = o || {}; const r = fig(x, y, s, { ...WAITER, shirt: '#f3f1ea', pants: '#15161d', face: o.face || 'neutral', look: o.look || 0, walk: o.walk, la: o.la || [-24, 128], ra: o.ra || [80, -12], flip: o.flip, tilt: o.tilt || 0 }, t);
   X.save(); X.translate(x, y); X.scale(s * (o.flip ? -1 : 1), s); X.strokeStyle = FL; X.lineWidth = 4;
   X.fillStyle = '#1b1c24'; X.beginPath(); X.moveTo(-54, -178); X.lineTo(54, -178); X.lineTo(60, -44); X.quadraticCurveTo(0, -36, -60, -44); X.closePath(); X.fill(); X.stroke();
   X.fillStyle = '#111'; X.beginPath(); X.moveTo(0, -300); X.lineTo(-20, -312); X.lineTo(-20, -288); X.closePath(); X.moveTo(0, -300); X.lineTo(20, -312); X.lineTo(20, -288); X.closePath(); X.fill(); X.restore();
   if (!o.shrug) { const tx = r[0], ty = r[1] - 14 * s; X.save(); X.translate(tx, ty); X.scale(s, s); X.strokeStyle = FL; X.lineWidth = 4; X.fillStyle = LG(-90, 0, 90, 0, [[0, '#9aa0ae'], [0.5, '#eef0f4'], [1, '#8a90a0']]); X.beginPath(); X.ellipse(0, 0, 92, 16, 0, 0, 7); X.fill(); X.stroke();
     for (const cx of [-42, 6, 48]) { X.fillStyle = '#fff'; X.beginPath(); X.roundRect(cx - 15, -38, 30, 34, [4, 4, 10, 10]); X.fill(); X.stroke(); X.strokeStyle = 'rgba(255,255,255,.5)'; X.lineWidth = 3; X.beginPath(); X.moveTo(cx - 4, -46); X.quadraticCurveTo(cx + 6, -60 - Math.sin(t * 3 + cx) * 6, cx - 2, -74); X.stroke(); X.strokeStyle = FL; X.lineWidth = 4; } X.restore(); }
   return [x, y - 360 * s]; }
-const WX = 560, WY = 1650, WS = 1.0;
+const WX = 560, WY = 1650, WS = 1.15;
 function cafeScene(t, o) { o = o || {}; cafe(t); const gone = o.gone || {};
   for (let i = 0; i < 4; i++) table(i, t, { coin: o.coin && o.coin[0] === i ? o.coin[1] : undefined, face: o.faces && o.faces[i] });
   const wx = o.wx ?? WX, wy = o.wy ?? WY; const head = o.noWaiter ? [wx, wy - 360] : waiter(wx, wy, WS, t, o.w || {});
   for (let i = 4; i < 6; i++) table(i, t, {});
-  if (o.lewin !== undefined) { const r = fig(300, 1650, 1.0, { shirt: '#2f3446', pants: '#23263a', glasses: true, face: 'neutral', look: 0.6, la: [40, 60], ra: o.lewin, still: false }, t); X.fillStyle = '#e8dcc0'; X.strokeStyle = FL; X.lineWidth = 4; X.beginPath(); X.roundRect(r[2] - 10, r[3] - 40, 46, 60, 4); X.fill(); X.stroke(); }
+  if (o.lewin !== undefined) { const r = fig(300, 1650, 1.0, { ...LEWIN, shirt: '#2f3446', pants: '#23263a', face: 'neutral', look: 0.6, la: [40, 60], ra: o.lewin, still: false }, t); X.fillStyle = '#e8dcc0'; X.strokeStyle = FL; X.lineWidth = 4; X.beginPath(); X.roundRect(r[2] - 10, r[3] - 40, 46, 60, 4); X.fill(); X.stroke(); }
   for (let i = 0; i < 6; i++) { const ta = o.slipT ? o.slipT[i] : -1; if (t < ta || gone[i] !== undefined && t > gone[i] + 0.05) { if (gone[i] !== undefined) poofFx(SLIP[i][0], SLIP[i][1], gone[i], t, 1); continue; }
     const a = pop(t, ta), g = gone[i] !== undefined ? cl((t - gone[i] + 0.4) / 0.45) : 0; thread(head[0], head[1] - 20, SLIP[i][0], SLIP[i][1] + 40, a * (1 - g), t); slipP(SLIP[i][0], SLIP[i][1], 0.95 * a * (1 - 0.6 * g), 1, (i % 2 ? 0.12 : -0.12) + g * 1.4, t); }
   return head; }
@@ -87,17 +123,17 @@ function check(x, y, a) { if (a <= 0) return; X.save(); X.translate(x, y); X.sca
 function bun(x, y, s) { X.fillStyle = '#2a1a14'; X.strokeStyle = FL; X.lineWidth = 4; X.beginPath(); X.arc(x - 30 * s, y - 50 * s, 26 * s, 0, 7); X.fill(); X.stroke(); X.beginPath(); X.ellipse(x, y - 24 * s, 58 * s, 36 * s, 0, Math.PI, 0); X.fill(); }
 // ---------- bedroom ----------
 function bedroom(t, o) { o = o || {}; const warm = o.warm || 0;
-  X.fillStyle = LG(0, -500, 0, 1300, [[0, warm > 0 ? `rgb(${30 + 50 * warm | 0},${30 + 26 * warm | 0},${56 - 10 * warm | 0})` : '#1c2140'], [1, warm > 0 ? `rgb(${44 + 60 * warm | 0},${38 + 34 * warm | 0},${70 - 16 * warm | 0})` : '#262c52']]); X.fillRect(-700, -700, 2500, 2000);
+  X.fillStyle = LG(0, -500, 0, 1300, [[0, warm > 0 ? `rgb(${30 + 50 * warm | 0},${30 + 26 * warm | 0},${56 - 10 * warm | 0})` : '#2c3878'], [1, warm > 0 ? `rgb(${44 + 60 * warm | 0},${38 + 34 * warm | 0},${70 - 16 * warm | 0})` : '#3a4890']]); X.fillRect(-700, -700, 2500, 2000);
   X.save(); X.translate(220, 520); X.fillStyle = '#0c0f22'; X.fillRect(-170, -220, 340, 420); X.fillStyle = LG(0, -200, 0, 180, [[0, '#0b1236'], [1, '#22306a']]); X.fillRect(-152, -202, 304, 384); glow(60, -90, 200, '220,230,255', 0.7); X.fillStyle = '#f1efdc'; X.beginPath(); X.arc(60, -90, 40, 0, 7); X.fill();
   for (let q = 0; q < 14; q++) { X.fillStyle = `rgba(255,255,240,${0.4 + 0.4 * Math.sin(t * 2 + q)})`; X.beginPath(); X.arc(-140 + hsh(q) * 280, -190 + hsh(q + 5) * 300, 2.5, 0, 7); X.fill(); } X.fillStyle = '#0c0f22'; X.fillRect(-6, -202, 12, 384); X.fillRect(-152, -14, 304, 12); X.restore();
   X.fillStyle = 'rgba(0,0,0,.25)'; for (let x = -700; x < 1800; x += 120) X.fillRect(x, -700, 3, 1950);
-  X.fillStyle = LG(0, 1250, 0, 2300, [[0, '#2a2438'], [1, '#0c0a14']]); X.fillRect(-700, 1250, 2500, 1100); X.fillStyle = 'rgba(255,255,255,.05)'; X.fillRect(-700, 1250, 2500, 5); }
+  X.fillStyle = LG(0, 1250, 0, 2300, [[0, '#3a3456'], [1, '#14122a']]); X.fillRect(-700, 1250, 2500, 1100); X.fillStyle = 'rgba(255,255,255,.05)'; X.fillRect(-700, 1250, 2500, 5); }
 function clock(x, y, s, t) { X.save(); X.translate(x, y); X.scale(s, s); X.fillStyle = '#16181f'; X.strokeStyle = FL; X.lineWidth = 4; X.beginPath(); X.roundRect(-70, -40, 140, 70, 12); X.fill(); X.stroke(); glow(0, -5, 90, '255,60,60', 0.35); bigT('2:00', 0, 16, 46, '#ff4a4a', 1, 1); X.restore(); }
-function bed(t, lying) { X.strokeStyle = FL; X.lineWidth = 5; X.fillStyle = '#3a2a3a'; X.beginPath(); X.roundRect(170, 1120, 60, 380, 10); X.fill(); X.stroke();
+function bed(t, lying) { X.strokeStyle = FL; X.lineWidth = 5; X.fillStyle = '#2a1e18'; X.beginPath(); X.roundRect(50, 1260, 170, 230, 8); X.fill(); X.stroke(); clock(135, 1220, 0.9, t); X.fillStyle = '#3a2a3a'; X.beginPath(); X.roundRect(170, 1120, 60, 380, 10); X.fill(); X.stroke();
   X.fillStyle = '#2a2232'; X.beginPath(); X.roundRect(200, 1380, 880, 110, 10); X.fill(); X.stroke(); X.fillStyle = '#e8ecf8'; X.beginPath(); X.roundRect(232, 1262, 200, 90, 40); X.fill(); X.stroke();
-  if (lying) { X.save(); X.translate(720, 1330); X.rotate(-Math.PI / 2); fig(0, 0, 0.92, { face: lying, still: true, la: [-20, 120], ra: [20, 120] }, t); X.restore(); }
+  if (lying) { X.save(); X.translate(720, 1330); X.rotate(-Math.PI / 2); fig(0, 0, 0.92, { ...BOY, face: lying, still: true, la: [-20, 120], ra: [20, 120] }, t); X.restore(); }
   X.fillStyle = LG(0, 1270, 0, 1420, [[0, '#5a6ad0'], [1, '#34408a']]); X.beginPath(); X.moveTo(420, 1300); X.quadraticCurveTo(700, 1250, 1060, 1290); X.lineTo(1080, 1430); X.lineTo(400, 1430); X.closePath(); X.fill(); X.stroke();
-  X.fillStyle = '#2a1e18'; X.beginPath(); X.roundRect(-40, 1260, 180, 230, 8); X.fill(); X.stroke(); clock(50, 1220, 1, t); }
+  }
 function desk(t) { X.strokeStyle = FL; X.lineWidth = 5; X.fillStyle = LG(0, 1400, 0, 1460, [[0, '#7a5034'], [1, '#4a2e1c']]); X.beginPath(); X.roundRect(180, 1400, 720, 50, 8); X.fill(); X.stroke(); X.fillStyle = '#3a2416'; X.fillRect(210, 1450, 40, 300); X.fillRect(830, 1450, 40, 300); X.strokeRect(210, 1450, 40, 300); X.strokeRect(830, 1450, 40, 300);
   X.fillStyle = '#2a2e3a'; X.beginPath(); X.moveTo(780, 1400); X.lineTo(800, 1250); X.lineTo(860, 1200); X.stroke(); X.beginPath(); X.moveTo(830, 1180); X.lineTo(900, 1160); X.lineTo(920, 1230); X.lineTo(860, 1250); X.closePath(); X.fill(); X.stroke(); glow(880, 1260, 420, '255,210,140', 0.7); }
 function pad(t, t0) { X.save(); X.translate(520, 1392); X.strokeStyle = FL; X.lineWidth = 4; X.fillStyle = '#fbf6e2'; X.beginPath(); X.moveTo(-120, 0); X.lineTo(120, 0); X.lineTo(100, -60); X.lineTo(-100, -60); X.closePath(); X.fill(); X.stroke();
@@ -108,21 +144,21 @@ function orbitTab(k, t, cx, cy, rx, ry, spd = 0.45) { const th = t * spd + k * M
 function rowTab(k) { return [150 + k * 156, 880]; }
 // ---------- scenes ----------
 const SC = {
-  h1(t) { const S = ev('slips'), st = [-1, -1, S[1], S[2], S[3], S[5]]; const [z, cx, cy] = shots(t, [[0, [1.5, 520, 1150], [1.3, 560, 1130]], [2.3, [0.9, 560, 1100], [0.84, 560, 1080]]], seg('s1').start); X.save(); cam2(z, cx, cy);
+  h1(t) { const S = ev('slips'), st = [-1, -1, S[1], S[2], S[3], S[5]]; const [z, cx, cy] = shots(t, [[0, [2.3, 500, 1090], [2.0, 520, 1100]], [2.3, [1.3, 560, 1150], [1.22, 560, 1140]]], seg('s1').start); X.save(); cam2(z, cx, cy);
     cafeScene(t, { slipT: st, wx: lerp(470, 600, cl(t / 5)), w: { walk: t * 6 } }); X.restore(); grade('warm', 0.25); },
-  s1(t) { const ts = seg('s1').start, tp = ev('paid1'), tf = ev('forgot'), tc = ev('completely'); const [z, cx, cy] = shots(t, [[ts, [1.3, 720, 1000], [1.4, 720, 990]], [tf + 0.3, [1.05, 640, 1120], [1.15, 610, 1120]]], seg('s2').start); X.save(); cam2(z, cx, cy);
+  s1(t) { const ts = seg('s1').start, tp = ev('paid1'), tf = ev('forgot'), tc = ev('completely'); const [z, cx, cy] = shots(t, [[ts, [1.8, 720, 1030], [1.9, 720, 1020]], [tf + 0.3, [2.0, 600, 1170], [2.15, 600, 1165]]], seg('s2').start); X.save(); cam2(z, cx, cy);
     const head = cafeScene(t, { slipT: [-1, -1, -1, -1, -1, -1], gone: { 2: tf }, coin: [2, tp], wx: 600, faces: { 2: t > tp - 0.3 ? 'smile' : 'neutral' }, w: { face: t > tc ? 'neutral' : 'det', look: t < tf ? 0.8 : 0 } });
     if (t > tc) { const e = t - tc; X.save(); X.globalAlpha = cl(1 - (e - 0.8) / 0.5); X.strokeStyle = 'rgba(255,255,255,.8)'; X.lineWidth = 5; X.setLineDash([10, 10]); X.beginPath(); X.ellipse(head[0] + 90, head[1] - 150, 70 * back(e / 0.3), 50 * back(e / 0.3), 0, 0, 7); X.stroke(); X.restore(); }
     X.restore(); grade('warm', 0.25); },
-  s2(t) { const ts = seg('s2').start, tw = ev('why'), tk = ev('know'); const [z, cx, cy] = shots(t, [[ts, [0.95, 560, 1150], [1.0, 540, 1150]], [tk - 0.6, [1.25, 700, 1150], [1.3, 700, 1140]]], seg('s3').start); X.save(); cam2(z, cx, cy);
+  s2(t) { const ts = seg('s2').start, tw = ev('why'), tk = ev('know'); const [z, cx, cy] = shots(t, [[ts, [1.3, 530, 1260], [1.36, 530, 1250]], [tk - 0.6, [1.9, 760, 1190], [2.0, 760, 1180]]], seg('s3').start); X.save(); cam2(z, cx, cy);
     const sh = t > tk - 0.4; const head = cafeScene(t, { slipT: [-1, -1, -1, -1, -1, -1], gone: { 2: -9 }, wx: 760, lewin: t > tw - 0.6 && t < tk ? [70, -60] : [30, 120], w: sh ? { shrug: true, la: [-96, 20], ra: [96, 20], face: 'neutral', look: -0.5 } : { look: -0.8 } });
     if (t > tw) bigT('?', 300, 1130 - 30 * Math.sin((t - tw) * 3), 150, GOLD, cl((t - tw) / 0.2) * cl(1 - (t - tk + 0.2) / 0.3), back((t - tw) / 0.3));
     if (sh) bigT('?', head[0], head[1] - 160, 170, '#ffffff', cl((t - tk + 0.4) / 0.2), back((t - tk + 0.4) / 0.3));
     X.restore(); grade('warm', 0.25); },
-  s3(t) { const ts = seg('s3').start, tt = ev('tested'), tsp = ev('stopped'); const [z, cx, cy] = shots(t, [[ts, [0.95, 560, 1150], [1.0, 560, 1140]], [tsp - 0.4, [1.4, 720, 1300], [1.5, 720, 1310]]], seg('s4').start); X.save(); cam2(z, cx, cy); lab(t);
-    const zr = fig(240, 1650, 1.0, { shirt: '#7a2f3e', pants: '#3a2030', glasses: true, face: t > tsp ? 'det' : 'neutral', look: 0.7, la: [30, 80], ra: t > tsp - 0.15 ? [60, -110] : [20, 120] }, t); bun(240, 1650 - 360, 1);
+  s3(t) { const ts = seg('s3').start, tt = ev('tested'), tsp = ev('stopped'); const [z, cx, cy] = shots(t, [[ts, [1.25, 520, 1320], [1.3, 520, 1310]], [tsp - 0.4, [1.65, 700, 1320], [1.75, 700, 1320]]], seg('s4').start); X.save(); cam2(z, cx, cy); lab(t);
+    const zr = fig(240, 1650, 1.0, { ...ZEIG, shirt: '#7a2f3e', pants: '#3a2030', face: t > tsp ? 'det' : 'neutral', look: 0.7, la: [30, 80], ra: t > tsp - 0.15 ? [60, -110] : [20, 120] }, t);
     X.fillStyle = '#e8dcc0'; X.strokeStyle = FL; X.lineWidth = 4; X.beginPath(); X.roundRect(zr[2] - 10, zr[3] - 50, 50, 66, 4); X.fill(); X.stroke();
-    const frozen = t > tsp; fig(720, 1640, 0.95, { shirt: '#4a6fb0', face: frozen ? 'shock' : 'det', look: frozen ? -0.8 : 0, la: [-30, 100], ra: [-40, 96], still: frozen }, t);
+    const frozen = t > tsp; fig(720, 1640, 0.95, { ...PART, shirt: '#4a6fb0', face: frozen ? 'shock' : 'det', look: frozen ? -0.8 : 0, la: [-30, 100], ra: [-40, 96], still: frozen }, t);
     X.strokeStyle = FL; X.lineWidth = 5; X.fillStyle = LG(0, 1400, 0, 1440, [[0, '#8a5a38'], [1, '#5a3820']]); X.beginPath(); X.roundRect(460, 1410, 520, 40, 6); X.fill(); X.stroke(); X.fillStyle = '#4a2e1c'; X.fillRect(480, 1450, 30, 250); X.fillRect(930, 1450, 30, 250);
     const doneT = [tt + 0.4, null, tt + 0.9, null]; TASK.forEach(([x, done], k) => { const p = done ? cl((t - ts) / (doneT[k] - ts)) : cl((Math.min(t, tsp) - ts) / (tsp - ts) * 0.5); taskP(k, x, 1410, 0.85, p, t, !done && frozen ? 0.5 + 0.3 * Math.sin(t * 6) : 0); if (done) check(x + 40, 1280, pop(t, doneT[k])); });
     if (frozen) { kick(t, tsp, 18); for (const k of [1, 3]) { const sx = TASK[k][0] + 10, sy = 1180; thread(720, 1640 - 342, sx, sy + 40, pop(t, tsp + 0.2), t); slipP(sx, sy, 0.55 * pop(t, tsp + 0.2), 1, 0.1, t); } }
@@ -144,34 +180,34 @@ const SC = {
     if (m > 0) { const hi = t > to ? 0.6 + 0.4 * Math.sin((t - to) * 9) : 0; tabP(540, 1000, 2.6 * (0.7 + 0.3 * m), m, 4, t, { warm: true, hi }); }
     X.restore(); grade('warm', 0.2); },
   // ---------- YOU ----------
-  s6(t) { const ts = seg('s6').start, tc = ev('carrying'), tb = ev('tabs6'); kick(t, ts, 22, 0.5); const [z, cx, cy] = shots(t, [[ts, [1.9, 540, 1230], [1.6, 540, 1220]], [tc + 0.4, [1.0, 540, 1150], [0.95, 540, 1150]]], seg('s7').start); X.save(); cam2(z, cx, cy); bedroom(t);
-    const back_ = [], front = []; for (let k = 0; k < NT; k++) { const [x, y, d] = orbitTab(k, t, 540, 960, 430, 190); (d < 0 ? back_ : front).push([k, x, y, d]); }
+  s6(t) { const ts = seg('s6').start, tc = ev('carrying'), tb = ev('tabs6'); kick(t, ts, 22, 0.5); const [z, cx, cy] = shots(t, [[ts, [2.8, 540, 1268], [2.3, 540, 1250]], [tc + 0.4, [1.35, 540, 1110], [1.3, 540, 1110]]], seg('s7').start); X.save(); cam2(z, cx, cy); bedroom(t);
+    const back_ = [], front = []; for (let k = 0; k < NT; k++) { const [x, y, d] = orbitTab(k, t, 540, 980, 340, 170); (d < 0 ? back_ : front).push([k, x, y, d]); }
     const draw = ([k, x, y, d]) => tabP(x, y, 0.95 + d * 0.15, pop(t, tb - 0.4 + k * 0.12), k, t, {});
-    back_.forEach(draw); fig(540, 1650, 1.05, { face: 'neutral', la: [-20, 128], ra: [20, 128], still: true }, t); front.forEach(draw); X.restore(); grade('cold', 0.25); },
-  s7(t) { const ts = seg('s7').start, W3 = [ev('text'), ev('started'), ev('argument')]; const [z, cx, cy] = shots(t, [[ts, [0.95, 540, 1150], [1.05, 540, 1140]]], seg('s8').start); X.save(); cam2(z, cx, cy); bedroom(t);
+    back_.forEach(draw); fig(540, 1650, 1.05, { ...BOY, face: 'neutral', la: [-20, 128], ra: [20, 128], still: true }, t); front.forEach(draw); X.restore(); grade('cold', 0.25); },
+  s7(t) { const ts = seg('s7').start, W3 = [ev('text'), ev('started'), ev('argument')]; const [z, cx, cy] = shots(t, [[ts, [1.3, 540, 1110], [1.4, 540, 1100]]], seg('s8').start); X.save(); cam2(z, cx, cy); bedroom(t);
     let hiK = -1; W3.forEach((w, k) => { if (t > w - 0.1) hiK = k; });
-    const L = []; for (let k = 0; k < NT; k++) { const [x, y, d] = orbitTab(k, t * (hiK >= 0 ? 0.3 : 1) + (hiK >= 0 ? ts * 0.7 : 0), 540, 960, 430, 190); L.push([k, x, y, d]); }
+    const L = []; for (let k = 0; k < NT; k++) { const [x, y, d] = orbitTab(k, t * (hiK >= 0 ? 0.3 : 1) + (hiK >= 0 ? ts * 0.7 : 0), 540, 980, 340, 170); L.push([k, x, y, d]); }
     L.sort((a, b) => a[3] - b[3]); let figDone = false;
-    for (const [k, x, y, d] of L) { if (d >= 0 && !figDone) { fig(540, 1650, 1.05, { face: hiK >= 0 ? 'sad' : 'neutral', la: [-20, 128], ra: [20, 128], still: true, look: 0 }, t); figDone = true; } if (k === hiK) continue; X.save(); X.globalAlpha = hiK >= 0 ? 0.45 : 1; tabP(x, y, 0.95 + d * 0.15, 1, k, t, {}); X.restore(); }
-    if (!figDone) fig(540, 1650, 1.05, { face: 'sad', la: [-20, 128], ra: [20, 128], still: true }, t);
+    for (const [k, x, y, d] of L) { if (d >= 0 && !figDone) { fig(540, 1650, 1.05, { ...BOY, face: hiK >= 0 ? 'sad' : 'neutral', la: [-20, 128], ra: [20, 128], still: true, look: 0 }, t); figDone = true; } if (k === hiK) continue; X.save(); X.globalAlpha = hiK >= 0 ? 0.45 : 1; tabP(x, y, 0.95 + d * 0.15, 1, k, t, {}); X.restore(); }
+    if (!figDone) fig(540, 1650, 1.05, { ...BOY, face: 'sad', la: [-20, 128], ra: [20, 128], still: true }, t);
     if (hiK >= 0) { const p = back((t - W3[hiK] + 0.1) / 0.35); tabP(540, 820, 1.9 * p, 1, hiK, t, { hi: 1 }); }
     X.restore(); grade('cold', 0.3); },
-  s8(t) { const ts = seg('s8').start, tl = ev('loud'); kick(t, tl, 16, 1.2); const [z, cx, cy] = shots(t, [[ts, [1.0, 500, 1120], [1.1, 480, 1150]]], seg('s9').start); X.save(); cam2(z, cx, cy); bedroom(t, { }); bed(t, 'neutral');
-    const sp = 1 + 2.5 * cl((t - ts) / 2); for (let k = 0; k < NT; k++) { const [x, y, d] = orbitTab(k, t * sp, 640, 900, 380, 140); const j = t > tl ? Math.sin(t * 60 + k) * 6 : 0; tabP(x + j, y - j, 0.72 + d * 0.1, 1, k, t, { hi: t > tl ? 0.6 : 0 }); }
+  s8(t) { const ts = seg('s8').start, tl = ev('loud'); kick(t, tl, 16, 1.2); const [z, cx, cy] = shots(t, [[ts, [1.55, 410, 1180], [1.7, 400, 1190]]], seg('s9').start); X.save(); cam2(z, cx, cy); bedroom(t, { }); bed(t, 'neutral');
+    const sp = 1 + 2.5 * cl((t - ts) / 2); for (let k = 0; k < NT; k++) { const [x, y, d] = orbitTab(k, t * sp, 420, 960, 290, 120); const j = t > tl ? Math.sin(t * 60 + k) * 6 : 0; tabP(x + j, y - j, 0.8 + d * 0.12, 1, k, t, { hi: t > tl ? 0.6 : 0 }); }
     if (t > tl) { X.save(); X.strokeStyle = 'rgba(255,255,255,.5)'; X.lineWidth = 5; for (let q = 0; q < 3; q++) { const e = ((t - tl) * 1.6 + q / 3) % 1; X.globalAlpha = 1 - e; X.beginPath(); X.arc(360, 1250, 60 + e * 260, -2.4, -0.7); X.stroke(); } X.restore(); }
     X.restore(); grade('cold', 0.35); },
-  s9(t) { const ts = seg('s9').start, tc = ev('close'); const [z, cx, cy] = shots(t, [[ts, [1.15, 620, 1000], [1.3, 620, 960]]], seg('s10').start); X.save(); cam2(z, cx, cy); bedroom(t); bed(t, 'neutral');
-    const u = sm((t - ts) / 0.7); for (let k = 0; k < NT; k++) { const [ox, oy] = orbitTab(k, ts * 3.5, 640, 900, 380, 140), [rx, ry] = rowTab(k); tabP(lerp(ox, rx, u), lerp(oy, ry, u), 0.75, 1, k, t, { xglow: t > tc ? 0.5 + 0.5 * Math.sin((t - tc) * 10 + k) : 0 }); }
+  s9(t) { const ts = seg('s9').start, tc = ev('close'); const [z, cx, cy] = shots(t, [[ts, [1.15, 540, 1000], [1.25, 540, 980]]], seg('s10').start); X.save(); cam2(z, cx, cy); bedroom(t); bed(t, 'neutral');
+    const u = sm((t - ts) / 0.7); for (let k = 0; k < NT; k++) { const [ox, oy] = orbitTab(k, ts * 3.5, 420, 960, 290, 120), [rx, ry] = rowTab(k); tabP(lerp(ox, rx, u), lerp(oy, ry, u), 0.75, 1, k, t, { xglow: t > tc ? 0.5 + 0.5 * Math.sin((t - tc) * 10 + k) : 0 }); }
     X.restore(); grade('cold', 0.3); },
-  s10(t) { const ts = seg('s10').start, tw = ev('writing'), sh = ev('shut'); const warm = cl((t - sh[0]) / 1.5); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 1150], [1.05, 540, 1140]], [tw - 0.2, [1.5, 540, 1250], [1.6, 540, 1260]], [sh[0] - 0.3, [1.0, 540, 1080], [0.98, 540, 1080]]], seg('s11').start); X.save(); cam2(z, cx, cy);
-    bedroom(t, { warm }); const wr = t > tw && t < tw + 2.4; fig(540, 1640, 1.0, { face: warm > 0.3 ? 'smile' : 'det', look: 0.2, la: [10, 104], ra: wr ? [-40 + Math.sin(t * 9) * 26, 100 + Math.cos(t * 13) * 6] : [-30, 110], still: true }, t);
+  s10(t) { const ts = seg('s10').start, tw = ev('writing'), sh = ev('shut'); const warm = cl((t - sh[0]) / 1.5); const [z, cx, cy] = shots(t, [[ts, [1.35, 540, 1200], [1.4, 540, 1190]], [tw - 0.2, [2.0, 540, 1320], [2.1, 540, 1320]], [sh[0] - 0.3, [1.2, 540, 1060], [1.15, 540, 1060]]], seg('s11').start); X.save(); cam2(z, cx, cy);
+    bedroom(t, { warm }); const wr = t > tw && t < tw + 2.4; fig(540, 1640, 1.0, { ...BOY, face: warm > 0.3 ? 'smile' : 'det', look: 0.2, la: [10, 104], ra: wr ? [-40 + Math.sin(t * 9) * 26, 100 + Math.cos(t * 13) * 6] : [-30, 110], still: true }, t);
     desk(t); pad(t, tw);
     if (wr) { const hx = 540 + 56 - 40 + Math.sin(t * 9) * 26 - 30, hy = 1340; X.save(); X.translate(hx + 30, hy + 20); X.rotate(0.6); X.fillStyle = '#f0c040'; X.strokeStyle = FL; X.lineWidth = 3; X.fillRect(-5, -50, 10, 50); X.strokeRect(-5, -50, 10, 50); X.restore(); }
     for (let k = 0; k < NT; k++) { const [x, y] = rowTab(k), sk = sh[k], s = t < sk ? 0.72 : 0.72 * (1 - sm((t - sk) / 0.18)); tabP(x, y, s, 1, k, t, { xglow: t > sk - 0.12 && t < sk ? 1 : 0 }); if (t > sk) burst(x, y, sk, t, 8); }
     X.restore(); grade('gold', 0.3 * warm); },
   s11(t) { const ts = seg('s11').start, tp = ev('paid2'), ty = wordT('s11', 'your'), tp3 = ev('paid3');
-    if (t < ty - 0.05) { const [z, cx, cy] = shots(t, [[ts, [1.15, 500, 1120], [1.25, 480, 1110]]], ty); X.save(); cam2(z, cx, cy); cafeScene(t, { slipT: [-1, -1, -1, -1, -1, -1], gone: { 1: tp + 0.15, 2: -9, 0: -9, 3: -9, 4: -9, 5: -9 }, coin: [1, tp - 0.2], wx: 640, faces: { 1: 'smile' }, w: { face: t > tp + 0.2 ? 'happy' : 'neutral', look: -0.7 } }); X.restore(); grade('warm', 0.25); return; }
-    const [z, cx, cy] = shots(t, [[ty, [1.4, 540, 1150], [1.5, 540, 1140]]], seg('s12').start); X.save(); cam2(z, cx, cy); bedroom(t, { warm: 1 }); fig(540, 1640, 1.0, { face: t > tp3 ? 'happy' : 'smile', la: [10, 104], ra: [-30, 110], still: true }, t); desk(t); pad(t, -9);
+    if (t < ty - 0.05) { const [z, cx, cy] = shots(t, [[ts, [1.8, 560, 1150], [1.9, 560, 1140]]], ty); X.save(); cam2(z, cx, cy); cafeScene(t, { slipT: [-1, -1, -1, -1, -1, -1], gone: { 1: tp + 0.15, 2: -9, 0: -9, 3: -9, 4: -9, 5: -9 }, coin: [1, tp - 0.2], wx: 640, faces: { 1: 'smile' }, w: { face: t > tp + 0.2 ? 'happy' : 'neutral', look: -0.7 } }); X.restore(); grade('warm', 0.25); return; }
+    const [z, cx, cy] = shots(t, [[ty, [1.8, 540, 1150], [1.9, 540, 1140]]], seg('s12').start); X.save(); cam2(z, cx, cy); bedroom(t, { warm: 1 }); fig(540, 1640, 1.0, { ...BOY, face: t > tp3 ? 'happy' : 'smile', la: [10, 104], ra: [-30, 110], still: true }, t); desk(t); pad(t, -9);
     if (t < tp3 + 0.05) tabP(540, 900, 0.95 * pop(t, ty), 1, 5, t, { warm: true, check: cl((t - tp3 + 0.5) / 0.25) }); else poofFx(540, 900, tp3, t, 1.2);
     X.restore(); grade('gold', 0.3); },
   s12(t) { const ts = seg('s12').start, M = ev('meta'), tc = ev('closed') + 0.1, sh = [...M, tc]; const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 960], [1.06, 540, 960]]], seg('end').start); X.save(); cam2(z, cx, cy);
@@ -179,7 +215,7 @@ const SC = {
     X.save(); X.globalAlpha = 1 - fin; X.fillStyle = '#1c2030'; X.strokeStyle = '#3a4060'; X.lineWidth = 4; X.beginPath(); X.roundRect(70, 640, 940, 760, 24); X.fill(); X.stroke(); X.fillStyle = '#272c42'; X.fillRect(72, 760, 936, 4);
     for (let q = 0; q < 3; q++) { X.fillStyle = ['#ff5f57', '#febc2e', '#28c840'][q]; X.beginPath(); X.arc(112 + q * 34, 690, 11, 0, 7); X.fill(); }
     X.fillStyle = 'rgba(255,255,255,.05)'; X.beginPath(); X.roundRect(130, 820, 820, 520, 16); X.fill(); X.restore();
-    const alive = sh.filter(s => t < s).length, tw = 118; for (let k = 0; k < NT; k++) { const sk = sh[k]; if (t > sk + 0.2) continue; const s = t < sk ? 0.62 : 0.62 * (1 - sm((t - sk) / 0.18)); const x = 250 + k * 140; tabP(x - 50, 712, s, 1, [3, 4, 1, 2, 0, 5][k], t, { xglow: t > sk - 0.15 && t < sk ? 1 : 0, warm: k === 5 }); if (t > sk) burst(x - 50, 712, sk, t, 8); }
+    const alive = sh.filter(s => t < s).length, tw = 118; for (let k = 0; k < NT; k++) { const sk = sh[k]; if (t > sk + 0.2) continue; const s = t < sk ? 0.78 : 0.78 * (1 - sm((t - sk) / 0.18)); const x = 540 + (k - 2.5) * 170; tabP(x, 712, s, 1, [3, 4, 1, 2, 0, 5][k], t, { xglow: t > sk - 0.15 && t < sk ? 1 : 0, warm: k === 5 }); if (t > sk) burst(x, 712, sk, t, 8); }
     if (t < tc) { const k0 = sh.findIndex(s => t < s); X.save(); X.translate(540, 1080); X.globalAlpha = 0.8; X.fillStyle = '#fff'; const kind = [3, 4, 1, 2, 0, 5][k0]; X.scale(4, 4); tabIcon(kind, t); X.restore(); }
     if (t > tc) { glow(540, 960, 900 * fin, '255,220,160', 0.9 * fin); }
     X.restore(); },
