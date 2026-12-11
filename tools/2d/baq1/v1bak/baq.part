@@ -1,0 +1,156 @@
+// ================= QALAM STORIES · AL-BAQARAH PART 1: NOT ABOUT A COW =================
+// No prophets, angels or companions are ever drawn. Only places, objects, light and text.
+let SHX = 0, SHY = 0;
+function kick(t, t0, amp, d = 0.35) { const e = t - t0; if (e < 0 || e > d) return; const k = (1 - e / d) * amp; SHX += Math.sin(e * 90) * k; SHY += Math.cos(e * 77) * k; }
+function cam2(z, cx, cy) { camT(z, cx + SHX / z, cy + SHY / z); }
+const pop = (t, t0, d = 0.35) => t < t0 ? 0 : back((t - t0) / d);
+const CREAM = '#f3e7c9', GOLDC = '#e8b04a';
+function tF(s, x, y, size, col, a = 1, sc = 1, font = 'F', stroke = true) { if (a <= 0) return; X.save(); X.globalAlpha = cl(a); X.translate(x, y); X.scale(sc, sc); X.font = `${size}px ${font}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round';
+  if (stroke) { X.lineWidth = size * 0.16; X.strokeStyle = 'rgba(20,12,6,.85)'; X.strokeText(s, 0, 0); } X.fillStyle = col; X.fillText(s, 0, 0); X.restore(); }
+// ---------- world pieces ----------
+function sky(t, o) { o = o || {}; const g = LG(0, -900, 0, 1500, [[0, o.top || '#1b1838'], [0.55, o.mid || '#6a3a5a'], [0.8, o.low || '#e0884a'], [1, '#f3c27a']]); X.fillStyle = g; X.fillRect(-900, -900, 2900, 2500);
+  for (let q = 0; q < 60; q++) { const a = (0.3 + 0.7 * Math.abs(Math.sin(t * 0.8 + q * 1.7))) * (o.stars ?? 1); X.fillStyle = `rgba(255,245,220,${a * 0.8})`; X.beginPath(); X.arc(-600 + hsh(q) * 2300, -850 + hsh(q + 9) * 1000, 1.5 + hsh(q + 3) * 2, 0, 7); X.fill(); }
+  if (o.sun !== false) { glow(820, 1060, 520, '255,190,110', 0.55); X.fillStyle = '#ffd99a'; X.beginPath(); X.arc(820, 1080, 110, 0, 7); X.fill(); } }
+function dunes(t, y0 = 1180) { const L = [['#b06a3c', 0, 60], ['#8e5030', 120, 90], ['#6a3a24', 260, 120]]; L.forEach(([c, dy, amp], i) => { X.fillStyle = c; X.beginPath(); X.moveTo(-900, 2600); for (let x = -900; x <= 2000; x += 40) X.lineTo(x, y0 + dy - amp * Math.sin(x / (380 + i * 90) + i * 1.3) - amp * 0.4 * Math.sin(x / 150 + i)); X.lineTo(2000, 2600); X.closePath(); X.fill(); });
+  X.strokeStyle = 'rgba(255,220,170,.15)'; X.lineWidth = 3; for (let q = 0; q < 10; q++) { const x = -400 + q * 220 + ((t * 30) % 220); X.beginPath(); X.moveTo(x, y0 + 330); X.quadraticCurveTo(x + 40, y0 + 320, x + 90, y0 + 334); X.stroke(); } }
+function cow(x, y, s, col, t, o) { o = o || {}; X.save(); X.translate(x, y); X.scale(s * (o.flip ? -1 : 1), s); X.globalAlpha = o.a ?? 1; X.lineJoin = 'round'; X.lineCap = 'round'; X.strokeStyle = INK; X.lineWidth = 7;
+  const ph = t * 3 + (o.ph || 0), wk = o.walk ? Math.sin(ph) * 12 : 0, br = Math.sin(t * 2 + (o.ph || 0)) * 3;
+  X.fillStyle = 'rgba(0,0,0,.22)'; X.beginPath(); X.ellipse(0, 6, 190, 22, 0, 0, 7); X.fill();
+  const leg = (lx, sw) => { X.fillStyle = shd(col, -0.18); X.beginPath(); X.roundRect(lx - 16 + sw * 0.4, -110, 32, 110, 10); X.fill(); X.stroke(); X.fillStyle = '#2a1d14'; X.beginPath(); X.roundRect(lx - 18 + sw * 0.4, -22, 36, 22, 6); X.fill(); X.stroke(); };
+  leg(-110, -wk); leg(80, wk);
+  const ta = Math.sin(t * 2.3 + (o.ph || 0)) * 0.25; X.save(); X.translate(-165, -205); X.rotate(0.5 + ta); X.strokeStyle = INK; X.lineWidth = 9; X.beginPath(); X.moveTo(0, 0); X.quadraticCurveTo(-26, 60, -10, 120); X.stroke(); X.strokeStyle = shd(col, -0.1); X.lineWidth = 5; X.stroke(); X.fillStyle = '#3a2a1c'; X.beginPath(); X.ellipse(-10, 128, 12, 20, 0, 0, 7); X.fill(); X.restore();
+  X.fillStyle = RG(-40, -230, 20, 230, [[0, shd(col, 0.18)], [0.7, col], [1, shd(col, -0.14)]]); X.beginPath(); X.ellipse(-10, -190 + br * 0.3, 175, 95 + br, 0, 0, 7); X.fill(); X.stroke();
+  if (o.spots) { X.save(); X.clip(); X.fillStyle = o.spots; for (const [sx, sy, r] of [[-80, -230, 40], [30, -160, 34], [-140, -150, 28], [90, -235, 26]]) { X.beginPath(); X.ellipse(sx, sy, r, r * 0.8, 0.4, 0, 7); X.fill(); } X.restore(); X.beginPath(); X.ellipse(-10, -190 + br * 0.3, 175, 95 + br, 0, 0, 7); X.stroke(); }
+  leg(-60, wk); leg(130, -wk);
+  X.save(); X.translate(150, -250 + br * 0.5); X.rotate(Math.sin(t * 0.9 + (o.ph || 0)) * 0.05 + (o.headTilt || 0));
+  X.fillStyle = shd(col, -0.06); X.beginPath(); X.ellipse(-26, 30, 40, 26, 0.5, 0, 7); X.fill(); X.stroke();
+  for (const sd of [-1, 1]) { X.fillStyle = '#efe2c4'; X.beginPath(); X.moveTo(sd * 28 + 10, -42); X.quadraticCurveTo(sd * 54 + 10, -64, sd * 46 + 10, -86); X.quadraticCurveTo(sd * 40 + 10, -62, sd * 18 + 10, -46); X.fill(); X.stroke(); }
+  for (const sd of [-1, 1]) { X.fillStyle = shd(col, -0.12); X.beginPath(); X.ellipse(sd * 62 + 10, -20, 30, 13, sd * 0.4, 0, 7); X.fill(); X.stroke(); }
+  X.fillStyle = RG(0, -30, 5, 80, [[0, shd(col, 0.2)], [1, col]]); X.beginPath(); X.ellipse(10, 0, 58, 64, 0, 0, 7); X.fill(); X.stroke();
+  X.fillStyle = '#f0b8a0'; X.beginPath(); X.ellipse(14, 44, 46, 30, 0, 0, 7); X.fill(); X.stroke(); X.fillStyle = '#7a4a3a'; for (const sd of [-1, 1]) { X.beginPath(); X.ellipse(14 + sd * 16, 46, 6, 9, 0, 0, 7); X.fill(); }
+  const bl = ((t + (o.ph || 0)) % 3.3) < 0.12; for (const sd of [-1, 1]) { if (bl) { X.beginPath(); X.moveTo(10 + sd * 24 - 9, -8); X.lineTo(10 + sd * 24 + 9, -8); X.stroke(); continue; } X.fillStyle = '#fff'; X.lineWidth = 4; X.beginPath(); X.ellipse(10 + sd * 24, -10, 11, 13, 0, 0, 7); X.fill(); X.stroke(); X.fillStyle = INK; X.beginPath(); X.arc(10 + sd * 24 + 2, -8, 7, 0, 7); X.fill(); X.fillStyle = '#fff'; X.beginPath(); X.arc(10 + sd * 24 + 4.5, -11, 2.4, 0, 7); X.fill(); X.lineWidth = 7; }
+  X.restore(); if (o.glowA) glow(0, -200, 330, '255,214,110', o.glowA); X.restore(); }
+function banner(x, y, s, a, t) { if (a <= 0) return; X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha = cl(a); X.lineJoin = 'round'; X.strokeStyle = INK; X.lineWidth = 6;
+  glow(0, 0, 420, '255,210,130', 0.35);
+  for (const sd of [-1, 1]) { X.fillStyle = shd(CREAM, -0.25); X.beginPath(); X.moveTo(sd * 360, -60); X.lineTo(sd * 460, -60); X.lineTo(sd * 420, 0); X.lineTo(sd * 460, 60); X.lineTo(sd * 360, 60); X.closePath(); X.fill(); X.stroke(); }
+  X.fillStyle = LG(0, -110, 0, 110, [[0, '#fbf1d8'], [1, '#e3cf9f']]); X.beginPath(); X.roundRect(-380, -110, 760, 220, 18); X.fill(); X.stroke();
+  X.strokeStyle = GOLDC; X.lineWidth = 4; X.beginPath(); X.roundRect(-362, -92, 724, 184, 12); X.stroke();
+  for (const sd of [-1, 1]) star8(sd * 320, 0, 22, GOLDC);
+  X.font = '64px A'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#7a2e1e'; X.fillText('البقرة', 0, -42);
+  X.font = '58px F'; X.fillStyle = INK; X.fillText('AL-BAQARAH', 0, 24); X.font = '30px F'; X.fillStyle = '#7a5a30'; X.fillText('CHAPTER 2  ·  THE COW', 0, 74); X.restore(); }
+function star8(x, y, r, col, a = 1) { X.save(); X.translate(x, y); X.globalAlpha *= a; X.fillStyle = col; X.strokeStyle = INK; X.lineWidth = 3; for (let k = 0; k < 2; k++) { X.save(); X.rotate(k * Math.PI / 4); X.beginPath(); X.rect(-r * 0.7, -r * 0.7, r * 1.4, r * 1.4); X.fill(); X.stroke(); X.restore(); } X.restore(); }
+function tent(x, y, s, c1, c2) { X.save(); X.translate(x, y); X.scale(s, s); X.strokeStyle = INK; X.lineWidth = 6; X.lineJoin = 'round'; X.fillStyle = c1; X.beginPath(); X.moveTo(-120, 0); X.lineTo(0, -150); X.lineTo(120, 0); X.closePath(); X.fill(); X.stroke(); X.save(); X.clip(); X.fillStyle = c2; for (let k = -3; k < 3; k++) X.fillRect(k * 46, -160, 20, 170); X.restore(); X.beginPath(); X.moveTo(-120, 0); X.lineTo(0, -150); X.lineTo(120, 0); X.closePath(); X.stroke(); X.fillStyle = '#20140c'; X.beginPath(); X.moveTo(-26, 0); X.lineTo(0, -60); X.lineTo(26, 0); X.closePath(); X.fill(); glow(0, -20, 60, '255,190,100', 0.5); X.restore(); }
+function bubble(x, y, s, txt, a, t, big) { if (a <= 0 || s <= 0) return; X.save(); X.translate(x, y + Math.sin(t * 2 + x) * 6); X.scale(s, s); X.globalAlpha = cl(a); X.font = `${big ? 58 : 44}px F`; const w = X.measureText(txt).width + 60, h = big ? 100 : 80;
+  X.fillStyle = '#fbf3df'; X.strokeStyle = INK; X.lineWidth = 6; X.lineJoin = 'round'; X.beginPath(); X.roundRect(-w / 2, -h / 2, w, h, h / 2); X.fill(); X.stroke(); X.beginPath(); X.moveTo(-14, h / 2 - 3); X.lineTo(-4, h / 2 + 26); X.lineTo(16, h / 2 - 3); X.fill(); X.stroke();
+  X.fillStyle = INK; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, 0, 2); X.restore(); }
+function scroll(x, y, s, a, t, o) { if (a <= 0 || s <= 0) return; o = o || {}; X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha = cl(a); X.lineJoin = 'round'; X.strokeStyle = INK; X.lineWidth = 7;
+  const u = o.open ?? 1, H = 520 * u + 40, dark = o.dark || 0; glow(0, 0, 520, o.glowCol || '255,210,120', (o.glowA ?? 0.5) * (1 - dark));
+  X.fillStyle = LG(0, -H / 2, 0, H / 2, [[0, shd('#f6ead0', -0.45 * dark)], [1, shd('#e4cf9e', -0.45 * dark)]]); X.beginPath(); X.rect(-300, -H / 2, 600, H); X.fill(); X.stroke();
+  X.save(); X.beginPath(); X.rect(-300, -H / 2, 600, H); X.clip(); X.strokeStyle = `rgba(60,40,20,${0.55 * (1 - dark * 0.5)})`; X.lineWidth = 6; X.lineCap = 'round'; const nl = Math.floor(o.lines ?? 9); for (let k = 0; k < nl; k++) { const yy = -H / 2 + 60 + k * 48; if (yy > H / 2 - 40) break; X.beginPath(); X.moveTo(220, yy); for (let q = 0; q < 14; q++) X.lineTo(220 - q * 32, yy + Math.sin(q * 1.7 + k) * 5); X.stroke(); } X.restore();
+  for (const sd of [-1, 1]) { X.fillStyle = LG(-320, 0, 320, 0, [[0, '#a8742e'], [0.5, '#e7b45a'], [1, '#8a5a20']]); X.beginPath(); X.roundRect(-330, sd * H / 2 - 26, 660, 52, 26); X.fill(); X.stroke(); X.fillStyle = '#6a3a14'; for (const ex of [-1, 1]) { X.beginPath(); X.arc(ex * 344, sd * H / 2, 22, 0, 7); X.fill(); X.stroke(); } }
+  if (o.seal !== undefined && o.seal > 0) seal(150, H / 2 - 110, o.seal, o.crack || 0, t);
+  X.restore(); }
+function seal(x, y, s, crack, t) { X.save(); X.translate(x, y); X.scale(s, s); X.strokeStyle = INK; X.lineWidth = 6; X.fillStyle = RG(-20, -20, 5, 90, [[0, '#d24a3a'], [1, '#7a1a14']]); X.beginPath(); for (let q = 0; q < 16; q++) { const a = q / 16 * 6.283, r = 78 + (q % 2 ? 6 : -4); X.lineTo(Math.cos(a) * r, Math.sin(a) * r); } X.closePath(); X.fill(); X.stroke();
+  X.strokeStyle = 'rgba(255,220,180,.6)'; X.lineWidth = 4; X.beginPath(); X.arc(0, 0, 54, 0, 7); X.stroke(); star8(0, 0, 30, '#e8a04a'); if (crack > 0) { X.strokeStyle = INK; X.lineWidth = 6; X.beginPath(); X.moveTo(-70 * crack, -60 * crack); X.lineTo(-10, -10); X.lineTo(14, 8); X.lineTo(-6, 30); X.lineTo(40 * crack, 76 * crack); X.stroke(); } X.restore(); }
+function lantern(x, y, s, lit, col, t) { X.save(); X.translate(x, y + Math.sin(t * 1.4 + x) * 6); X.rotate(Math.sin(t * 1.1 + x) * 0.03); X.scale(s, s); X.strokeStyle = INK; X.lineWidth = 6; X.lineJoin = 'round';
+  X.beginPath(); X.moveTo(0, -900); X.lineTo(0, -230); X.stroke(); if (lit > 0) glow(0, 0, 360, col, 0.8 * lit);
+  X.fillStyle = '#b07a2a'; X.beginPath(); X.moveTo(-40, -230); X.quadraticCurveTo(0, -290, 40, -230); X.lineTo(80, -160); X.lineTo(-80, -160); X.closePath(); X.fill(); X.stroke();
+  X.fillStyle = lit > 0 ? `rgba(${col},${0.35 + 0.55 * lit})` : 'rgba(40,40,60,.7)'; X.beginPath(); X.moveTo(-80, -160); X.lineTo(-100, 40); X.lineTo(0, 130); X.lineTo(100, 40); X.lineTo(80, -160); X.closePath(); X.fill(); X.stroke();
+  X.strokeStyle = 'rgba(40,24,10,.8)'; X.lineWidth = 5; for (const xx of [-50, 0, 50]) { X.beginPath(); X.moveTo(xx * 0.9, -160); X.lineTo(xx * 1.1, 40); X.stroke(); } X.beginPath(); X.moveTo(-100, 40); X.lineTo(100, 40); X.stroke();
+  X.fillStyle = '#b07a2a'; X.strokeStyle = INK; X.lineWidth = 6; X.beginPath(); X.arc(0, 140, 16, 0, 7); X.fill(); X.stroke(); X.restore(); }
+function tree(t, grow, o) { o = o || {}; X.save(); X.lineCap = 'round'; X.lineJoin = 'round'; const R = [540, 1500];
+  glow(R[0], R[1], 340, '255,200,110', 0.6 * (o.rootGlow || 0));
+  const br = [[[540, 1500], [540, 1200], [300, 1000], [200, 720], '#5a8adf', 'ISRAELITES', 'بنو إسرائيل'], [[540, 1500], [540, 1150], [540, 950], [540, 640], '#e8b04a', 'CHRISTIANS', 'النصارى'], [[540, 1500], [540, 1200], [780, 1000], [880, 720], '#5ab07a', 'ISHMAELITES', 'العرب']];
+  br.forEach(([p0, p1, p2, p3, col, lab, ar], k) => { const u = cl((grow - k * 0.12) / 0.7); if (u <= 0) return; X.strokeStyle = INK; X.lineWidth = 46; const draw = () => { X.beginPath(); const N = 30; for (let q = 0; q <= N * u; q++) { const v = q / N, a = (1 - v) ** 3, b = 3 * (1 - v) ** 2 * v, c = 3 * (1 - v) * v * v, d = v ** 3; X.lineTo(a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]); } X.stroke(); };
+    draw(); X.strokeStyle = '#6a4424'; X.lineWidth = 34; draw();
+    if (u >= 1) { const la = pop(o.t, o.labT ? o.labT + k * 0.25 : -9); glow(p3[0], p3[1] - 30, 170, col === '#e8b04a' ? '255,210,120' : col === '#5a8adf' ? '120,170,255' : '120,220,150', 0.5 * la);
+      X.fillStyle = col; X.strokeStyle = INK; X.lineWidth = 5; for (let q = 0; q < 7; q++) { const a = q / 7 * 6.28 + 0.3; X.beginPath(); X.arc(p3[0] + Math.cos(a) * 70 * la, p3[1] - 40 + Math.sin(a) * 50 * la, 46 * la, 0, 7); X.fill(); X.stroke(); }
+      tF(lab, p3[0], p3[1] - 170, 40, CREAM, la); X.save(); X.globalAlpha = cl(la); X.font = '40px A'; X.textAlign = 'center'; X.fillStyle = 'rgba(255,240,210,.85)'; X.fillText(ar, p3[0], p3[1] - 215); X.restore(); } });
+  X.fillStyle = '#4a2e18'; X.strokeStyle = INK; X.lineWidth = 7; X.beginPath(); X.ellipse(540, 1520, 170, 46, 0, 0, 7); X.fill(); X.stroke();
+  for (let q = 0; q < 5; q++) { X.strokeStyle = '#4a2e18'; X.lineWidth = 16; X.beginPath(); X.moveTo(540 + (q - 2) * 50, 1530); X.quadraticCurveTo(540 + (q - 2) * 110, 1600, 540 + (q - 2) * 170, 1640); X.stroke(); }
+  X.restore(); }
+// ---------- scenes ----------
+const SC = {
+  h1(t) { kick(t, 0, 22, 0.5); const [z, cx, cy] = shots(t, [[0, [1.25, 540, 1000], [1.12, 540, 980]]], seg('s1').start); X.save(); cam2(z, cx, cy); sky(t); dunes(t, 1200);
+    X.save(); X.globalCompositeOperation = 'lighter'; for (let q = 0; q < 7; q++) { const a = -1.9 + q * 0.12 + Math.sin(t * 0.4) * 0.02; X.fillStyle = 'rgba(255,200,120,.05)'; X.beginPath(); X.moveTo(820, 1080); X.lineTo(820 + Math.cos(a) * 2400, 1080 + Math.sin(a) * 2400); X.lineTo(820 + Math.cos(a + 0.05) * 2400, 1080 + Math.sin(a + 0.05) * 2400); X.fill(); } X.restore();
+    cow(520, 1500, 1.45, '#f2c230', t, { glowA: 0.35 }); banner(540, 520, 1.0 * (0.85 + 0.15 * back(Math.min(1, t / 0.4))), 1, t);
+    X.restore(); grade('warm', 0.2); },
+  s1(t) { const ts = seg('s1').start, tn = ev('n286'), t7 = ev('seven'); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 960], [1.08, 540, 960]]], seg('s2').start); X.save(); cam2(z, cx, cy);
+    X.fillStyle = RG(540, 960, 100, 1300, [[0, '#2a2240'], [1, '#0e0b18']]); X.fillRect(-700, -700, 2500, 3400);
+    const C = 22, Rw = 13, S = 44, G = 4, W0 = 540 - (C * (S + G)) / 2, H0 = 820; const nShown = Math.floor(286 * cl((t - ts + 0.2) / (tn - ts + 0.6)));
+    for (let i = 0; i < 286; i++) { if (i >= nShown) break; const c = i % C, r = Math.floor(i / C), x = W0 + c * (S + G), y = H0 + r * (S + G); const hi = i >= 66 && i <= 72; const dim = t > t7 && !hi ? 0.22 : 1;
+      X.globalAlpha = dim; X.fillStyle = hi && t > t7 ? GOLDC : '#e8dcc0'; X.fillRect(x, y, S, S); X.globalAlpha = 1; if (hi && t > t7) { const a = pop(t, t7 + 0.15 + (i - 66) * 0.12); glow(x + S / 2, y + S / 2, 60, '255,200,100', 0.6 * a); X.strokeStyle = INK; X.lineWidth = 3; X.strokeRect(x, y, S, S); } }
+    const num = t < t7 ? Math.min(286, nShown) : 7; tF(String(num), 540, 520, 200, t < t7 ? CREAM : GOLDC, 1, t > t7 ? back((t - t7) / 0.35) : 1); tF(t < t7 ? 'VERSES' : 'ABOUT A COW', 540, 650, 50, 'rgba(243,231,201,.85)', 1);
+    if (t > t7) tF('2:67 – 73', 540, 1520, 46, GOLDC, pop(t, t7 + 0.9));
+    X.restore(); },
+  s2(t) { const ts = seg('s2').start, tsac = ev('sacrifice'); const dim = cl((t - tsac) / 1.2) * 0.25; const [z, cx, cy] = shots(t, [[ts, [1.0, 560, 1080], [1.1, 600, 1080]]], seg('s3').start); X.save(); cam2(z, cx, cy); sky(t, { mid: '#5a3058', low: '#c8704a' }); dunes(t, 1180);
+    tent(900, 1300, 0.9, '#d8c8a8', '#a8584a'); tent(1100, 1320, 0.7, '#cbb894', '#4a6a8a'); tent(760, 1330, 0.6, '#d8c8a8', '#6a8a4a');
+    const herd = [[260, 1560, 0.62, '#8a5a3a', 0], [520, 1620, 0.7, '#e8e0d4', 1, '#2a201a'], [380, 1700, 0.78, '#5a3a2a', 2], [690, 1730, 0.74, '#f2c230', 3], [120, 1760, 0.72, '#c89060', 4]];
+    herd.forEach(([x, y, s, c, ph, sp]) => cow(x + Math.sin(t * 0.4 + ph) * 10, y, s, c, t, { ph, spots: sp, flip: ph % 2 === 1 }));
+    tF('Al-Baqarah 2:67', 600, 640, 54, GOLDC, pop(t, ts + 0.5)); X.restore(); if (dim > 0) { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = `rgba(10,5,20,${dim})`; X.fillRect(0, 0, W, H); X.restore(); } grade('warm', 0.15); },
+  s3(t) { const ts = seg('s3').start, Q = ev('q'); const [z, cx, cy] = shots(t, [[ts, [1.1, 760, 1060], [1.2, 760, 1020]]], seg('s4').start); X.save(); cam2(z, cx, cy); sky(t, { mid: '#4a2a50', low: '#b0604a' }); dunes(t, 1180);
+    tent(900, 1300, 0.9, '#d8c8a8', '#a8584a'); tent(1100, 1320, 0.7, '#cbb894', '#4a6a8a'); tent(760, 1330, 0.6, '#d8c8a8', '#6a8a4a'); cow(330, 1640, 0.8, '#f2c230', t, { ph: 3 });
+    const B = [['What kind of cow?', 640, 820], ['What colour?', 960, 640], ['Which one, exactly?', 720, 470]]; B.forEach(([s, x, y], k) => bubble(x, y, 1, s, pop(t, Q[k]), t, true));
+    for (let q = 0; q < 14; q++) { const tq = Q[0] + 0.3 + q * 0.32; if (t < tq) continue; const e = t - tq; bubble(820 + Math.sin(q * 2.3) * 280, 1200 - e * 160 - q * 6, 0.7 * back(e / 0.3), '?', cl(1 - (e - 2.2) / 0.8), t); }
+    X.restore(); grade('warm', 0.15); },
+  s4(t) { const ts = seg('s4').start, th = ev('harder'), ta = ev('almost'); const [z, cx, cy] = shots(t, [[ts, [0.95, 540, 1150], [1.0, 540, 1150]], [ta - 0.5, [1.35, 540, 1300], [1.45, 540, 1310]]], seg('s5').start); X.save(); cam2(z, cx, cy);
+    X.fillStyle = RG(540, 1300, 100, 1300, [[0, '#3a2c3c'], [1, '#110c16']]); X.fillRect(-700, -700, 2500, 3400); X.fillStyle = '#2a1e22'; X.fillRect(-700, 1560, 2500, 1000);
+    const C = [['#8a5a3a', 0], ['#e8e0d4', 1, '#2a201a'], ['#5a3a2a', 2], ['#f2c230', 3], ['#c89060', 4], ['#9a9a9a', 5]], pos = [[90, 1380, 0.62], [330, 1440, 0.68], [560, 1360, 0.6], [540, 1600, 0.8], [770, 1440, 0.68], [1000, 1380, 0.62]];
+    const F = [th - 0.6, th + 0.4, th + 1.4]; const labels = ['neither old nor young  (2:68)', 'bright yellow  (2:69)', 'never worked, without blemish  (2:71)'];
+    const out = { 0: F[0], 5: F[0], 1: F[1], 2: F[1], 4: F[2] };
+    C.forEach(([c, ph, sp], k) => { if (k === 3) return; const to = out[k], a = t < to ? 1 : cl(1 - (t - to) / 0.5); if (a <= 0) return; const p = pos[k]; cow(p[0], p[1] + (k === 2 ? 0 : 0), p[2], c, t, { ph, spots: sp, a, flip: k > 3 }); });
+    const sp = cl((t - F[2] - 0.3) / 0.6), dk = cl((t - ta) / 1.0); spot(540, 1460, 250, 700, 0.55 * sp + 0.35 * dk);
+    cow(540, 1600, 0.8 + 0.2 * sp, '#f2c230', t, { ph: 3, glowA: 0.4 * sp * (1 - dk) });
+    if (dk > 0) { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = `rgba(0,0,0,${0.45 * dk})`; X.fillRect(0, 0, W, H); X.restore(); }
+    X.restore(); X.save(); X.setTransform(1, 0, 0, 1, 0, 0); labels.forEach((l, k) => { const a = pop(t, F[k] - 0.15); if (a <= 0) return; tF(l, 540, 430 + k * 96, 50, k === 1 ? GOLDC : CREAM, a * (1 - dk * 0.5), a); }); X.restore(); },
+  s5(t) { const ts = seg('s5').start; const [z, cx, cy] = shots(t, [[ts, [1.4, 540, 760], [1.0, 540, 980]]], seg('s6').start); X.save(); cam2(z, cx, cy); sky(t, { stars: 1.4 }); dunes(t, 1200); cow(520, 1500, 1.45, '#f2c230', t, { glowA: 0.2 }); banner(540, 520, 1, 1, t);
+    tF('?', 900, 820, 220, GOLDC, pop(t, ev('why') + 0.3), pop(t, ev('why') + 0.3)); X.restore(); grade('cold', 0.15); },
+  s6(t) { const ts = seg('s6').start, tc = ev('cow2'), tp = ev('promise'); const u = sm((t - tc) / 1.2); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 1100], [1.05, 540, 1080]]], seg('s7').start); X.save(); cam2(z, cx, cy);
+    X.fillStyle = RG(540, 1000, 100, 1300, [[0, '#2a2240'], [1, '#0c0a16']]); X.fillRect(-700, -700, 2500, 3400);
+    if (u < 1) cow(520, 1500, 1.45 * (1 - 0.3 * u), '#f2c230', t, { a: 1 - u, glowA: 0.5 });
+    for (let q = 0; q < 60; q++) { const v = cl(u * 1.4 - hsh(q) * 0.4); if (v <= 0 || v >= 1) continue; const sx = 300 + hsh(q + 1) * 480, sy = 1200 + hsh(q + 2) * 380, ex = 540 + (hsh(q + 3) - 0.5) * 500, ey = 960 + (hsh(q + 4) - 0.5) * 400; glow(lerp(sx, ex, sm(v)), lerp(sy, ey, sm(v)), 26, '255,210,120', 0.9 * Math.sin(v * Math.PI)); }
+    scroll(540, 980, 1.1 * pop(t, tp - 0.6, 0.5), cl((t - tp + 0.6) / 0.3), t, { open: sm((t - tp + 0.3) / 0.9), lines: 9 });
+    X.restore(); },
+  s7(t) { const ts = seg('s7').start, tc = ev('covenant'); kick(t, tc, 18); const [z, cx, cy] = shots(t, [[ts, [1.1, 540, 1020], [1.18, 560, 1040]]], seg('s8').start); X.save(); cam2(z, cx, cy);
+    X.fillStyle = RG(540, 1000, 100, 1300, [[0, '#2c2442'], [1, '#0c0a16']]); X.fillRect(-700, -700, 2500, 3400); scroll(540, 980, 1.1, 1, t, { seal: t > tc ? (t - tc < 0.15 ? 1.6 - (t - tc) * 4 : 1) : 0, lines: 9, glowA: 0.6 });
+    if (t > tc) { burst(540 + 150 * 1.1, 980 + (580 / 2 - 110) * 1.1, tc, t, 12); tF('COVENANT', 540, 470, 86, GOLDC, pop(t, tc + 0.1), pop(t, tc + 0.1)); X.save(); X.globalAlpha = cl((t - tc - 0.4) / 0.4); X.font = '62px A'; X.textAlign = 'center'; X.fillStyle = CREAM; X.fillText('عَهْد', 540, 380); X.restore(); }
+    X.restore(); },
+  s8(t) { const ts = seg('s8').start, tk = ev('keep'), tb = ev('break'); const g = cl((t - tk) / 1.2) * (1 - cl((t - tb + 0.2) / 0.5)), d = cl((t - tb) / 0.8); kick(t, tb, 20); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 1000], [1.05, 540, 1000]], [tb - 0.1, [1.2, 600, 1060], [1.3, 600, 1080]]], seg('s9').start); X.save(); cam2(z, cx, cy);
+    X.fillStyle = RG(540, 1000, 100, 1300, [[0, d > 0 ? '#1a1626' : '#2e3a2c'], [1, '#0a0a10']]); X.fillRect(-700, -700, 2500, 3400);
+    if (g > 0) { glow(540, 1000, 800, '255,220,140', 0.6 * g); for (let q = 0; q < 18; q++) { const a = q / 18 * 6.28, r = 470 + 60 * Math.sin(q * 3); const v = cl(g * 1.5 - hsh(q) * 0.5); X.save(); X.translate(540 + Math.cos(a) * r, 1000 + Math.sin(a) * r * 0.9); X.rotate(a + 1.57); X.scale(v, v); X.fillStyle = '#5ab07a'; X.strokeStyle = INK; X.lineWidth = 4; X.beginPath(); X.ellipse(0, 0, 20, 44, 0, 0, 7); X.fill(); X.stroke(); X.restore(); } }
+    scroll(540, 980, 1.1, 1, t, { seal: 1, crack: d, dark: d * 0.8, glowA: 0.4 + 0.6 * g, lines: 9 });
+    if (d > 0) for (let q = 0; q < 16; q++) { const e = (t - tb) * 0.8 - hsh(q) * 0.3; if (e <= 0) continue; glow(540 + Math.cos(q) * 200 + e * 300 * Math.cos(q * 1.3), 980 + Math.sin(q) * 200 - e * 260, 30, '255,210,120', cl(1 - e)); }
+    tF('KEEP IT', 540, 470, 76, '#9fe0a8', pop(t, tk) * (1 - d)); tF('BREAK IT', 540, 470, 76, '#ff8a70', pop(t, tb));
+    X.restore(); },
+  s9(t) { const ts = seg('s9').start, th = ev('hands'); const u = sm((t - th + 0.4) / 1.4); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 900], [1.05, 540, 900]]], seg('s10').start); X.save(); cam2(z, cx, cy);
+    X.fillStyle = RG(540, 900, 100, 1300, [[0, '#1e1a30'], [1, '#08070e']]); X.fillRect(-700, -700, 2500, 3400);
+    lantern(230, 1150, 1.0, 1 - u * 0.85, '150,180,255', t); lantern(850, 1150, 1.0, 0.15 + u * 0.85, '255,200,110', t);
+    const sx = lerp(230, 850, u), sy = 1150 - Math.sin(u * Math.PI) * 420 - 380; glow(sx, sy, 180, '255,200,120', 0.7); seal(sx, sy, 0.9, 0, t);
+    X.restore(); },
+  s10(t) { const ts = seg('s10').start, ty = ev('years'), tf = ev('father'); const yr = Math.round(lerp(2026, -2000, sm((t - ty + 0.4) / 1.6)));
+    const tr = sm((t - ty - 1.3) / 0.8); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 1000], [1.0, 540, 1000]], [ty + 1.3, [0.95, 540, 1080], [1.0, 540, 1100]]], seg('s11').start); X.save(); cam2(z, cx, cy);
+    sky(t, { top: '#10142a', mid: '#2a2a50', low: '#7a4a5a', sun: false, stars: 1.6 }); X.fillStyle = '#2a1c18'; X.fillRect(-700, 1500, 2500, 1200);
+    if (tr < 1) { X.save(); X.globalAlpha = 1 - tr; tF(yr > 0 ? `${yr} AD` : `${-yr} BC`, 540, 900, 150, CREAM, 1, 1 + 0.05 * Math.sin(t * 30) * cl((t - ty + 0.4) / 1.6) * (1 - cl((t - ty - 1.2) / 0.3))); tF('about four thousand years ago', 540, 1040, 40, 'rgba(243,231,201,.7)', cl((t - ty - 1.0) / 0.3)); X.restore(); }
+    if (tr > 0) { X.save(); X.globalAlpha = tr; tree(t, sm((t - ty - 1.3) / 1.6), { t, labT: ty + 2.4, rootGlow: cl((t - tf) / 0.5) }); X.restore(); }
+    X.restore(); },
+  s11(t) { const ts = seg('s11').start, tc = ev('condition'); kick(t, ts, 14, 0.5); const [z, cx, cy] = shots(t, [[ts, [1.0, 540, 1100], [1.15, 540, 1250]]], seg('end').start); X.save(); cam2(z, cx, cy);
+    sky(t, { top: '#10142a', mid: '#2a2a50', low: '#7a4a5a', sun: false, stars: 1.6 }); X.fillStyle = '#2a1c18'; X.fillRect(-700, 1500, 2500, 1200); tree(t, 1, { t, labT: -9, rootGlow: 1 });
+    tF('ABRAHAM', 540, 1360, 92, GOLDC, pop(t, ts + 0.05), pop(t, ts + 0.05)); X.save(); X.globalAlpha = cl((t - ts - 0.3) / 0.4); X.font = '54px A'; X.textAlign = 'center'; X.fillStyle = CREAM; X.fillText('إبراهيم عليه السلام', 540, 1260); X.restore();
+    if (t > tc + 0.35) { const a = pop(t, tc + 0.35); X.save(); X.translate(540, 1700); X.scale(a, a); X.fillStyle = '#1a130c'; X.strokeStyle = GOLDC; X.lineWidth = 5; X.beginPath(); X.roundRect(-300, -60, 600, 120, 20); X.fill(); X.stroke(); X.restore(); tF('ONE CONDITION', 540, 1702, 58, GOLDC, a); }
+    X.restore(); },
+};
+SC.end = (t) => { SC.s11(t); const te = seg('end').start - 0.2, a = cl((t - te) / 0.3); X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = `rgba(8,6,12,${0.7 * a})`; X.fillRect(0, 0, W, H); X.restore(); tF('PART 2', 540, 880, 120, GOLDC, a, back((t - te) / 0.35)); tF('TWO SONS', 540, 1010, 70, CREAM, a, back((t - te) / 0.35)); };
+let CW = null;
+window.frame = (t) => {
+  if (!T) return; if (!CW) CW = T.segs.map(s => s.words || []); const sh = shotAt(t), n = sh.name; SHX = 0; SHY = 0;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H); X.save(); SC[n](t); X.restore();
+  X.setTransform(1, 0, 0, 1, 0, 0); const vg = X.createRadialGradient(540, 960, 600, 540, 960, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  X.save(); X.globalCompositeOperation = 'overlay'; X.fillStyle = X.createPattern(GRAIN, 'repeat'); X.translate((t * 977) % 256, (t * 613) % 256); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
+  // series tag, top-left inside safe zone
+  X.save(); X.globalAlpha = 0.85; X.font = '30px F'; X.textAlign = 'left'; X.fillStyle = 'rgba(243,231,201,.8)'; X.fillText('AL-BAQARAH  ·  PART 1', 70, 150); X.restore();
+  if (n === 'end') return; const ws = CW[sh.i]; let cur = -1; for (let k = 0; k < ws.length; k++) if (t >= ws[k][1]) cur = k; if (cur < 0 && sh.i === 0) cur = 0; if (cur < 0) return;
+  const w = ws[cur][0], wl = w.toLowerCase(), hot = /cow|seven|286|covenant|promise|abraham|condition|hands|father|harder|almost|favour|guidance/.test(wl); const pp = 1 + 0.14 * Math.exp(-Math.max(0, t - ws[cur][1]) * 16);
+  X.save(); X.translate(540, 1420); X.scale(pp, pp); X.font = '74px F'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 14; X.strokeStyle = 'rgba(16,10,6,.85)'; X.strokeText(w, 0, 0); X.fillStyle = hot ? GOLDC : CREAM; X.fillText(w, 0, 0); X.restore();
+};
+const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = hsh(i * 0.37) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 20; } g.putImageData(d, 0, 0); return c; })();
+</script></body></html>

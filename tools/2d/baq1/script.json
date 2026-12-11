@@ -3,61 +3,66 @@
  "scenes": [
   {
    "shot": "h1",
-   "text": "The longest chapter in the Quran is called The Cow.",
-   "pause": 0.35
+   "text": "The longest chapter in the Quran is named after a cow.",
+   "pause": 0.15
   },
   {
    "shot": "s1",
-   "text": "It has 286 verses. Only seven of them are about a cow.",
-   "pause": 0.5
+   "text": "But only seven of its 286 verses even mention one.",
+   "pause": 0.3
   },
   {
    "shot": "s2",
-   "text": "In those seven, Moses tells his people that God commands them to sacrifice a cow.",
+   "text": "So why name it after the cow?",
    "pause": 0.35
   },
   {
    "shot": "s3",
-   "text": "And instead of just doing it, they ask. What kind of cow? What colour? Which one, exactly?",
-   "pause": 0.4
+   "text": "In those seven verses, Moses tells his people: God commands you to sacrifice a cow. Just a cow.",
+   "pause": 0.3
   },
   {
    "shot": "s4",
-   "text": "Every question made the order harder to follow. And when they finally did it, they almost didn't.",
-   "pause": 0.6
+   "text": "And their first answer is: are you mocking us?",
+   "pause": 0.4
   },
   {
    "shot": "s5",
-   "text": "So why name the longest chapter after that moment?",
-   "pause": 0.55
+   "text": "Then the questions start. What kind? What colour? Which one, exactly?",
+   "pause": 0.35
   },
   {
    "shot": "s6",
-   "text": "Because this chapter isn't really about a cow. It's about a promise.",
+   "text": "Every question narrowed it down. Not old. Not young. Bright yellow. Never worked a field. Not a single blemish.",
    "pause": 0.45
   },
   {
    "shot": "s7",
-   "text": "A covenant, between God and the people trusted to carry His word.",
-   "pause": 0.45
+   "text": "The easiest order in the world became the hardest. And when they finally did it, they almost didn't.",
+   "pause": 0.6
   },
   {
    "shot": "s8",
-   "text": "Keep it, and you're given guidance, and favour. Break it, and it doesn't stay with you.",
+   "text": "That's the clue. The cow was never the point. The stalling was.",
    "pause": 0.5
   },
   {
    "shot": "s9",
-   "text": "And in this chapter, that covenant changes hands.",
-   "pause": 0.6
+   "text": "Because this chapter is about a promise, between God and the people trusted with His word. A covenant.",
+   "pause": 0.4
   },
   {
    "shot": "s10",
-   "text": "To see why, you have to go back four thousand years, to one man that three communities all call their father.",
-   "pause": 0.55
+   "text": "And what happens when the people holding it keep stalling? It changes hands.",
+   "pause": 0.5
   },
   {
    "shot": "s11",
+   "text": "To see whose hands, we have to go back four thousand years, to one man that three communities all call their father.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s12",
    "text": "Abraham. And the promise he was given came with one condition.",
    "pause": 1.4
   }
