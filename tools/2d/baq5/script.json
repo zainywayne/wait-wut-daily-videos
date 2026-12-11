@@ -1,0 +1,50 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Four thousand years of one promise. And if you drew it as a line, it would have exactly one peak.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s1",
+   "text": "David was given a kingdom, and wisdom.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s2",
+   "text": "And his son Solomon ruled after him.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s3",
+   "text": "Then the line falls. The kingdom splits. Exile. Return. Drift.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s4",
+   "text": "Prophets kept coming to call them back. The chapter says: We sent messenger after messenger.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s5",
+   "text": "Then, in the Gospel of Matthew, Jesus tells a story.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s6",
+   "text": "Tenants are given a vineyard. When the owner sends for his share, they beat his servants, and send them away. Again, and again.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s7",
+   "text": "So, he says, the kingdom of God will be taken from you, and given to a people who will produce its fruit.",
+   "pause": 0.8
+  },
+  {
+   "shot": "s8",
+   "text": "Given to who?",
+   "pause": 1.6
+  }
+ ]
+}

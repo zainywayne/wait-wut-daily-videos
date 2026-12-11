@@ -1,0 +1,60 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Three communities lived in one city. And every one of them called the same man their father.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s1",
+   "text": "Jews, through his son Isaac. Christians, through Jesus, from Isaac's line. And the Arabs of Makkah, through his son Ishmael.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s2",
+   "text": "In this chapter, God tells that man: I will make you a leader for mankind.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s3",
+   "text": "Abraham asks: and from my descendants?",
+   "pause": 0.5
+  },
+  {
+   "shot": "s4",
+   "text": "And God answers: My covenant does not reach the wrongdoers.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s5",
+   "text": "That's the condition. The promise was never about blood. It was about loyalty.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s6",
+   "text": "Isaac's line, the Children of Israel, carried the covenant first. Prophet after prophet, for centuries.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s7",
+   "text": "Ishmael's line was left in a dry valley called Bakkah, beside a House that Abraham and Ishmael raised together.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s8",
+   "text": "And they waited.",
+   "pause": 1.0
+  },
+  {
+   "shot": "s9",
+   "text": "The chapter asks: who would turn away from the way of Abraham, except someone who fools himself?",
+   "pause": 0.6
+  },
+  {
+   "shot": "s10",
+   "text": "But keeping a promise for centuries is harder than making one.",
+   "pause": 1.4
+  }
+ ]
+}

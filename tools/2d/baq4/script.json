@@ -1,0 +1,60 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Imagine a mountain raised above your head, and a voice that says: hold on to what you've been given, with strength.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s1",
+   "text": "That's how this chapter remembers the moment the Children of Israel made their pledge.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s2",
+   "text": "The terms were simple. Worship none but God. Be good to your parents, to relatives, to orphans, and the poor.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s3",
+   "text": "Speak kindly to people. Pray. Give charity.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s4",
+   "text": "Don't shed each other's blood. Don't drive each other from your homes.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s5",
+   "text": "Then the chapter reads the record. They turned away, except a few.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s6",
+   "text": "Some broke the Sabbath.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s7",
+   "text": "And when they were told to hold on to the pledge, the chapter records their answer.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s8",
+   "text": "We hear. And we disobey.",
+   "pause": 0.9
+  },
+  {
+   "shot": "s9",
+   "text": "Remember that line. Because the last verses of this chapter answer it.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s10",
+   "text": "But not every generation broke it. Some kept it so well, they built a kingdom.",
+   "pause": 1.4
+  }
+ ]
+}

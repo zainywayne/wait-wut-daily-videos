@@ -1,0 +1,55 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "The Quran keeps receipts.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s1",
+   "text": "In this chapter, God turns to the Children of Israel and says: remember My favour, and fulfil My covenant.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s2",
+   "text": "Remember when you were slaves in Egypt, and I saved you.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s3",
+   "text": "Remember when the sea split in two.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s4",
+   "text": "Remember the clouds that shaded you, the manna, and the quail.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s5",
+   "text": "Remember the rock that burst into twelve springs.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s6",
+   "text": "And remember when Moses left for forty nights, and you took a calf to worship.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s7",
+   "text": "And even then, I forgave you.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s8",
+   "text": "Rescued. Fed. Watered. Forgiven. The receipt is already long. And the only thing owed was loyalty.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s9",
+   "text": "So they were asked to make a pledge. Under a mountain.",
+   "pause": 1.4
+  }
+ ]
+}

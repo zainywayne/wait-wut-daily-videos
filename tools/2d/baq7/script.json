@@ -1,0 +1,50 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Kings in the ancient world didn't publish books. They sent decrees.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s1",
+   "text": "The lecture this series is based on makes a point. That's how the first listeners heard the Quran.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s2",
+   "text": "Not as a book. As a sealed decree, carried by a messenger, and read out loud to the people.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s3",
+   "text": "Even the words fit. Kitaab: what is written, and decreed. Quran: what is recited aloud.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s4",
+   "text": "Then the chapter opens by sorting everyone listening into three kinds.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s5",
+   "text": "Those who believe. Those who reject. And those who only pretend to.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s6",
+   "text": "Not by tribe. By response. Any of the three communities could land in any of the three.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s7",
+   "text": "Loyalty, not lineage.",
+   "pause": 0.7
+  },
+  {
+   "shot": "s8",
+   "text": "And soon after, the first story it tells is about a new hire.",
+   "pause": 1.4
+  }
+ ]
+}

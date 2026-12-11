@@ -1,0 +1,45 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "For more than two thousand years, one family waited in a valley with no crops and no river.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s1",
+   "text": "Ishmael's descendants. Keepers of the House that Abraham built.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s2",
+   "text": "Then, about six hundred years after Jesus, a prophet rose from that line.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s3",
+   "text": "Muhammad, peace be upon him.",
+   "pause": 0.7
+  },
+  {
+   "shot": "s4",
+   "text": "In Makkah, most of his own people rejected him. After thirteen years, he moved north, to a city called Medina.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s5",
+   "text": "And in Medina, the message reached all three communities. The ones who held the covenant. The ones who followed Jesus. And the ones who had waited.",
+   "pause": 0.55
+  },
+  {
+   "shot": "s6",
+   "text": "This chapter says the people given earlier scripture recognised it, the way they recognise their own sons.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s7",
+   "text": "Because what he brought wasn't a book on a shelf.",
+   "pause": 1.4
+  }
+ ]
+}
