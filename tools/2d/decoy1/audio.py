@@ -86,11 +86,15 @@ for q in EV["dec"]: ding(q, 990, 0.05); ding(q + 0.08, 1320, 0.04)
 EV["quiet"] = [wt("s11", "sleep"), wt("s11", "health"), wt("s11", "friend")]
 for q in EV["quiet"]: add(q, tone(330, 0.8, 0.03, 3))
 EV["loudest"] = wt("s12", "loudest"); EV["important"] = wt("s12", "important"); bell(EV["important"], 220, 0.07) if 'bell' in dir() else ding(EV["important"], 440, 0.06)
-EV["second"] = wt("s13", "second"); EV["catch"] = wt("s13", "catch"); stamp(EV["catch"] + 0.2, 0.3)
+EV["rew"] = T_["s13"]; whoosh(EV["rew"] - 0.1, 1.2, 0.2, False)
+add(T_["s14"], tone(60, 3.0, 0.05, 1)) 
+EV["empty"] = wt("s14", "empty"); stamp(EV["empty"], 0.22); EV["other"] = wt("s14", "other"); stamp(EV["other"], 0.22)
+EV["decoy2"] = wt("s15", "decoy"); stamp(EV["decoy2"], 0.3); EV["knelt"] = wt("s15", "knelt"); boom(EV["knelt"], 0.4); EV["oranges2"] = wt("s15", "oranges")
+EV["pointed"] = wt("s16", "pointed"); EV["looked"] = wt("s16", "looked"); EV["again"] = wt("s16", "again"); boom(EV["again"], 0.3)
 b = 0.0; Am = [(220, 261.6, 329.6), (174.6, 220, 261.6), (261.6, 329.6, 392), (196, 246.9, 293.7)]
 bed(T_["s6"], T_["s10"], (55, 82.4, 110), 0.014)
 b = T_["s10"]; i = 0
-while b < total - 1:
+while b < T_["s13"] - 0.5:
     ch = Am[i % 4]; piano(b, ch[0] / 2, 0.05); [piano(b + 0.4 * (j + 1), f, 0.026) for j, f in enumerate(ch)]; b += 2.4; i += 1
 mix = voice + mus; mix /= max(1, np.abs(mix).max() / 0.95); sf.write("audio.wav", mix.astype(np.float32), sr)
 json.dump({"total": total, "ev": EV, "segs": segs}, open("timing.json", "w"), indent=1); print("total", round(total, 1))

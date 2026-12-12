@@ -68,8 +68,23 @@
   },
   {
    "shot": "s13",
-   "text": "Oh, and there was a second pickpocket in the first five seconds. Did you catch them?",
-   "pause": 1.5
+   "text": "But rewind one more time.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s14",
+   "text": "The man in the hoodie never touched her. His hand was empty. Her bag was on the other side.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s15",
+   "text": "He was just another decoy. The real thief was the man who knelt down to help pick up the oranges.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s16",
+   "text": "I pointed. You looked. I just did it to you again.",
+   "pause": 1.6
   }
  ]
 }
