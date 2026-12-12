@@ -1,0 +1,75 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "One person in this crowd is a pickpocket.",
+   "pause": 0.2
+  },
+  {
+   "shot": "s1",
+   "text": "You have ten seconds. Find them.",
+   "pause": 10.2
+  },
+  {
+   "shot": "s2",
+   "text": "Time's up. Did you see them?",
+   "pause": 0.35
+  },
+  {
+   "shot": "s3",
+   "text": "Let's rewind. The man in red drops his oranges. Every head turns. Yours too.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s4",
+   "text": "But he's not the thief. He's the decoy.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s5",
+   "text": "While you watched the oranges, the man in the grey hoodie lifted a wallet from the woman with the yellow bag.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s6",
+   "text": "You didn't miss him because you weren't looking. You missed him because you were.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s7",
+   "text": "In 1999, psychologists had people count basketball passes. Halfway through, someone in a gorilla suit walked straight through the game.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s8",
+   "text": "About half of them never saw it.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s9",
+   "text": "It's called inattentional blindness. Your attention is a spotlight, and whatever's loudest gets the light.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s10",
+   "text": "Your life has decoys too. The drama. The notification. The argument you keep replaying.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s11",
+   "text": "And while they're loud, something quiet slips past. Your sleep. Your health. The friend who stopped texting first.",
+   "pause": 0.5
+  },
+  {
+   "shot": "s12",
+   "text": "The loudest thing in the room is almost never the most important one.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s13",
+   "text": "Oh, and there was a second pickpocket in the first five seconds. Did you catch them?",
+   "pause": 1.5
+  }
+ ]
+}
