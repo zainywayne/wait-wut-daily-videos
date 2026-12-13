@@ -1,0 +1,105 @@
+// ================= PART 3 · FRIEND OF GOD (Part 2 look; Bang Motion: one continuous world, camera travels, text with directional blur) =================
+const ST = k => k * 1920;
+// keyed camera: holds, then eased moves between keys
+function keyed(K) { K.sort((a, b) => a[0] - b[0]); for (let i = 1; i < K.length; i++) if (K[i][0] <= K[i - 1][0] + .05) K[i][0] = K[i - 1][0] + .05;
+  return t => { if (t <= K[0][0]) return K[0][1]; for (let i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) { const u = sm((t - K[i][0]) / (K[i + 1][0] - K[i][0])); return K[i][1].map((v, j) => lerp(v, K[i + 1][1][j], u)); } return K[K.length - 1][1]; }; }
+const sg = (t, a, b) => cl((t - a) / (b - a));
+// text that arrives with directional motion blur (Bang Motion), never a plain fade
+function tB(s, x, y, size, col, t0, t, dir = 0, font = 'F') { if (t < t0) return; const e = cl((t - t0) / .32), k = 1 - (1 - e) * (1 - e) * (1 - e), dx = [0, -1, 1, 0][dir] * 90 * (1 - k), dy = [1, 0, 0, -1][dir] * 60 * (1 - k);
+  X.save(); if (e < 1) X.filter = `blur(${(1 - e) * 12}px)`; tF(s, x + dx, y + dy, size, col, k, 1, font); X.restore(); }
+function medal(x, y, r, name, sub, a = 1, litA = 1) { if (a <= 0) return; X.save(); X.translate(x, y); X.scale(a, a); glow(0, 0, r * 2.2, '255,210,120', .45 * litA);
+  X.fillStyle = '#7a2e4a'; X.strokeStyle = INK; X.lineWidth = 7; X.beginPath(); X.arc(0, 0, r + 14, 0, 7); X.fill(); X.stroke();
+  X.fillStyle = LG(-r, -r, r, r, [[0, shd('#ffd56a', -.35 * (1 - litA))], [.5, shd('#e8b04a', -.35 * (1 - litA))], [1, shd('#b07a18', -.35 * (1 - litA))]]); X.beginPath(); X.arc(0, 0, r, 0, 7); X.fill(); X.stroke();
+  X.strokeStyle = 'rgba(120,60,10,.5)'; X.lineWidth = 3; X.beginPath(); X.arc(0, 0, r - 12, 0, 7); X.stroke();
+  if (name) { X.font = `${Math.round(r * .36)}px F`; const w = Math.max(X.measureText(name).width + 50, r * 1.6), h = r * .56; X.fillStyle = '#fbf3df'; X.lineWidth = 5; X.beginPath(); X.roundRect(-w / 2, -h / 2 - (sub ? 8 : 0), w, h, 10); X.fill(); X.stroke();
+    X.fillStyle = INK; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(name, 0, 3 - (sub ? 8 : 0)); }
+  if (sub) tF(sub, 0, r * .55, Math.round(r * .3), '#3a1c08', 1, 1, 'A', false); X.restore(); }
+function card(x, y, w, h, a) { X.save(); X.globalAlpha *= a; X.fillStyle = LG(0, y - h / 2, 0, y + h / 2, [[0, '#f6ead0'], [1, '#e4cf9e']]); X.strokeStyle = INK; X.lineWidth = 7; X.beginPath(); X.roundRect(x - w / 2, y - h / 2, w, h, 18); X.fill(); X.stroke(); X.restore(); }
+function goldArch(x, y, w, h, a, t) { if (a <= 0) return; X.save(); X.globalAlpha *= a; glow(x, y - h * .5, w * 1.3, '255,210,120', .6); X.lineJoin = 'round';
+  const path = (ww, hh) => { X.beginPath(); X.moveTo(x - ww / 2, y); X.lineTo(x - ww / 2, y - hh * .55); X.quadraticCurveTo(x - ww / 2, y - hh * .9, x, y - hh); X.quadraticCurveTo(x + ww / 2, y - hh * .9, x + ww / 2, y - hh * .55); X.lineTo(x + ww / 2, y); X.closePath(); };
+  path(w + 40, h + 40); X.fillStyle = '#7a2e4a'; X.strokeStyle = INK; X.lineWidth = 7; X.fill(); X.stroke(); path(w, h); X.fillStyle = LG(x, y - h, x, y, [[0, '#ffe39a'], [1, '#e8a03a']]); X.fill(); X.stroke();
+  X.save(); path(w, h); X.clip(); for (const [dx, s] of [[-w * .28, .55], [0, .7], [w * .28, .55]]) { X.fillStyle = '#2f5a3a'; X.beginPath(); X.arc(x + dx, y - 90 * s - 40, 70 * s, 0, 7); X.fill(); X.stroke(); X.strokeStyle = '#5a3a20'; X.lineWidth = 12; X.beginPath(); X.moveTo(x + dx, y); X.lineTo(x + dx, y - 40); X.stroke(); X.strokeStyle = INK; X.lineWidth = 7; } X.restore(); X.restore(); }
+function fields(y, w, a, t) { if (a <= 0) return; X.save(); X.beginPath(); X.rect(540 - 700 * a, y - 40, 1400 * a, 900); X.clip(); X.fillStyle = '#4f8a4a'; X.strokeStyle = INK; X.lineWidth = 6; X.beginPath(); X.moveTo(-200, y + 20); for (let x = -200; x <= 1280; x += 40) X.lineTo(x, y - 14 * Math.sin(x / 160)); X.lineTo(1280, y + 900); X.lineTo(-200, y + 900); X.closePath(); X.fill(); X.stroke();
+  X.strokeStyle = 'rgba(30,60,30,.5)'; X.lineWidth = 5; for (let k = 0; k < 6; k++) { X.beginPath(); X.moveTo(-100, y + 40 + k * 36); X.lineTo(1180, y + 46 + k * 36); X.stroke(); } X.restore(); }
+function smokeP(x, y, u) { if (u <= 0 || u >= 1) return; for (let k = 0; k < 5; k++) { X.fillStyle = `rgba(200,200,215,${.5 * (1 - u)})`; X.beginPath(); X.arc(x + Math.sin(k * 1.7 + u * 6) * 10, y - 40 - u * 110 - k * 18, 9 + k * 3 * u, 0, 7); X.fill(); } }
+function lamp(x, y, s, lit, t, str = 0) { X.save(); X.translate(x, y + Math.sin(t * 1.4 + x) * 5); X.scale(s, s); X.strokeStyle = INK; X.lineWidth = 6; if (str) { X.beginPath(); X.moveTo(0, -60); X.lineTo(0, -60 - str / s); X.stroke(); }
+  if (lit > 0) glow(0, 0, 260, '255,200,110', .85 * lit); X.lineJoin = 'round'; X.fillStyle = '#c98a20'; X.beginPath(); X.moveTo(-34, -40); X.quadraticCurveTo(0, -80, 34, -40); X.closePath(); X.fill(); X.stroke();
+  X.fillStyle = lit > 0 ? `rgb(${lerp(60, 255, lit) | 0},${lerp(50, 214, lit) | 0},${lerp(70, 140, lit) | 0})` : '#3a3550'; X.beginPath(); X.roundRect(-30, -40, 60, 72, 10); X.fill(); X.stroke();
+  if (lit > 0) { X.fillStyle = `rgba(255,120,40,${lit})`; X.beginPath(); X.moveTo(-10, 18); X.quadraticCurveTo(0, -24 - Math.sin(t * 13 + x) * 4, 10, 18); X.closePath(); X.fill(); }
+  X.fillStyle = '#c98a20'; X.beginPath(); X.rect(-36, 30, 72, 14); X.fill(); X.stroke(); X.restore(); }
+function cord(pts, u, col = '#e8b04a', w = 10) { if (u <= 0) return; let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; } let left = L * u;
+  const path = () => { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); let rem = left; for (let i = 1; i < pts.length; i++) { const d = seg[i - 1]; if (rem >= d) { X.lineTo(pts[i][0], pts[i][1]); rem -= d; } else { const f = rem / d; X.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); break; } } };
+  X.lineCap = 'round'; X.lineJoin = 'round'; path(); X.strokeStyle = INK; X.lineWidth = w + 8; X.stroke(); path(); X.strokeStyle = col; X.lineWidth = w; X.stroke(); }
+function pyramid(x, b, w, h) { X.fillStyle = '#d8b07a'; X.strokeStyle = INK; X.lineWidth = 7; X.lineJoin = 'round'; X.beginPath(); X.moveTo(x - w / 2, b); X.lineTo(x, b - h); X.lineTo(x + w / 2, b); X.closePath(); X.fill(); X.stroke(); X.fillStyle = 'rgba(80,40,20,.3)'; X.beginPath(); X.moveTo(x, b - h); X.lineTo(x + w / 2, b); X.lineTo(x + w * .08, b); X.closePath(); X.fill(); }
+function divider(y) { X.fillStyle = '#2a1e3a'; X.fillRect(-200, y - 30, 1480, 60); X.strokeStyle = INK; X.lineWidth = 6; X.strokeRect(-200, y - 30, 1480, 60); X.fillStyle = GOLDC; X.fillRect(-200, y - 40, 1480, 10); X.fillRect(-200, y + 30, 1480, 10); for (let x = -120; x <= 1200; x += 120) star8(x, y, 18, GOLDC); }
+
+// ---------- stations (local coordinates 0..1080 × 0..1920) ----------
+function S0(t) { const tf = ev('friend'), tsw = ev('steward');
+  sky(t, { top: '#2a2050', mid: '#9a5a6a', low: '#f0a050', stars: .4 }); dunes(t, 1300);
+  const g = sm(sg(t, tsw - .2, tsw + 1.6)); fields(1430, 0, g, t); [[130, 1520, .8, 0], [950, 1530, .9, .15], [800, 1580, .6, .3], [260, 1590, .55, .45]].forEach(([x, y, s, d]) => { const a = sm(sg(t, tsw + d, tsw + d + .6)); if (a > 0) palm(x, y, s * a, t); });
+  if (g > 0) { X.save(); X.globalAlpha = g; X.fillStyle = '#6a8aa8'; X.strokeStyle = INK; X.lineWidth = 6; X.beginPath(); X.ellipse(330, 1610, 50, 18, 0, 0, 7); X.fill(); X.stroke(); X.fillStyle = '#b89a78'; X.beginPath(); X.rect(280, 1610, 100, 40); X.fill(); X.stroke(); X.restore(); }
+  const c = sm(sg(t, tf, tf + 1)); tent(540, 1560, .9, c > .5 ? '#cbb894' : '#2a1c14', c > .5 ? '#a8584a' : '#1a120c');
+  const out = sm(sg(t, ev('job') - .5, ev('job') - .1)); if (out < 1) { X.save(); if (out > 0) X.filter = `blur(${out * 10}px)`; X.translate(0, -out * 80);
+  const a = pop(t, tf - .15) * (1 - out); glow(540, 700, 380, '255,200,110', .45 * a); tF('خليل الله', 540, 690, 190, GOLDC, a, pop(t, tf - .15), 'A');
+  tF('ABRAHAM', 540, 900, 110, GOLDC, 1 - out); if (out === 0) tB('FRIEND OF GOD  ·  4:125', 540, 1010, 46, CREAM, ev('friend2') - .2, t, 3); X.restore(); }
+  const qa = 1 - sm(sg(t, ev('friend2'), ev('friend2') + .5)); if (qa > 0) { X.save(); X.globalAlpha = qa; tF('WHY WAS HE CALLED', 540, 330, 64, CREAM, 1); tF("GOD'S FRIEND?", 540, 430, 96, GOLDC, 1); X.restore(); }
+  if (t > ev('job') - .2) tB('HE DID THE JOB', 540, 700, 96, CREAM, ev('job') - .1, t, 1); if (t > tsw - .2) tB('STEWARD OF THE EARTH', 540, 810, 60, GOLDC, tsw - .1, t, 2); }
+function S1(t) { const tc = ev('covenant');
+  X.fillStyle = RG(540, 700, 60, 1400, [[0, '#3a2c4e'], [1, '#100c18']]); X.fillRect(-600, -200, 2300, 2400); rays(540, 600, '255,200,110', .06, t); dust(t, '255,220,150', 40);
+  const ca = sm(sg(t, tc - .4, tc + .1));
+  [[285, 'YOUR PART', ev('your'), 1], [795, 'MY PART', ev('mine') - .2, 2]].forEach(([x, s, tw, dir]) => { if (ca <= 0) return; card(x, 520, 400, 340, ca); tB(s, x, 405, 54, '#7a2e4a', tw, t, dir); });
+  if (ca > 0) { const u = sm(sg(t, ev('completely') - .4, ev('completely') + .8)); X.save(); X.strokeStyle = 'rgba(60,40,20,.7)'; X.lineWidth = 7; X.lineCap = 'round'; for (let k = 0; k < 4; k++) { const ww = 260 * cl(u * 4 - k); if (ww <= 0) continue; X.beginPath(); X.moveTo(415, 480 + k * 44); for (let q = 0; q < 12; q++) X.lineTo(415 - q * ww / 11, 480 + k * 44 + Math.sin(q * 1.7 + k) * 5); X.stroke(); } X.restore();
+    const ul = sm(sg(t, ev('land') - .2, ev('land') + .4)); if (ul > 0) { X.save(); X.globalAlpha = ul; palm(700, 640, .45, t); X.fillStyle = '#4f8a4a'; X.strokeStyle = INK; X.lineWidth = 5; X.beginPath(); X.roundRect(760, 580, 140, 56, 8); X.fill(); X.stroke(); X.restore(); }
+    goldArch(880, 640, 80, 120, sm(sg(t, ev('righteous') - .2, ev('righteous') + .3)), t); }
+  if (t > tc - .2) { const s = lerp(2.2, 1.05, sm(sg(t, tc, tc + .22))); X.save(); X.globalAlpha = cl((t - tc + .2) / .15); seal(540, 520, s * .85, 0, t); X.restore(); }
+  dunes(t, 1180); fields(1180, 0, sm(sg(t, ev('land') - .3, ev('land') + 1.4)), t);
+  [[190, 1240, .8], [380, 1260, .6], [700, 1250, .7], [900, 1240, .9]].forEach(([x, y, s], k) => { const a = sm(sg(t, ev('land') + k * .12, ev('land') + .5 + k * .12)); if (a > 0) palm(x, y, s * a, t); });
+  goldArch(540, 1110, 300, 380, sm(sg(t, ev('righteous') - .3, ev('righteous') + .4)), t);
+  if (t > ev('land') - .2) tB('ESTABLISHED IN THE LAND', 540, 300, 54, CREAM, ev('land') - .1, t, 1); if (t > ev('righteous') - .2) tB('AMONG THE RIGHTEOUS', 540, 300 + 0 * 1, 0, CREAM, 1e9, t); }
+const KID = [[170, 1000], [300, 1080], [425, 1125], [540, 1140], [655, 1125], [780, 1080], [910, 1000]], BAD = [1, 3, 5];
+function S2(t) { const tc = ev('children'), tw = ev('wrongdoers'), w0 = seg('s5').start + .4;
+  sky(t, { top: '#0a0e24', mid: '#22224a', low: '#5a3a50', sun: false, stars: 1.4 }); dunes(t, 1300);
+  if (t > seg('s4').start + 1.2) tB('WHAT ABOUT MY CHILDREN?', 540, 320, 54, CREAM, seg('s4').start + 1.3, t, 0);
+  const th = sm(sg(t, ev('bloodline') - .3, ev('bloodline') + .9)), fade = sm(sg(t, ev('job2') - .2, ev('job2') + .6)); if (th > 0) { X.save(); X.globalAlpha = 1 - .75 * fade; cord(KID.map(([x, y]) => [x, y + 46]), th, '#c0392b', 8); X.restore(); }
+  KID.forEach(([x, y], k) => { const a = pop(t, tc + .1 + k * .13); if (a <= 0) return; const bi = BAD.indexOf(k), out = bi >= 0 ? sm(sg(t, tw + .15 + bi * .22, tw + .45 + bi * .22)) : 0; const flare = k % 2 === 0 ? 1 + .4 * Math.exp(-Math.max(0, t - ev('job2')) * 3) * (t > ev('job2') ? 1 : 0) : 1;
+    lamp(x, y, .8 * a, (1 - out) * flare, t, 140); if (bi >= 0) smokeP(x, y - 30, sg(t, tw + .15 + bi * .22, tw + 1.6 + bi * .22)); });
+  const wa = sm(sg(t, w0, w0 + 1.5)); if (wa > 0) { card(540, 620, 820, 230, 1); X.save(); X.beginPath(); X.rect(540 + 410 - 820 * wa, 500, 820 * wa, 240); X.clip(); tF('لَا يَنَالُ عَهْدِي ٱلظَّٰلِمِينَ', 540, 600, 78, GOLDC, 1, 1, 'A'); X.restore();
+    tF('MY COVENANT DOES NOT INCLUDE THE WRONGDOERS', 540, 690, 26, '#3a1c08', sm(sg(t, w0 + 1.2, w0 + 1.7)), 1, 'F', false); tF('2:124', 540, 760, 40, CREAM, sm(sg(t, w0 + 1.4, w0 + 1.9))); }
+  if (t > ev('job2') - .2) tB('NOT BLOODLINE. THE JOB.', 540, 860, 62, GOLDC, ev('job2') - .1, t, 3); }
+function S3(t) { const t2 = ev('two'), td = ev('dirs'), tend = ev('end');
+  sky(t, { top: '#0a0e24', mid: '#22224a', low: '#5a3a50', sun: false, stars: 1.5 }); dunes(t, 1150); dust(t, '255,220,150', 30, .5);
+  tent(540, 760, .8, '#cbb894', '#a8584a');
+  const u = sm(sg(t, t2 - .2, td + .8)); cord([[500, 780], [380, 900], [230, 1060], [60, 1240], [-120, 1400]], u, '#e8b04a', 10); cord([[580, 780], [700, 900], [850, 1060], [1020, 1240], [1200, 1400]], u, '#e8b04a', 10);
+  const pt = (P, f) => { let L = 0, d = []; for (let i = 1; i < P.length; i++) { d.push(Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); L += d[i - 1]; } let r = L * f; for (let i = 1; i < P.length; i++) { if (r <= d[i - 1]) { const q = r / d[i - 1]; return [lerp(P[i - 1][0], P[i][0], q), lerp(P[i - 1][1], P[i][1], q)]; } r -= d[i - 1]; } return P[P.length - 1]; };
+  if (u > .05) { const A = pt([[500, 780], [380, 900], [230, 1060], [60, 1240], [-120, 1400]], u * .75), B = pt([[580, 780], [700, 900], [850, 1060], [1020, 1240], [1200, 1400]], u * .75); lamp(A[0], A[1] - 40, .6, 1, t, 0); lamp(B[0], B[1] - 40, .6, 1, t, 0); }
+  if (t > t2 - .1 && t < tend - .2) tB('TWO SONS', 540, 330, 104, GOLDC, t2, t, 0); if (t > td - .1 && t < tend - .2) tB('TWO DIRECTIONS', 540, 450, 66, CREAM, td, t, 3);
+  if (t > tend - .2) { tB('WHERE DID', 540, 330, 84, CREAM, tend - .1, t, 1); tB('THEY GO?', 540, 450, 110, GOLDC, tend + .25, t, 2); tB('PART 4 NEXT', 540, 1300, 44, 'rgba(243,231,201,.85)', tend + .9, t, 0); } }
+const STATIONS = [S0, S1, S2, S3];
+
+// ---------- camera (shot sizes change: wide ↔ close; travel down the one world) and Abraham's lamp ----------
+let CAM, LMP;
+function buildTracks() { const s = k => seg(k).start;
+  CAM = keyed([[0, [540, 820, 1.18]], [ev('friend'), [540, 780, 1.12]], [ev('friend2') + .5, [540, 900, 1.0]], [ev('steward') - .3, [540, 960, 1.0]], [ev('promise') - .4, [540, 1080, 1.06]],
+    [s('s2') + .25, [540, 1920 + 600, 1.35]], [ev('mine') + .5, [540, 1920 + 620, 1.22]], [ev('land') - .3, [540, 1920 + 900, 1.0]], [ev('righteous') - .3, [540, 1920 + 960, 1.06]], [ev('righteous') + 1.0, [540, 1920 + 1000, 1.25]],
+    [s('s4') - .5, [540, 1920 + 1000, 1.25]], [s('s4') + .7, [540, 3840 + 900, 1.0]], [s('s5') + .2, [540, 3840 + 680, 1.2]], [ev('wrongdoers') - .2, [540, 3840 + 680, 1.2]], [ev('wrongdoers') + .7, [540, 3840 + 900, 1.0]], [ev('job2') + .6, [540, 3840 + 920, 1.05]],
+    [s('s7') - .3, [540, 3840 + 920, 1.05]], [s('s7') + .8, [540, 5760 + 900, 1.0]], [ev('dirs') + .8, [540, 5760 + 880, 1.0]], [T.total, [540, 5760 + 880, 1.0]]]);
+  LMP = keyed([[0, [740, 1400]], [s('s1') + .8, [740, 1400]], [s('s2') + .3, [540, 1920 + 230]], [s('s4') - .4, [540, 1920 + 230]], [s('s4') + .9, [540, 3840 + 170]], [s('s7') - .3, [540, 3840 + 170]], [s('s7') + .8, [540, 5760 + 610]], [T.total, [540, 5760 + 610]]]); }
+
+let CW = null;
+window.frame = (t) => {
+  if (!T) return; if (!CW) { CW = T.segs.map(s => s.words || []); buildTracks(); }
+  const [cx, cy, z] = CAM(t), L = LMP(t), vy0 = cy - 960 / z, vy1 = cy + 960 / z;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+  X.save(); X.translate(540, 960); X.scale(z, z); X.translate(-cx, -cy);
+  for (let k = 0; k < STATIONS.length; k++) { const y0 = ST(k); if (y0 + 1920 < vy0 - 100 || y0 > vy1 + 100) continue; X.save(); X.beginPath(); X.rect(-700, k ? y0 : y0 - 900, 2480, k ? 1920 : 2820); X.clip(); X.translate(0, y0); X.fillStyle = ['#3a2030', '#2a1a14', '#3a2014', '#d8c49a', '#1e2a1e', '#2a2a5a', '#4a2a1a', '#08070e', '#2a1a14'][k]; X.fillRect(-700, k ? 0 : -900, 2480, k ? 1920 : 2820); STATIONS[k](t); X.restore(); }
+  for (let k = 1; k < 4; k++) { const y = ST(k); if (y > vy0 - 80 && y < vy1 + 80) divider(y); }
+  lamp(L[0], L[1], 1.1, 1, t, t > seg('s7').start ? 40 : 200); X.restore();
+  X.setTransform(1, 0, 0, 1, 0, 0); const vg = X.createRadialGradient(540, 960, 600, 540, 960, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  X.save(); X.globalCompositeOperation = 'overlay'; X.fillStyle = X.createPattern(GRAIN, 'repeat'); X.translate((t * 977) % 256, (t * 613) % 256); X.fillRect(-256, -256, W + 512, H + 512); X.restore();
+  X.save(); X.globalAlpha = 0.85; X.font = '30px F'; X.textAlign = 'left'; X.fillStyle = 'rgba(243,231,201,.8)'; X.fillText('AL-BAQARAH  ·  PART 3', 70, 150); X.restore();
+  if (t >= ev('end')) return; const sh = shotAt(t); const ws = CW[sh.i] || []; let cur = -1; for (let k = 0; k < ws.length; k++) if (t >= ws[k][1]) cur = k; if (cur < 0 && sh.i === 0) cur = 0; if (cur < 0) return;
+  const w = ws[cur][0], wl = w.toLowerCase(), hot = /friend|abraham|job|steward|promise|covenant|part|completely|land|righteous|children|wrongdoers|bloodline|isaac|canaan|ishmael|bakkah|jacob|israel|twelve|tribes|chain|noah|adam|passed|chose|hereafter|worked|three|father|condition|egypt|slaves/.test(wl); const pp = 1 + 0.14 * Math.exp(-Math.max(0, t - ws[cur][1]) * 16);
+  X.save(); X.translate(540, 1420); X.scale(pp, pp); X.font = '74px F'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 14; X.strokeStyle = 'rgba(16,10,6,.85)'; X.strokeText(w, 0, 0); X.fillStyle = hot ? GOLDC : CREAM; X.fillText(w, 0, 0); X.restore();
+};
+const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = hsh(i * 0.37) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 22; } g.putImageData(d, 0, 0); return c; })();
+</script></body></html>

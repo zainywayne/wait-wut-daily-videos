@@ -1,0 +1,45 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "God called one man His friend. Not just His servant. His friend.",
+   "pause": 0.25
+  },
+  {
+   "shot": "s1",
+   "text": "So what did Abraham do? He did the job. Steward of the earth. He did it so well, the King made him a promise.",
+   "pause": 0.2
+  },
+  {
+   "shot": "s2",
+   "text": "A covenant. You do your part, I'll do mine.",
+   "pause": 0.2
+  },
+  {
+   "shot": "s3",
+   "text": "Follow My instructions completely, not halfway, and I will establish you in the land. And when your work is done, you join the righteous, in the world to come.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s4",
+   "text": "Then Abraham asked one question. What about my children?",
+   "pause": 0.3
+  },
+  {
+   "shot": "s5",
+   "text": "The answer, in verse two, one twenty-four: My covenant does not include the wrongdoers.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s6",
+   "text": "The promise was never about bloodline. It was about the job.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s7",
+   "text": "And Abraham's two sons would carry that promise in two very different directions.",
+   "pause": 1.2
+  }
+ ]
+}
