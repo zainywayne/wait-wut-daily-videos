@@ -1,0 +1,50 @@
+{
+ "voice": "cartesia:elliott",
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Generations in Egypt did something worse than chain them. They forgot the way of Abraham.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s1",
+   "text": "Pharaoh's people slaughtered their sons and worked the rest as slaves. Then God sent Moses, to bring them out.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s2",
+   "text": "The sea split in two. They crossed on dry ground, and watched Pharaoh's army drown behind them.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s3",
+   "text": "Then the King renewed the covenant. Remember My favour, He tells them. Fulfil My covenant, and I will fulfil yours.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s4",
+   "text": "And the favours kept coming. Clouds to shade them in the desert. Manna and quail to eat. A rock that burst into twelve springs, one for each of the twelve tribes.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s5",
+   "text": "Rescued. Fed. Watered. The only thing they owed was loyalty.",
+   "pause": 0.7
+  },
+  {
+   "shot": "s6",
+   "text": "Then Moses left them for forty nights. And when he came back, they were worshipping a calf they had made themselves.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s7",
+   "text": "And even then, God forgave them, so that they might be grateful.",
+   "pause": 0.6
+  },
+  {
+   "shot": "s8",
+   "text": "So this time, the covenant would be taken under a mountain.",
+   "pause": 1.2
+  }
+ ]
+}
