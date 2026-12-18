@@ -98,20 +98,20 @@ for q in range(3): knock(0.05 + q * 0.42, 0.6)
 EV["kn0"] = 0.05; noise(1.5, 2.5, 0.18, 40, lambda x: np.exp(-x * 1.2) * np.minimum(1, x * 8))
 noise(0, T_["r3"], 0.05, 6, lambda x: 0.6 + 0.4 * np.sin(2 * np.pi * x / 3.0))   # rain
 EV["flash1"] = T_["h2"] + 0.3; noise(EV["flash1"], 2.0, 0.22, 60, lambda x: np.exp(-x * 1.6))
-EV["dig"] = wt("r1", "dug"); [noise(EV["dig"] + k_ * 0.35, 0.15, 0.12, 4, lambda x: np.exp(-x * 25)) for k_ in range(5)]
-EV["me"] = wt("r2", "me"); note(EV["me"], 220, 0.08, 3, 1.5); bubbles(EV["me"] + 0.2, 1.0, 0.04)
+EV["kn1"] = wt("r1", "knocking"); [knock(EV["kn1"] + 0.15 + q * 0.4, 0.4) for q in range(3)]
+EV["dig"] = wt("r2", "dug"); [noise(EV["dig"] + k_ * 0.35, 0.15, 0.12, 4, lambda x: np.exp(-x * 25)) for k_ in range(5)]
+EV["me"] = wt("r2", "shovel"); note(EV["me"], 220, 0.06, 3, 1.5)
 pad(T_["r3"], T_["r5"] - T_["r3"], (110.0, 164.8, 196.0), 0.018)
-EV["k1"] = wt("r3", "three"); [knock(wt("r3", "knocks") + 0.1 + q * 0.38, 0.45) for q in range(3)]
+EV["k1"] = wt("r3", "three"); [knock(wt("r3", "knocked") + 0.1 + q * 0.38, 0.45) for q in range(3)]
 EV["lights"] = wt("r4", "lights"); bonk(EV["lights"], 0.3); EV["eye"] = wt("r4", "eye"); moan(EV["eye"] - 0.1, 2.4, 0.09)
 EV["drag"] = wt("r5", "dragged"); noise(EV["drag"], 1.6, 0.2, 30, lambda x: np.sin(np.pi * np.minimum(1, x / 1.6)))
-pad(T_["r5"], T_["c4"] - T_["r5"], (220.0, 277.2, 329.6, 415.3), 0.016); shimmer(T_["r5"], T_["c4"] - T_["r5"], 0.012)
+pad(T_["r5"], T_["c4"] - T_["r5"], (110.0, 138.6, 164.8), 0.014)
 EV["lunge"] = wt("c1", "lunges"); noise(EV["lunge"] - 0.1, 0.8, 0.3, 20, lambda x: np.exp(-x * 4)); moan(EV["lunge"], 1.8, 0.1)
-for q in range(4): note(T_["c1"] + 0.3 + q * 0.6, 659.3, 0.02, 10, 0.2)
 EV["push"] = wt("c2", "pushing"); noise(EV["push"], 1.4, 0.12, 40, lambda x: np.sin(np.pi * np.minimum(1, x / 1.4)))
-EV["glass"] = wt("c3", "glass"); note(EV["glass"], 1975.5, 0.04, 4, 1.2)
-EV["w1"] = T_["w1"]; note(EV["w1"], 523.3, 0.03, 2, 2.5); note(EV["w1"] + 0.05, 659.3, 0.025, 2, 2.5)
-EV["wrap"] = wt("c4", "wraps"); noise(EV["wrap"], 3.4, 0.2, 30, lambda x: np.minimum(1, x * 2) * np.exp(-x * 0.4)); bubbles(EV["wrap"], 3.0, 0.05)
-EV["kh"] = wt("c5", "knocks") + 0.15; [knock(EV["kh"] + q * 0.38, 0.5) for q in range(3)]; EV["open"] = wt("c5", "open"); creak(EV["open"] - 0.3, 1.0, 0.06); noise(EV["open"] + 0.1, 1.2, 0.15, 10, lambda x: np.exp(-x * 2))
+EV["glass"] = wt("c3", "glass")
+EV["w1"] = T_["w1"]
+EV["wrap"] = wt("c4", "grabs"); EV["pushes"] = wt("c4", "pushes"); EV["surface"] = wt("c4", "surface"); noise(EV["surface"] + 0.3, 1.5, 0.3, 8, lambda x: np.exp(-x * 2.5)); noise(EV["wrap"], 3.4, 0.2, 30, lambda x: np.minimum(1, x * 2) * np.exp(-x * 0.4)); bubbles(EV["wrap"], 3.0, 0.05)
+EV["rescue"] = wt("c5", "rescue"); EV["kh"] = wt("c5", "knocks") + 0.15; [knock(EV["kh"] + q * 0.38, 0.5) for q in range(3)]; EV["open"] = wt("c5", "open"); creak(EV["open"] - 0.3, 1.0, 0.06); noise(EV["open"] + 0.1, 1.2, 0.15, 10, lambda x: np.exp(-x * 2))
 EV["sat"] = T_["sat"]; pad(T_["sat"], T_["bed"] - T_["sat"], (261.6, 329.6, 392.0, 523.3), 0.02)
 for q in range(6): note(T_["sat"] + 0.1 + q * 0.45, [523.3, 659.3, 784.0, 659.3, 587.3, 523.3][q], 0.025, 6, 0.6)
 pad(T_["bed"], T_["flood"] - T_["bed"] + 1.0, (196.0, 246.9, 293.7), 0.016)
