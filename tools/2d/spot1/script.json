@@ -1,0 +1,64 @@
+{
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Every mind trap, explained.",
+   "pause": 0.25
+  },
+  {
+   "shot": "h2",
+   "text": "The Spotlight Effect.",
+   "pause": 0.35
+  },
+  {
+   "shot": "s1",
+   "text": "If you've ever walked into a room and felt like everyone was staring at you... they weren't.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s2",
+   "text": "Your brain puts you in the middle of every room. Like there's a spotlight following you around, and everyone else is the audience.",
+   "pause": 0.3
+  },
+  {
+   "shot": "s3",
+   "text": "Scientists actually tested this. They made college students walk into a full classroom wearing a really embarrassing T-shirt.",
+   "pause": 0.25
+  },
+  {
+   "shot": "s4",
+   "text": "The students guessed about half the room would notice. The real number? About one in four.",
+   "pause": 0.4
+  },
+  {
+   "shot": "s5",
+   "text": "Because everyone else is too busy standing in their own spotlight.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s6",
+   "text": "That time you tripped on the stairs. The weird thing you said in class. The voice crack. You replay it for a week.",
+   "pause": 0.2
+  },
+  {
+   "shot": "s7",
+   "text": "Everyone else forgot it before lunch.",
+   "pause": 0.45
+  },
+  {
+   "shot": "s8",
+   "text": "So the next time you don't raise your hand, don't post the video, don't say hi, because people might be watching...",
+   "pause": 0.3
+  },
+  {
+   "shot": "s9",
+   "text": "Remember. Nobody's watching. And that's not sad. That's freedom.",
+   "pause": 0.5
+  },
+  {
+   "shot": "nx",
+   "text": "Next up: the Sunk Cost Trap.",
+   "pause": 0.3
+  }
+ ]
+}

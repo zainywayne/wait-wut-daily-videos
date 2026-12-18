@@ -84,3 +84,7 @@ tools/3d/deep6/render.log
 tools/3d/deep6/*.mp4
 tools/3d/deep6/audio.wav
 tools/3d/deep6/vo/
+tools/2d/spot1/render.log
+tools/2d/spot1/audio.wav
+tools/2d/spot1/vo/
+tools/2d/spot1/*.mp4
