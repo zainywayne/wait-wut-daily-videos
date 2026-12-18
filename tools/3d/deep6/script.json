@@ -1,0 +1,99 @@
+{
+ "scenes": [
+  {
+   "shot": "h1",
+   "text": "Every story in this town starts with three knocks.",
+   "pause": 0.25
+  },
+  {
+   "shot": "h2",
+   "text": "Tonight, you find out who's been knocking.",
+   "pause": 0.4
+  },
+  {
+   "shot": "r1",
+   "text": "Twenty-one years ago, a storm hit Grey Rock. A kid dug his grandpa out of a bunker, with a red beach shovel.",
+   "pause": 0.2
+  },
+  {
+   "shot": "r2",
+   "text": "That kid was me.",
+   "pause": 0.35
+  },
+  {
+   "shot": "r3",
+   "text": "I grew up, became a diver, and got stuck three hundred and twelve meters down. Three knocks on my hull, every hour.",
+   "pause": 0.25
+  },
+  {
+   "shot": "r4",
+   "text": "You turned on the lights. It had an eye.",
+   "pause": 0.25
+  },
+  {
+   "shot": "r5",
+   "text": "It dragged me through the bottom of the sea, into a sky of stars.",
+   "pause": 0.25
+  },
+  {
+   "shot": "r6",
+   "text": "And last time, you told me to climb up to her.",
+   "pause": 0.4
+  },
+  {
+   "shot": "c1",
+   "text": "Twelve minutes of air. Forty rungs. On rung three... it lunges.",
+   "pause": 0.15
+  },
+  {
+   "shot": "c2",
+   "text": "It doesn't bite. It's pushing me up.",
+   "pause": 0.3
+  },
+  {
+   "shot": "c3",
+   "text": "At the top, she's behind the glass. Holding my daughter's drawing.",
+   "pause": 0.3
+  },
+  {
+   "shot": "w1",
+   "text": "Dad. Go home. It's Saturday.",
+   "pause": 0.5
+  },
+  {
+   "shot": "c4",
+   "text": "The creature wraps around me, and carries me up. Faster than any boat.",
+   "pause": 0.3
+  },
+  {
+   "shot": "c5",
+   "text": "Three knocks on my hatch. For the first time... I open it.",
+   "pause": 0.5
+  },
+  {
+   "shot": "sat",
+   "text": "Saturday.",
+   "pause": 0.3
+  },
+  {
+   "shot": "sat2",
+   "text": "She asks where her drawing is. I promise I'll find it.",
+   "pause": 0.35
+  },
+  {
+   "shot": "bed",
+   "text": "That night, I tuck her in, and say something I have no way of knowing.",
+   "pause": 0.4
+  },
+  {
+   "shot": "flood",
+   "text": "Grey Rock floods in twenty sixty-nine.",
+   "pause": 1.2
+  },
+  {
+   "shot": "next",
+   "text": "The next story is older than me. Follow, so you don't miss it.",
+   "pause": 0.3
+  }
+ ]
+}
