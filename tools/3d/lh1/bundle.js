@@ -30978,18 +30978,18 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
   var SHOTS = [];
   var I = (x, y, z) => [1e3 + x, y, z];
   var buildShots = () => {
-    const two = wt("h1", "two"), lant = wt("h2", "lanterns"), and = wt("k2", "and"), macW = wt("n2", "mac"), end = TIMING.total;
+    const two = T2("h2"), town = wt("h2", "town"), lant = wt("r1", "lanterns"), and = wt("k2", "dive"), macW = wt("n2", "mac"), end = TIMING.total, kn1 = TIMING.ev.kn1;
     SHOTS = [
       { id: "door", a: 0, b: two, set: "int", c0: { p: I(0.3, 1.6, 0.9), l: I(0, 1.75, -3.6), fov: 46 }, c1: { p: I(0.15, 1.55, -0.2), l: I(0.05, 1.7, -3.6), fov: 44 }, cInf: 8, sunAz: 150, sunEl: 45 },
-      { id: "sea", a: two, b: T2("h2"), set: "ext", c0: { p: [-30, 70, 190], l: [0, 14, 0], fov: 38 }, c1: { p: [-22, 58, 150], l: [0, 14, 0], fov: 38 }, cInf: 0, sunAz: 150, sunEl: 35 },
-      { id: "ring", a: T2("h2"), b: lant, set: "ext", c0: { p: [62, 26, 62], l: [0, 10, 0], fov: 42 }, c1: { p: [52, 20, 52], l: [4, 8, 4], fov: 40 }, cInf: 0, sunAz: 160, sunEl: 35 },
-      { id: "boat", a: lant, b: T2("r1"), set: "ext", c0: { p: [36.2, 2.4, 41], l: [30, 1.2, 34.6], fov: 38 }, c1: { p: [35.4, 2.2, 40.1], l: [30, 1.3, 34.6], fov: 36 }, cInf: 6, sunAz: 150, sunEl: 30 },
-      { id: "june", a: T2("r1"), b: T2("r2"), set: "ext", c0: { p: [32.9, 1.75, 37.6], l: [30.4, 1.45, 35], fov: 36 }, c1: { p: [32.5, 1.7, 37.2], l: [30.4, 1.5, 35], fov: 34 }, cInf: 12, sunAz: 120, sunEl: 30 },
+      { id: "sea", a: two, b: town, set: "ext", c0: { p: [-30, 70, 190], l: [0, 14, 0], fov: 38 }, c1: { p: [-22, 58, 150], l: [0, 14, 0], fov: 38 }, cInf: 0, sunAz: 150, sunEl: 35 },
+      { id: "ring", a: town, b: T2("r1"), set: "ext", c0: { p: [62, 26, 62], l: [0, 10, 0], fov: 42 }, c1: { p: [52, 20, 52], l: [4, 8, 4], fov: 40 }, cInf: 0, sunAz: 160, sunEl: 35 },
+      { id: "boat", a: T2("r1"), b: lant, set: "ext", c0: { p: [36.2, 2.4, 41], l: [30, 1.2, 34.6], fov: 38 }, c1: { p: [35.4, 2.2, 40.1], l: [30, 1.3, 34.6], fov: 36 }, cInf: 6, sunAz: 150, sunEl: 30 },
+      { id: "june", a: lant, b: T2("r2"), set: "ext", c0: { p: [32.9, 1.75, 37.6], l: [30.4, 1.45, 35], fov: 36 }, c1: { p: [32.5, 1.7, 37.2], l: [30.4, 1.5, 35], fov: 34 }, cInf: 12, sunAz: 120, sunEl: 30 },
       { id: "boot", a: T2("r2"), b: T2("k1"), set: "ext", c0: { p: [32.9, 1.05, 34.9], l: [31.2, 0.2, 33.5], fov: 40 }, c1: { p: [32.6, 0.95, 34.6], l: [31.2, 0.15, 33.5], fov: 38 }, cInf: 10, sunAz: 120, sunEl: 40 },
       { id: "walt", a: T2("k1"), b: T2("k2"), set: "int", c0: { p: I(-0.5, 1.55, 3.25), l: I(1.4, 1.3, 1.3), fov: 40 }, c1: { p: I(-0.15, 1.5, 3), l: I(1.4, 1.35, 1.3), fov: 36 }, cInf: 11, sunAz: -70, sunEl: 45 },
       { id: "mac", a: T2("k2"), b: and, set: "int", c0: { p: I(0.7, 1.45, 0.7), l: I(-2.7, 1.2, -0.5), fov: 40 }, c1: { p: I(0.2, 1.4, 0.5), l: I(-2.7, 1.25, -0.5), fov: 34 }, cInf: 11, sunAz: 80, sunEl: 40 },
-      { id: "watch", a: and, b: T2("n1"), set: "int", c0: { p: I(0, 1.2, 1.15), l: I(0, 1.2, 0), fov: 40 }, c1: { p: I(0, 1.2, 0.95), l: I(0, 1.2, 0), fov: 40 }, cInf: 14, sunAz: 60, sunEl: 30 },
-      { id: "bolt", a: T2("n1"), b: T2("m1"), set: "int", c0: { p: I(1.9, 1.6, 0.6), l: I(0.3, 1.3, -3.3), fov: 40 }, c1: { p: I(1.5, 1.55, 0), l: I(0.3, 1.3, -3.3), fov: 38 }, cInf: 10, sunAz: -150, sunEl: 45 },
+      { id: "watch", a: and, b: kn1, set: "int", c0: { p: I(0, 1.2, 1.15), l: I(0, 1.2, 0), fov: 40 }, c1: { p: I(0, 1.2, 0.95), l: I(0, 1.2, 0), fov: 40 }, cInf: 14, sunAz: 60, sunEl: 30 },
+      { id: "bolt", a: kn1, b: T2("m1"), set: "int", c0: { p: I(1.9, 1.6, 0.6), l: I(0.3, 1.3, -3.3), fov: 40 }, c1: { p: I(1.5, 1.55, 0), l: I(0.3, 1.3, -3.3), fov: 38 }, cInf: 10, sunAz: -150, sunEl: 45 },
       { id: "mac2", a: T2("m1"), b: T2("n2"), set: "int", c0: { p: I(1.15, 1.5, -2.35), l: I(-2.7, 1.2, -0.5), fov: 36 }, c1: { p: I(0.95, 1.48, -2.25), l: I(-2.7, 1.25, -0.5), fov: 33 }, cInf: 12, sunAz: 110, sunEl: 40 },
       { id: "waltCU", a: T2("n2"), b: macW, set: "int", c0: { p: I(-0.55, 1.45, -1.55), l: I(0.55, 1.5, -2.85), fov: 34 }, c1: { p: I(-0.4, 1.45, -1.75), l: I(0.55, 1.5, -2.85), fov: 32 }, cInf: 14, sunAz: -120, sunEl: 35 },
       { id: "macCU", a: macW, b: T2("n3"), set: "int", c0: { p: I(-1.4, 1.35, -0.28), l: I(-2.7, 1.32, -0.5), fov: 38 }, c1: { p: I(-1.55, 1.35, -0.3), l: I(-2.7, 1.32, -0.5), fov: 36 }, cInf: 15, sunAz: 120, sunEl: 35 },
@@ -31169,7 +31169,7 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
       DOOR.position.z = 0.05 + kn * 0.03 * big;
       DOOR.rotation.y = -kn * 0.012 * big;
       boltBar.position.x = 0.18 + kn * 0.01 * big;
-      const pk = cl((t - ev.kn2 - 0.6) / 3);
+      const pk = cl((t - ev.water + 0.3) / 3);
       PUDDLE.visible = pk > 0;
       PUDDLE.scale.set(0.2 + 1.3 * eo(pk), 1, 0.15 + 0.9 * eo(pk));
       PUDDLE.position.z = -RAD + 0.35 + 0.5 * eo(pk);

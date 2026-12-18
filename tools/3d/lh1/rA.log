@@ -1,0 +1,24 @@
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+frame 0 / 1521 2026-12-18T19:32:03.858Z
+frame 150 / 1521 2026-12-18T19:42:00.646Z
+frame 300 / 1521 2026-12-18T19:49:11.491Z
+frame 450 / 1521 2026-12-18T19:59:21.953Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at /home/claude/wait-wut-daily-videos/tools/3d/lh1/render.js:12:105 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ]
+}
+
+Node.js v22.23.5

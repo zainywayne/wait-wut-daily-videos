@@ -1,13 +1,13 @@
 [
- {"id":"h1","v":"S","t":"Three knocks. On a lighthouse door. Two miles out at sea."},
- {"id":"h2","v":"S","t":"Out there, the whole town is circling my rock in boats. Lanterns, and hooks."},
- {"id":"r1","v":"S","t":"Once a year, on the Hollow night, Grey Rock keeps one rule."},
- {"id":"r2","v":"S","t":"Whatever the sea gives back... you give back."},
- {"id":"k1","v":"S","t":"I'm the new keeper. I think it's a fairy tale."},
- {"id":"k2","v":"S","t":"That's Mac, the old keeper. He never says where he came from. And he wears a dead dive watch he never winds."},
- {"id":"n1","v":"S","t":"Probably just the Keepers, playing a trick on the new guy."},
+ {"id":"h1","v":"S","t":"Two miles out at sea, someone just knocked on your lighthouse door."},
+ {"id":"h2","v":"S","t":"There's no boat at your rock. The whole town is out there, circling it. And not one of them will come closer."},
+ {"id":"r1","v":"S","t":"It's the Hollow night. They're holding lanterns, and hooks."},
+ {"id":"r2","v":"S","t":"Because the rule is: whatever the sea gives back... you give back."},
+ {"id":"k1","v":"S","t":"You're the new keeper. You think it's a fairy tale."},
+ {"id":"k2","v":"S","t":"Mac, the old keeper, hasn't even looked up. His dive watch stopped years ago. He never winds it."},
+ {"id":"n1","v":"S","t":"It knocks again. You reach for the bolt."},
  {"id":"m1","v":"M","t":"Whatever knocks... don't answer."},
- {"id":"n2","v":"S","t":"Then I saw his face. Mac wasn't scared. He was crying."},
- {"id":"n3","v":"S","t":"And whatever was out there... knocked again."},
- {"id":"v1","v":"S","t":"Do I open it? Stay put? Or radio the Keepers? One, two, or three."}
+ {"id":"n2","v":"S","t":"You turn around. Mac isn't scared. He's crying."},
+ {"id":"n3","v":"S","t":"Then it knocks so hard the door shakes... and water starts pouring in underneath."},
+ {"id":"v1","v":"S","t":"Open it? Stay put? Or radio the Keepers? You decide what happens next. One, two, or three."}
 ]

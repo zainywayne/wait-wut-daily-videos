@@ -1,0 +1,25 @@
+LOG THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+frame 900 / 1521 2026-12-18T19:43:09.110Z
+frame 1050 / 1521 2026-12-18T19:55:29.829Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target crashed 
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+[2m  - Chromium answered "Unable to capture screenshot": trying once more in 100 ms (a change to Playwright in this sandbox; SANDBOX_PLAYWRIGHT_SCREENSHOT_RETRY=0 turns it off)[22m
+
+    at /home/claude/wait-wut-daily-videos/tools/3d/lh1/render.js:12:105 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded',
+    '  - Chromium answered "Unable to capture screenshot": trying once more in 100 ms (a change to Playwright in this sandbox; SANDBOX_PLAYWRIGHT_SCREENSHOT_RETRY=0 turns it off)'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.23.5
