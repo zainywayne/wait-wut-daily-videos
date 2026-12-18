@@ -3,97 +3,107 @@
   {
    "shot": "h1",
    "text": "Every story in this town starts with three knocks.",
-   "pause": 0.25
+   "pause": 0.17
   },
   {
    "shot": "h2",
    "text": "Tonight, you find out who's been knocking.",
-   "pause": 0.4
+   "pause": 0.28
   },
   {
    "shot": "r1",
    "text": "Twenty-one years ago, my grandpa hid in a bunker during a storm. He thought the people knocking on his hatch were strangers.",
-   "pause": 0.2
+   "pause": 0.14
   },
   {
    "shot": "r2",
    "text": "They were his family. I was the kid who dug him out, with a red beach shovel.",
-   "pause": 0.35
+   "pause": 0.24
   },
   {
    "shot": "r3",
    "text": "I grew up, became a diver, and got stuck three hundred and twelve meters down, with six hours of air. Then something knocked on my hull. Three times. Every hour.",
-   "pause": 0.25
+   "pause": 0.17
   },
   {
    "shot": "r4",
    "text": "You told me to turn on the lights. It was a creature, with one giant eye.",
-   "pause": 0.25
+   "pause": 0.17
   },
   {
    "shot": "r5",
    "text": "It grabbed my sub, and dragged me through the sea floor, into a place where the water turns into stars.",
-   "pause": 0.25
+   "pause": 0.17
   },
   {
    "shot": "r6",
    "text": "There was a lighthouse. And a woman at the top, in a yellow raincoat, screaming Dad. You told me to climb up to her.",
-   "pause": 0.4
+   "pause": 0.28
   },
   {
    "shot": "c1",
    "text": "Twelve minutes of air. Forty rungs. On rung three... it lunges.",
-   "pause": 0.15
+   "pause": 0.1
   },
   {
    "shot": "c2",
    "text": "It doesn't bite. It's pushing me up.",
-   "pause": 0.3
+   "pause": 0.21
   },
   {
    "shot": "c3",
    "text": "At the top, she's behind the glass. Holding my daughter's drawing.",
-   "pause": 0.3
+   "pause": 0.21
   },
   {
    "shot": "w1",
-   "text": "Dad. Go home. It's Saturday.",
-   "pause": 0.5
+   "text": "Dad. It's me. Mira.",
+   "pause": 0.21
+  },
+  {
+   "shot": "c3b",
+   "text": "My daughter is five. This woman is twenty-seven.",
+   "pause": 0.24
+  },
+  {
+   "shot": "w2",
+   "text": "Down here, every year happens at once. I'm from twenty-two years from now. You never came home, so I came looking for you.",
+   "pause": 0.24
+  },
+  {
+   "shot": "w3",
+   "text": "And the thing that's been knocking on your sub? That's me too. It's what I turn into, after a thousand years of waiting down here.",
+   "pause": 0.28
+  },
+  {
+   "shot": "w4",
+   "text": "So go home, Dad. Be there on Saturday. And none of this ever happens.",
+   "pause": 0.35
   },
   {
    "shot": "c4",
    "text": "Then it grabs me off the lighthouse, pushes me back into my sub, and carries us both up to the surface.",
-   "pause": 0.3
+   "pause": 0.21
   },
   {
    "shot": "c5",
    "text": "Three knocks on my hatch. It's a rescue diver. And for the first time... I open it.",
-   "pause": 0.5
+   "pause": 0.35
   },
   {
    "shot": "sat",
    "text": "Saturday.",
-   "pause": 0.3
-  },
-  {
-   "shot": "sat2",
-   "text": "She asks where her drawing is. I promise I'll find it.",
-   "pause": 0.35
+   "pause": 0.21
   },
   {
    "shot": "bed",
-   "text": "That night, I tuck her in, and say something I have no way of knowing.",
-   "pause": 0.4
-  },
-  {
-   "shot": "flood",
-   "text": "Grey Rock floods in twenty sixty-nine.",
-   "pause": 1.2
+   "text": "That night, I tuck her in. And for the first time in my life, nobody knocks.",
+   "pause": 0.7
   },
   {
    "shot": "next",
    "text": "The next story is older than me. Follow, so you don't miss it.",
-   "pause": 0.3
+   "pause": 0.21
   }
  ]
 }

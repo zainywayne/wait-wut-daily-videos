@@ -367,6 +367,7 @@ function drawCard(t, t0) { const g = ECX; if (t < t0) { ECC.style.display = 'non
   const ti = (s, y, size, col, d) => { const u = cl((e - d) / 0.45), bl = (1 - u) * 18; g.save(); g.globalAlpha = cl(e / 0.35) * u; g.font = `${size}px L`; g.textAlign = 'center'; for (let q = 3; q >= 0; q--) { g.globalAlpha = (q ? 0.12 : 1) * u; g.lineWidth = 12; g.strokeStyle = '#0b0b10'; g.strokeText(s, 360, y + bl * q * 0.6 + (1 - u) * 30); g.fillStyle = col; g.fillText(s, 360, y + bl * q * 0.6 + (1 - u) * 30); } g.restore(); };
   ti('1985', 250, 72, '#ffd23f', 0.3); ti('THE LIGHTHOUSE', 340, 92, '#ffffff', 0.6); g.globalAlpha = 1; }
 
+const KRING = mesh(new THREE.TorusGeometry(0.3, 0.035, 8, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }), 1.62, 0.3, 0, SUB); KRING.rotation.y = Math.PI / 2; KRING.visible = false;
 const SKYH = mesh(new THREE.CircleGeometry(0.4, 20), new THREE.MeshBasicMaterial({ color: 0xfffaf0, transparent: true }), 0, 1.53, 2.25, IN); SKYH.rotation.x = Math.PI / 2; SKYH.castShadow = false; SKYH.visible = false;
 // ================= shots =================
 const SHOTS = ['h1', 'h2', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'c1', 'c2', 'c3', 'w1', 'c4', 'c5', 'sat', 'sat2', 'bed', 'flood', 'next'];
@@ -375,7 +376,8 @@ window.renderAt = (t) => {
   const S = TIMING.segs; let i = 0; while (i < S.length - 1 && t >= S[i + 1].start) i++; const sh = S[i]; let n = sh.shot === 'end' ? 'next' : sh.shot; if (t < S[0].start) n = 'h1';
   const ts = n === 'h1' ? 0 : seg(n).start, dur = n === 'h1' ? seg('h1').start + seg('h1').dur : seg(n).dur, u = cl((t - ts) / Math.max(0.1, dur));
   // ---- location for this shot ----
-  const loc = { h1: 'bunk', h2: 'bunk', r1: 'bunk', r2: 'bunk', r3: 'sea', r4: 'sea', r5: 'under', r6: 'lh', c1: 'lh', c2: 'lh', c3: 'lh', w1: 'lh', c4: 'under', c5: 'inside', sat: 'dock', sat2: 'dock', bed: 'bed', flood: 'bed', next: 'bed' }[n];
+  let loc = { h1: 'bunk', h2: 'bunk', r1: 'bunk', r2: 'bunk', r3: 'sea', r4: 'sea', r5: 'under', r6: 'lh', c1: 'lh', c2: 'lh', c3: 'lh', w1: 'lh', c3b: 'lh', w2: 'lh', w3: 'lh', w4: 'lh', c4: 'under', c5: 'inside', sat: 'dock', sat2: 'dock', bed: 'bed', flood: 'bed', next: 'bed' }[n];
+  let r3p = ''; if (n === 'r3') { const a = wt('r3', 'stuck') - 0.1, b = wt('r3', 'knocked') - 0.4, c = wt('r3', 'every') - 0.1; r3p = t < a ? 'A' : t < b ? 'B' : t < c ? 'C' : 'D'; if (r3p === 'A' || r3p === 'D') loc = 'inside'; }
   const c4a = n === 'c4' && t < ev('pushes'); const LOC = c4a ? 'lh' : loc;
   hideAll.forEach(o => o.visible = false); SEAOBJ.forEach(o => o.visible = loc === 'sea'); UNDER.visible = LOC === 'under' || LOC === 'lh'; LH.visible = LOC === 'lh'; SUB.visible = loc === 'sea' || (LOC === 'under') || loc === 'inside';
   PORTALS.gate.forEach(p => p.visible = false); for (const k of ['light', 'sub']) PORTALS[k].forEach(p => p.visible = false); STREAK.visible = false; WALLG.visible = false; cableM.visible = false; BUB.forEach(([d]) => d.visible = false);
@@ -385,7 +387,7 @@ window.renderAt = (t) => {
   BOOST.visible = true; BOOST.position.y = 3.25; BOOST.rotation.z = 0; PYL.forEach(p => { p.visible = true; p.scale.set(1, 1, 1); }); CLAMP.forEach(c => { c.visible = true; c.scale.setScalar(1); }); FLAME.visible = false;
   WATCH.visible = true; STR.forEach(s => { s.visible = true; s.scale.setScalar(1); }); BATT.visible = false; strap.visible = false; battGlow.intensity = 0; DUST.forEach(([d]) => d.visible = false); TAPE && (TAPE.visible = true);
   redraw(airT, 12 * 60 - Math.max(0, t - seg('c1').start) * 9, t); redraw(battT, 38); redraw(presT, 0); redraw(depth2T, 0, 'err', t); redraw(barT, n === 'c5' ? 'KNOCK KNOCK KNOCK.' : 'ERROR. ERROR.', t); redraw(watchT, '3:12:00');
-  DRAW.visible = n === 'r3' || n === 'r4'; OLDDRAW.visible = true; WEYE.color.set(n === 'w1' && t > wt('w1', 'saturday') ? 0xffa040 : 0x111114);
+  DRAW.visible = n === 'r3' || n === 'r4'; OLDDRAW.visible = true; const wAmb = n === 'w3' && t > wt('w3', 'too'); WEYE.color.set(wAmb ? 0xffa040 : 0x111114);
   let inside = false, C = [0, 0, 0], TG = [0, 0, 0], fov = 42; const lhp = (x, y, z) => [x + LH.position.x, y + LH.position.y, z + LH.position.z], rel = (x, y, z) => [x + SUB.position.x, y + SUB.position.y, z + SUB.position.z], bk = (x, y, z) => [x + BUNK.position.x, y, z + BUNK.position.z], dk = (x, y, z) => [x + DOCK.position.x, y, z + DOCK.position.z], bd = (x, y, z) => [x + BED.position.x, y, z + BED.position.z + 0];
   let gp = [0.45, IFLOOR, 1.15], ps = SIT, fc = 'worry';
   SUB.position.set(Math.sin(t * 0.6) * 0.08, Math.sin(t * 0.4) * 0.15, 0); SUB.rotation.set(Math.sin(t * 0.3) * 0.04, 0, Math.sin(t * 1.1) * 0.04);
@@ -409,8 +411,12 @@ window.renderAt = (t) => {
     updSnow(t); SUB.position.y = -1.2 + Math.sin(t * 0.4) * 0.05; let jl = 0; for (let q = 0; q < 3; q++) { const e = t - (wt('r3', 'knocked') + 0.1 + q * 0.38); if (e > 0 && e < 0.22) jl = Math.max(jl, 1 - e / 0.22); } SUB.rotation.z = jl * 0.035;
     const lon = n === 'r4' && t > ev('lights'); FLOODS.forEach((f, k) => { f.piv.rotation.x = 0.1; f.piv.rotation.y = (k ? -1 : 1) * 0.08; f.beam.material.uniforms.k.value = lon ? 0.6 : 0; f.sp.intensity = lon ? 120 : 0; f.lens.material.color.set(lon ? 0xfff8e6 : 0x445566); });
     if (n === 'r4') { WALLG.visible = true; WALLG.position.set(0.8, -0.6, -7.2); WALLG.rotation.y = 0; eyeOpen(sm((t - ev('eye') + 0.1) / 0.6)); WRAPS.visible = false; }
-    if (n === 'r3') { const a = -0.5 + u * 0.6; C = rel(Math.cos(a) * 8.5 + 1, 2.2 - u * 0.6, Math.sin(a) * 8.5); TG = rel(0, -0.2, 0); fov = 46; }
-    if (n === 'r4') { const k = sm((t - ev('eye') + 0.2) / 1.2); C = rel(lerp(4.2, 2.8, k), lerp(2.0, 0.4, k), lerp(3.0, -2.6, k)); TG = [lerp(0.5, 1.8, k), lerp(0, -0.2, k), lerp(-4, -6.4, k)]; fov = lerp(50, 38, k); } }
+    KRING.visible = false;
+    if (r3p === 'B') { const tb = wt('r3', 'stuck') - 0.1, k = ease((t - tb) / 2.2); SUB.position.y = lerp(4, -1.2, k) + Math.sin(t * 0.4) * 0.05; const a = -0.3 + (t - tb) * 0.08; C = [Math.cos(a) * 9 + 1, lerp(3.5, 1.2, k), Math.sin(a) * 9]; TG = [0, SUB.position.y, 0]; fov = 48; }
+    if (r3p === 'C') { for (let q = 0; q < 3; q++) { const e = t - (wt('r3', 'knocked') + 0.1 + q * 0.38); if (e > 0 && e < 0.6) { KRING.visible = true; KRING.scale.setScalar(0.4 + e * 4); KRING.material.opacity = 1 - e / 0.6; } } const k = sm((t - wt('r3', 'knocked') + 0.4) / 2); C = rel(lerp(5.2, 4.0, k), lerp(1.2, 0.8, k), lerp(2.2, 1.4, k)); TG = rel(1.4, 0.3, 0); fov = 44; }
+    if (n === 'r4') { WALLG.updateMatrixWorld(true); const ep = new THREE.Vector3(); EYE.getWorldPosition(ep); const tc = wt('r4', 'creature') - 0.2;
+      if (t < tc) { C = rel(3.6, 1.6, 3.4); TG = rel(0, 0, -3); fov = 50; } else if (t < ev('eye') - 0.15) { const k = sm((t - tc) / 1.0); C = [ep.x + lerp(6, 4.5, k), ep.y + lerp(2.5, 1.5, k), ep.z + lerp(9, 7, k)]; TG = [ep.x - 0.5, ep.y, ep.z - 1]; fov = 50; }
+      else { const k = sm((t - ev('eye') + 0.15) / 1.4); C = [ep.x + lerp(1.8, 1.1, k), ep.y + 0.25, ep.z + lerp(3.6, 2.4, k)]; TG = [ep.x, ep.y, ep.z]; fov = lerp(40, 34, k); } } }
   // ---- the Under ----
   if (loc === 'under' || loc === 'lh') { scene.background = new THREE.Color(0x03050c); scene.fog.density = 0; hemi.intensity = 1.0; hemi.color.set(0xb8c8ff); amb.intensity = 0.25; keyL.intensity = 1.3; keyL.color.set(0xd8e4ff); GLASS.opacity = 0.35; FLOODS.forEach(f => { f.beam.material.uniforms.k.value = 0.35; f.sp.intensity = 60; f.lens.material.color.set(0xfff8e6); }); }
   if (n === 'r5') { const k = sm(u); SUB.position.y = lerp(6, -1, k); WALLG.visible = true; WALLG.position.set(0.6, SUB.position.y + 0.8, -9); WALLG.rotation.y = 0; eyeOpen(1); STREAK.visible = true; updStreak(t, 40, SUB.position); C = rel(6.5, -2.5 + k * 1.5, 7.5); TG = rel(0, 1.5, -1); fov = 50; }
@@ -418,20 +424,29 @@ window.renderAt = (t) => {
     C = [lerp(9, 7, k), SUB.position.y - lerp(2, 4, k), lerp(7, 9, k)]; TG = [0, SUB.position.y + 1.5, 0]; fov = 50; hemi.intensity = 1 + k * 1.4; keyL.intensity = 1.3 + k * 3; scene.background = new THREE.Color().setRGB(lerp(0.01, 0.55, k * k), lerp(0.02, 0.75, k * k), lerp(0.05, 0.9, k * k)); }
   // ---- the lighthouse: climbing, the lunge, the push, the glass ----
   if (LOC === 'lh') { const tc1 = seg('c1').start, tl = ev('lunge'), tp = seg('c2').start, tt = seg('c3').start; const climbY = n === 'c1' ? lerp(0.5, 1.6, sm((t - tc1) / (tl - tc1))) : n === 'c2' ? lerp(1.6, 9.2, ease((t - tp) / seg('c2').dur)) : 9.2;
-    const onTop = n === 'c3' || n === 'w1' || c4a; const lift = c4a ? ease((t - ev('wrap') - 0.2) / 1.2) : 0; const dz = rOf(climbY + 1) + 0.62;
+    const WS = ['w1', 'c3b', 'w2', 'w3', 'w4'].includes(n); const onTop = n === 'c3' || WS || c4a; const lift = c4a ? ease((t - ev('wrap') - 0.2) / 1.2) : 0; const dz = rOf(climbY + 1) + 0.62;
     DIVER.visible = n !== 'r6'; DIVER.position.set(lift * 1.4, (onTop ? 10.2 : climbY) + lift * 1.6, (onTop ? 1.55 : dz) + lift * 2.2); DIVER.rotation.y = Math.PI; const cyc = Math.sin(t * (n === 'c2' ? 0 : 3.2));
     pose(DIVER, onTop ? { lS: [-1.5, 0.15], rS: [-0.2, -0.15], lE: -0.3, head: [-0.05, 0] } : { lS: [-2.7 - 0.25 * cyc, 0.15], rS: [-2.7 + 0.25 * cyc, -0.15], lE: -0.4, rE: -0.4, lH: -0.4 - 0.3 * cyc, rH: -0.4 + 0.3 * cyc, lK: 0.6, rK: 0.6, head: [-0.5, 0] }, t); face(DIVER, n === 'c1' && t > tl - 0.2 ? 'shock' : 'worry', t);
-    WOMAN.visible = true; WOMAN.rotation.y = 0; pose(WOMAN, n === 'w1' ? { head: [0.12, 0], lS: [-1.25, 0.25], rS: [-1.25, -0.25], lE: -1.1, rE: -1.1 } : { head: [0.1, 0], lS: [-1.25, 0.25], rS: [-1.25, -0.25], lE: -1.1, rE: -1.1 }, t); face(WOMAN, n === 'w1' ? 'worry' : 'o', t);
+    WOMAN.visible = true; WOMAN.rotation.y = 0; pose(WOMAN, WS ? { head: [0.12, 0], lS: [-1.25, 0.25], rS: [-1.25, -0.25], lE: -1.1, rE: -1.1 } : { head: [0.1, 0], lS: [-1.25, 0.25], rS: [-1.25, -0.25], lE: -1.1, rE: -1.1 }, t); face(WOMAN, n === 'w4' ? 'smile' : WS ? 'worry' : 'o', t);
     if (c4a) { WALLG.visible = true; const r = ease((t - seg('c4').start) / 0.9); WALLG.position.set(LH.position.x + 0.6, LH.position.y + lerp(4, 9.6, r), LH.position.z + 5.6); WALLG.rotation.set(0, Math.PI, 0); eyeOpen(1); C = lhp(-4, 16.5, 7); TG = lhp(0.4, 11, 3.6); fov = 50; }
     if (n === 'c1' || n === 'c2') { WALLG.visible = true; const lz = n === 'c1' ? lerp(16, 3.6, ease((t - tl + 0.15) / 0.5)) : 3.6; WALLG.position.set(LH.position.x + 1.0, LH.position.y + climbY - 1.6 + (n === 'c2' ? 0.3 : 0), LH.position.z + lz); WALLG.rotation.set(0, Math.PI, 0); eyeOpen(1); }
     if (n === 'r6') { const k = sm(u); C = lhp(lerp(-14, -7, k), lerp(4, 9, k), lerp(26, 15, k)); TG = lhp(0, lerp(8, 11, k), 0); fov = 50; }
     if (n === 'c1') { const k = sm((t - tc1) / (tl - tc1)); if (t < tl - 0.1) { C = lhp(lerp(2.6, 1.9, k), climbY + 1.2, lerp(7.5, 6.0, k)); TG = lhp(0, climbY + 0.9, 1.6); fov = 44; } else { const k2 = sm((t - tl) / 0.8); C = lhp(1.6, climbY + 1.6, lerp(6.0, 5.0, k2)); TG = lhp(0.4, climbY + 0.3, 3.4); fov = 50; } }
     if (n === 'c2') { C = lhp(4.2, climbY + 0.4, 6.6); TG = lhp(0, climbY + 0.8, 1.8); fov = 50; }
     if (n === 'c3') { const k = sm(u); C = lhp(lerp(1.4, 0.55, k), lerp(11.9, 11.35, k), lerp(4.4, 2.75, k)); TG = lhp(0, 11.0, 0.35); fov = 40; }
-    if (n === 'w1') { const k = sm(u); C = lhp(lerp(0.32, 0.18, k), lerp(11.85, 11.92, k), lerp(2.0, 1.6, k)); TG = lhp(0, 11.88, 0.35); fov = 32; if (t > wt('w1', 'saturday')) WOMAN.userData.j.eyes.forEach(e => e.scale.set(1.5, 1.7, 1)); }
+    if (n === 'w1') { const k = sm(u); C = lhp(lerp(0.32, 0.18, k), lerp(11.85, 11.92, k), lerp(2.0, 1.6, k)); TG = lhp(0, 11.88, 0.35); fov = 32; }
+    if (n === 'c3b') { const k = sm(u); C = lhp(lerp(0.35, 0.2, k), 11.95, lerp(0.75, 0.62, k)); TG = lhp(0, 11.9, 1.55); fov = 38; }
+    if (n === 'w2') { const half = t < wt('w2', 'never') - 0.2, k = sm(half ? (t - seg('w2').start) / 3 : (t - wt('w2', 'never') + 0.2) / 3); if (half) { C = lhp(lerp(0.3, 0.2, k), 11.88, lerp(2.1, 1.75, k)); TG = lhp(0, 11.88, 0.35); fov = 32; } else { C = lhp(lerp(-0.45, -0.35, k), lerp(11.95, 11.9, k), lerp(1.9, 1.65, k)); TG = lhp(0, 11.85, 0.35); fov = 34; } }
+    if (n === 'w3') { const tk = wt('w3', 'knocking'); if (t < tk + 0.2) { const k = sm((t - seg('w3').start) / 1.5); C = lhp(0.3, 11.9, lerp(2.2, 1.7, k)); TG = lhp(0, 11.88, 0.35); fov = 34; }
+      else { WALLG.visible = true; const r = ease((t - tk) / 1.2); WALLG.position.set(LH.position.x + 0.6, LH.position.y + lerp(5, 9.6, r), LH.position.z + 5.6); WALLG.rotation.set(0, Math.PI, 0); eyeOpen(1); const k = sm((t - tk) / 3); C = lhp(lerp(-4, -4.6, k), lerp(16.5, 17.2, k), lerp(7, 7.6, k)); TG = lhp(0.4, 11, 3.6); fov = 50; }
+      if (wAmb) { C = lhp(0.22, 11.9, 1.75); TG = lhp(0, 11.88, 0.35); fov = 30; } }
+    if (n === 'w4') { const k = sm(u); C = lhp(lerp(0.9, 0.5, k), lerp(11.6, 11.7, k), lerp(2.6, 2.0, k)); TG = lhp(0, 11.4, 0.4); fov = 38; }
     const camD = Math.hypot(C[0] - LH.position.x, C[2] - LH.position.z); LHALO.visible = camD > 8; lan.visible = camD > 3.2; }
   // ---- back inside: three knocks on the hatch, he opens it ----
-  if (loc === 'inside') { inside = true; scene.background = new THREE.Color(0x9fd0ea); scene.fog.density = 0; hemi.intensity = 0.7; hemi.color.set(0xb8c8ff); amb.intensity = 0.35; inFill.intensity = 7; inFill.color.set(0xc8d8ff); keyL.intensity = 0.7; GLASS.opacity = 0.06; FLOODS.forEach(f => f.beam.material.uniforms.k.value = 0);
+  if (loc === 'inside' && n === 'r3') { inside = true; scene.background = BG0; scene.fog.color.copy(FOGC0); scene.fog.density = FOGD0; hemi.intensity = 0.6; amb.intensity = 0.3; inFill.intensity = 7; inFill.color.set(0xc8d8ff); keyL.intensity = 0.6; GLASS.opacity = 0.1;
+    gp = [0.45, IFLOOR, 1.15]; ps = r3p === 'D' ? { ...SIT, head: [-0.55, 0.2] } : SIT; fc = r3p === 'D' ? 'shock' : 'worry'; const k = sm(u * 3);
+    C = r3p === 'D' ? [1.05, IFLOOR + 1.45, 0.25] : [lerp(0.9, 0.65, k), IFLOOR + 1.25, lerp(0.1, 0.3, k)]; TG = [0.45, IFLOOR + (r3p === 'D' ? 1.25 : 1.05), 1.15]; fov = 46; }
+  else if (loc === 'inside') { inside = true; scene.background = new THREE.Color(0x9fd0ea); scene.fog.density = 0; hemi.intensity = 0.7; hemi.color.set(0xb8c8ff); amb.intensity = 0.35; inFill.intensity = 7; inFill.color.set(0xc8d8ff); keyL.intensity = 0.7; GLASS.opacity = 0.06; FLOODS.forEach(f => f.beam.material.uniforms.k.value = 0);
     gp = [0.35, IFLOOR, 0.9]; const op = ease((t - ev('open')) / 0.7); let jl = 0; for (let q = 0; q < 3; q++) { const e = t - (ev('kh') + q * 0.38); if (e > 0 && e < 0.2) jl = Math.max(jl, 1 - e / 0.2); }
     HATCH.rotation.set(0, 0, op * 1.6); HATCH.position.set(op * 0.55, 1.5 + jl * 0.03 + op * 0.25, 2.25); SKYH.visible = op > 0.02; SKYH.material.opacity = op; ps = t > ev('open') - 0.6 ? POSE.reach : { lS: [0.05, 0.12], rS: [0.05, -0.12], head: [-0.55, 0] }; fc = t > ev('open') ? 'wide' : 'worry'; inFill.intensity = 7 + op * 6; inFill.color.set(op > 0.2 ? 0xfff6e0 : 0xc8d8ff);
     C = kf(u, [[0, [-0.9, 0.25, 0.3]], [1, [-0.8, 0.15, 0.5]]]); TG = [0, 1.4, 2.2]; fov = 54; }
@@ -450,8 +465,8 @@ window.renderAt = (t) => {
     const amber = n === 'flood' && t > ev('2069') ? 1 : 0; MIRA.userData.j.eyes.forEach(e => { e.material = amber ? (MIRA.userData.amb || (MIRA.userData.amb = B(0xffa040))) : e.userData.m0 || (e.userData.m0 = e.material); });
     MAX2.position.set(0.55, 0.05, 0.2); MAX2.rotation.set(0, -2.2, 0); pose(MAX2, { lH: -1.5, rH: -1.5, lK: 1.5, rK: 1.5, dip: -0.48, lS: [-0.3, 0.2], rS: [-0.6, -0.2], rE: -0.6, head: [0.3, 0.1] }, t); face(MAX2, n === 'flood' ? 'worry' : 'smile', t);
     const bm = BED.userData.beam; bm.rotation.z = t * 1.4; bm.material.opacity = 0.4 + 0.4 * Math.max(0, Math.cos(t * 1.4));
-    if (n === 'bed') { const k = sm(u); C = bd(lerp(2.2, 1.7, k), lerp(1.8, 1.55, k), lerp(2.1, 1.7, k)); TG = bd(-0.7, 0.95, -0.6); fov = 46; }
-    if (n === 'flood' || n === 'next') { const t2 = ev('2069'), k = sm((t - seg('flood').start) / 1.8); if (t < t2 - 0.3) { C = bd(lerp(0.3, 0.1, k), 1.55, lerp(1.2, 0.9, k)); const hp = new THREE.Vector3(); MAX2.updateMatrixWorld(true); MAX2.userData.j.head.getWorldPosition(hp); TG = [hp.x, hp.y + 0.15, hp.z]; fov = 36; }
+    if (n === 'bed' || n === 'next') { const k = n === 'next' ? 1 : sm(u); C = bd(lerp(2.2, 1.7, k), lerp(1.8, 1.55, k), lerp(2.1, 1.7, k)); TG = bd(-0.7, 0.95, -0.6); fov = 46; }
+    if (false) { const t2 = 0, k = sm((t - seg('flood').start) / 1.8); if (t < t2 - 0.3) { C = bd(lerp(0.3, 0.1, k), 1.55, lerp(1.2, 0.9, k)); const hp = new THREE.Vector3(); MAX2.updateMatrixWorld(true); MAX2.userData.j.head.getWorldPosition(hp); TG = [hp.x, hp.y + 0.15, hp.z]; fov = 36; }
       else { const k2 = sm((t - t2 + 0.3) / 2.4); const hp = new THREE.Vector3(); MIRA.updateMatrixWorld(true); MIRA.userData.j.head.getWorldPosition(hp); C = [hp.x + lerp(1.3, 0.7, k2), hp.y + 0.12, hp.z + lerp(0.35, 0.12, k2)]; TG = [hp.x, hp.y + 0.1, hp.z]; fov = lerp(40, 30, k2); } } }
   // ---- Max inside the sub (only seen in c5) ----
   GUY.position.set(...gp); GUY.rotation.y = Math.PI; pose(GUY, ps, t); face(GUY, fc, t); SUB.updateMatrixWorld(true); GUY.updateMatrixWorld(true);

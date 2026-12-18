@@ -114,8 +114,8 @@ EV["wrap"] = wt("c4", "grabs"); EV["pushes"] = wt("c4", "pushes"); EV["surface"]
 EV["rescue"] = wt("c5", "rescue"); EV["kh"] = wt("c5", "knocks") + 0.15; [knock(EV["kh"] + q * 0.38, 0.5) for q in range(3)]; EV["open"] = wt("c5", "open"); creak(EV["open"] - 0.3, 1.0, 0.06); noise(EV["open"] + 0.1, 1.2, 0.15, 10, lambda x: np.exp(-x * 2))
 EV["sat"] = T_["sat"]; pad(T_["sat"], T_["bed"] - T_["sat"], (261.6, 329.6, 392.0, 523.3), 0.02)
 for q in range(6): note(T_["sat"] + 0.1 + q * 0.45, [523.3, 659.3, 784.0, 659.3, 587.3, 523.3][q], 0.025, 6, 0.6)
-pad(T_["bed"], T_["flood"] - T_["bed"] + 1.0, (196.0, 246.9, 293.7), 0.016)
-EV["flood"] = wt("flood", "floods"); EV["2069"] = wt("flood", "twenty"); moan(EV["2069"] + 0.3, 2.6, 0.08); note(EV["2069"] + 0.2, 98.0, 0.1, 0.8, 3.0)
+pad(T_["bed"], T_["next"] - T_["bed"], (196.0, 246.9, 293.7), 0.016)
+EV["knk"] = wt("w3", "knocking"); [knock(EV["knk"] + 0.1 + q * 0.38, 0.35) for q in range(3)]; EV["too"] = wt("w3", "too"); moan(EV["too"], 2.4, 0.08)
 EV["next"] = T_["next"]; [knock(T_["next"] - 0.9 + q * 0.38, 0.35) for q in range(3)]
 mus[int((total - 1.0) * sr):] *= np.linspace(1, 0, N - int((total - 1.0) * sr))
 mix = voice + mus; mix *= np.minimum(1, (total - tt) / 0.08); mix /= max(1, np.abs(mix).max() / 0.95)
