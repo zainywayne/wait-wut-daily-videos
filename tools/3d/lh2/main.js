@@ -383,8 +383,8 @@ function frame(t) {
     WALT.position.copy(wp); WALT.rotation.y = wr; pose(WALT, wpose, t); face(WALT, wface, t, wTalk, wlook, 3);
     // ---- Mac: on the stairs; stands for the drawing, then sits and cries ----
     const st = stepAt(1, 2.5); let mp = V(st.x, st.y - 0.5, st.z), mr = Math.atan2(-st.x, -st.z), mpose = P.sit, mface = "grim", mlook = [0, -0.5], mtalk = 0;
-    if (t >= T("m1") - 0.6 && t < T("m2") + 0.4) { const up = eo((t - T("m1") + 0.6) / 0.5); mp = V(-1.0, 0, -0.6); mr = 2.51; mpose = lerpPose(P.stand, P.hold, up); mface = "sad"; mlook = [0, -0.7]; mtalk = talkAt(t, "m1"); }
-    else if (t >= T("m2") + 0.4) { mpose = t > wt("m2", "now") ? P.sitBow : P.sit; mface = "weep"; mlook = [0, -1]; }
+    if (t >= T("m1") - 0.6 && t < T("m2")) { const up = eo((t - T("m1") + 0.6) / 0.5); mp = V(-1.0, 0, -0.6); mr = 2.51; mpose = lerpPose(P.stand, P.hold, up); mface = "sad"; mlook = [0, -0.7]; mtalk = talkAt(t, "m1"); }
+    else if (t >= T("m2")) { mpose = t > wt("m2", "now") ? P.sitBow : P.sit; mface = "weep"; mlook = [0, -1]; }
     if (t >= T("r1")) { mpose = P.sit; mface = "sad"; mlook = [0, 1]; mpose = lerpPose(P.sit, { ...P.sit, head: [-0.5, 0] }, eo((t - T("r1") - 0.3) / 0.8)); }
     MAC.position.copy(mp); MAC.rotation.y = mr; pose(MAC, mpose, t); face(MAC, mface, t, mtalk, mlook, 9);
     const j = MAC.userData.j; j.tears.forEach((tr, i) => { const on = mface === "weep"; tr.visible = on; if (on) { const ph = ((t * 0.7 + i * 0.5) % 1); tr.position.set((i ? 1 : -1) * 0.085, 0.2 - ph * 0.12, 0.205); tr.scale.setScalar(1 - ph * 0.4); } });
