@@ -1,0 +1,15 @@
+[
+ {"id":"p_hook","v":"S","t":"You stayed put."},
+ {"id":"p_knock","v":"S","t":"It knocked for an hour. Then, silence."},
+ {"id":"p_barr","v":"S","t":"You don't trust it. So you barricade the door. Two barrels, the table, and the anchor chain."},
+ {"id":"p_mirror","v":"S","t":"Then you tie a shaving mirror to a fishing rod and hang it off the balcony, so you can see the door without opening anything."},
+ {"id":"p_look","v":"S","t":"You look down."},
+ {"id":"p_gone","v":"S","t":"Nothing's there."},
+ {"id":"p_draw","v":"S","t":"Except a kid's drawing, slid under the door. Signed, Mira. Mac takes it, and won't say a word."},
+ {"id":"p_radio","v":"R","t":"Grey Rock light, this is the Margaret. Five aboard, engine's dead. Keep that light burning."},
+ {"id":"p_sound","v":"S","t":"Then, at three in the morning, you hear it."},
+ {"id":"p_scrape","v":"S","t":"Scraping. On the outside wall."},
+ {"id":"p_reveal","v":"S","t":"It never left. It's been climbing the tower, straight towards the light."},
+ {"id":"p_close","v":"S","t":"And it's one metre from the glass."},
+ {"id":"p_ask","v":"S","t":"What do you do? Top comment decides part three."}
+]
