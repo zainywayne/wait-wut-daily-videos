@@ -1,0 +1,13 @@
+[
+ {"id":"h1","v":"S","t":"You stayed put. So it stopped knocking on the door..."},
+ {"id":"h2","v":"S","t":"and started knocking its way up the wall. Towards the light."},
+ {"id":"s1","v":"R","t":"Grey Rock light, this is the Margaret. Five aboard, engine's dead. Your light is all we can see. Keep it burning."},
+ {"id":"s2","v":"S","t":"If that thing reaches the light, five people drift into the Hollow."},
+ {"id":"d1","v":"S","t":"Then you see what it slid under the door."},
+ {"id":"d2","v":"S","t":"A kid's birthday drawing. Soaking wet. Signed... Mira."},
+ {"id":"m1","v":"M","t":"She remembered."},
+ {"id":"m2","v":"S","t":"Mac has never once said he had a family. Now he's sitting on the stairs, crying."},
+ {"id":"r1","v":"S","t":"Then the knocking stops."},
+ {"id":"r2","v":"S","t":"And three knocks hit the glass. Thirty metres up."},
+ {"id":"v1","v":"S","t":"Run up to the light? Kill the light? Or make Mac tell you who Mira is? Most votes decides part three."}
+]
