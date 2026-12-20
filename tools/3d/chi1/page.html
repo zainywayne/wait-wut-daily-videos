@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(../deep6/node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden;width:720px;height:1280px}
+canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
+#cap{position:absolute;left:10px;right:10px;top:770px;text-align:center;font:86px/1.0 L;letter-spacing:1px;color:#fff;-webkit-text-stroke:12px #0b0b10;paint-order:stroke fill;text-transform:uppercase;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45));z-index:5}
+#cap span{display:inline-block}
+#cap .y{color:#ffd23f}
+#hk{position:absolute;left:0;right:0;top:200px;text-align:center;-webkit-text-stroke:10px #0b0b10;paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45));z-index:5}
+#hk div:first-child{font:64px/1 L;color:#ffd23f}
+#hk div:last-child{font:76px/1.05 L;color:#fff;margin-top:8px}
+#hk span{color:#ff4a3b}
+#ask{position:absolute;inset:0;background:rgba(3,6,14,.82);display:none;flex-direction:column;align-items:center;padding-top:190px;box-sizing:border-box;z-index:6}
+#ask h1{font:58px L;color:#ffd23f;margin:0 0 10px}
+#ask h2{font:36px L;color:#fff;margin:0}
+#ask h3{font:36px L;color:#ff6a5a;margin:4px 0 40px}
+.opt{width:600px;height:112px;border-radius:26px;border:5px solid;display:flex;align-items:center;margin:14px 0;background:rgba(255,255,255,.07);box-sizing:border-box}
+.opt b{width:78px;height:78px;border-radius:50%;margin:0 24px 0 18px;display:flex;align-items:center;justify-content:center;font:52px L;color:#10141c}
+.opt span{font:38px L;color:#fff}
+#askc{font:40px L;color:#fff;margin-top:40px}
+#bk{position:absolute;inset:0;background:#000;opacity:0;z-index:4}
+</style></head><body><canvas id=c width=1080 height=1920></canvas>
+<div id=cap></div><div id=hk><div>CHICAGO, 1861</div><div>THEY LIFTED A HOTEL<br>WITH <span>PEOPLE INSIDE</span></div></div><div id=bk></div>
+
+<script src="bundle.js"></script>
+<script>
+const UI={cap:document.getElementById('cap'),hk:document.getElementById('hk'),bk:document.getElementById('bk')};
+let TM=null,CH=null;
+function chunks(words){const out=[];let cur=[];for(const w of words){cur.push(w);const len=cur.reduce((a,c)=>a+c[0].length+1,0);if(cur.length>=3||len>13||/[.,?!]$/.test(w[0])){out.push(cur);cur=[];}}if(cur.length)out.push(cur);return out;}
+const _set=window.setTiming;window.setTiming=(t)=>{TM=t;CH=t.segs.map(s=>chunks(s.words||[]));_set(t);};
+const _frame=window.frame;window.frame=(t)=>{const id=_frame(t);
+ UI.hk.style.display=t<2.6?'block':'none';
+ const v=1e9;
+ UI.bk.style.opacity=Math.min(1,Math.max(0,(t-(TM.total-0.8))/0.7));
+ const S=TM.segs;let i=0;while(i<S.length-1&&t>=S[i+1].start)i++;
+ const list=CH[i];let cur=null;for(const c of list)if(t>=c[0][1])cur=c;
+ if(!cur||t>=v+0.1||(S[i].words.length&&t>S[i].end+0.35)){UI.cap.innerHTML='';return id;}
+ const k=cur.reduce((a,c,j)=>t>=c[1]?j:a,0),pop=1+0.16*Math.exp(-Math.max(0,t-cur[0][1])*14);
+ UI.cap.style.color=S[i].v==='M'?'#9fd4ff':'#fff';
+ UI.cap.style.transform=`scale(${pop})`;UI.cap.innerHTML=cur.map((c,j)=>`<span class="${j===k?'y':''}">${c[0].replace(/[.,?!:;]/g,'')}</span>`).join(' ');return id;};
+</script></body></html>
