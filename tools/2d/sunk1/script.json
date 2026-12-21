@@ -1,0 +1,14 @@
+{"scenes": [
+ {"shot": "h1", "text": "Every mind trap, explained.", "pause": 0.25},
+ {"shot": "h2", "text": "Part two. The Sunk Cost Trap.", "pause": 0.35},
+ {"shot": "s1", "text": "You paid for a movie. Twenty minutes in, you know it's terrible... and you stay anyway.", "pause": 0.3},
+ {"shot": "s2", "text": "Because walking out feels like throwing your ticket away. But that money is already gone, whether you stay or leave.", "pause": 0.3},
+ {"shot": "s3", "text": "Scientists tested this. You bought a hundred dollar ski trip. Then a fifty dollar one you'd enjoy more. Same weekend. You can only go on one.", "pause": 0.3},
+ {"shot": "s4", "text": "More than half of people picked the hundred dollar trip. The one they'd enjoy less.", "pause": 0.3},
+ {"shot": "s5", "text": "Just because it cost more.", "pause": 0.45},
+ {"shot": "s6", "text": "It's the game you keep grinding because you already put in a hundred hours. The class you hate, but you already started.", "pause": 0.3},
+ {"shot": "s7", "text": "Your brain treats the past like a debt you have to keep paying.", "pause": 0.4},
+ {"shot": "s8", "text": "So next time, ask one question. If I was starting today, would I still pick this?", "pause": 0.4},
+ {"shot": "s9", "text": "If the answer is no, you're allowed to walk out of the movie.", "pause": 0.45},
+ {"shot": "nx", "text": "Next up: Confirmation Bias.", "pause": 0.2}
+]}
