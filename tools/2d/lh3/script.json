@@ -1,0 +1,15 @@
+[
+ {"id":"p_hook","v":"S","t":"You woke Mac up."},
+ {"id":"p_calm","v":"S","t":"He wasn't scared. He climbed to the light like he'd been waiting twenty-one years for tonight."},
+ {"id":"p_hand","v":"S","t":"He put his hand on the glass. On the other side, it did the same. Then it let go, and sank back into the sea."},
+ {"id":"p_rule","v":"M","t":"Whatever knocks, don't answer. Not tonight."},
+ {"id":"p_tale","v":"M","t":"Under this sea there's a sky. Every light that ever shone on this water is a star down there."},
+ {"id":"p_laugh","v":"S","t":"You laugh. Mac doesn't."},
+ {"id":"p_watch","v":"S","t":"His dive watch, the one that's never worked, says three twelve. Yours says three eleven."},
+ {"id":"p_radio","v":"R","t":"Grey Rock light, this is the Margaret. We're over the Hollow. Something's lifting the boat."},
+ {"id":"p_swing","v":"S","t":"You swing the beam onto the sea."},
+ {"id":"p_eye","v":"S","t":"Something huge is looking back. Bigger than the tower."},
+ {"id":"p_roll","v":"S","t":"Your watch hits three twelve. The Margaret rolls over. Five people in the water."},
+ {"id":"p_hooks","v":"S","t":"And the boats coming for them aren't carrying ropes. They're carrying hooks."},
+ {"id":"p_ask","v":"S","t":"Save the crew, follow Mac's rule, or kill the light? Top comment decides part four."}
+]
