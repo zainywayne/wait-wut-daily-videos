@@ -1,0 +1,82 @@
+[
+ {
+  "id": "p_hook",
+  "v": "S",
+  "t": "Someone is begging at your door. Mac's rule says don't answer."
+ },
+ {
+  "id": "p_count",
+  "v": "S",
+  "t": "Five people went into the water. The hooks already took four."
+ },
+ {
+  "id": "p_plea",
+  "v": "G",
+  "t": "Please! They're coming! Let me in!"
+ },
+ {
+  "id": "p_lock",
+  "v": "S",
+  "t": "You reach for the lock. Mac grabs your wrist."
+ },
+ {
+  "id": "p_mac",
+  "v": "M",
+  "t": "Open it for her, and you open it for everything."
+ },
+ {
+  "id": "p_wait",
+  "v": "S",
+  "t": "So you follow the rule. And the knocking stops."
+ },
+ {
+  "id": "p_gone",
+  "v": "S",
+  "t": "You look outside. She's gone. The boats are leaving. It's over."
+ },
+ {
+  "id": "p_big",
+  "v": "S",
+  "t": "Then something else knocks. And the whole tower moves."
+ },
+ {
+  "id": "p_barrels",
+  "v": "S",
+  "t": "And Mac, who made the rule, starts moving the barrels."
+ },
+ {
+  "id": "p_mine",
+  "v": "M",
+  "t": "That one's for me."
+ },
+ {
+  "id": "p_open",
+  "v": "S",
+  "t": "He opens the door. On your doorstep is a hand. Bigger than a boat."
+ },
+ {
+  "id": "p_sorry",
+  "v": "M",
+  "t": "I'm here. I'm sorry it took so long."
+ },
+ {
+  "id": "p_step",
+  "v": "S",
+  "t": "He steps into it like he knows it. It closes, so gently, and takes him under."
+ },
+ {
+  "id": "p_stars",
+  "v": "S",
+  "t": "You look down after him. The sea has no bottom. It's full of stars."
+ },
+ {
+  "id": "p_sink",
+  "v": "S",
+  "t": "And the girl is down there. Still alive."
+ },
+ {
+  "id": "p_ask",
+  "v": "S",
+  "t": "Go after Mac, grab the girl, or shut the door? Top comment decides part five."
+ }
+]

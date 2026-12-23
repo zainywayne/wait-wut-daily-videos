@@ -1,0 +1,15 @@
+{"scenes": [
+ {"shot":"h1","text":"Every mind trap, explained.","pause":0.2},
+ {"shot":"h2","text":"Part three. Confirmation Bias.","pause":0.3},
+ {"shot":"s1","text":"Quick test. Two, four, six fits my secret rule. What's the rule?","pause":0.45},
+ {"shot":"s2","text":"You're thinking even numbers. So you test eight, ten, twelve. Yes. Twenty, twenty-two, twenty-four. Yes.","pause":0.3},
+ {"shot":"s3","text":"Now you're certain. And you're wrong.","pause":0.4},
+ {"shot":"s4","text":"The rule was just numbers going up. One, two, three works too.","pause":0.35},
+ {"shot":"s5","text":"In the original study, only six out of twenty-nine people got it without a wrong guess.","pause":0.35},
+ {"shot":"s6","text":"Because once you have an idea, you stop testing it. You only look for the yes.","pause":0.35},
+ {"shot":"s7","text":"It's how you decide someone hates you. One dry text? Proof. Ten nice ones? You don't even count them.","pause":0.35},
+ {"shot":"s8","text":"Your brain thinks it's the judge. It's actually your lawyer.","pause":0.45},
+ {"shot":"s9","text":"So next time you're sure, try to get a no. Six, four, two.","pause":0.45},
+ {"shot":"s10","text":"That one no teaches you more than a hundred yeses.","pause":0.45},
+ {"shot":"nx","text":"Next up: the Dunning Kruger Effect.","pause":0.2}
+]}
