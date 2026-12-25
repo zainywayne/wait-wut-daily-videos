@@ -18,9 +18,6 @@ for sc in S["scenes"]:
     segs.append({"shot": sc["shot"], "start": t, "dur": d + pause, "words": wt}); parts += [a, np.zeros(int(pause * sr), np.float32)]; t += d + pause
 end = 2.8; total = t + end; segs.append({"shot": "end", "start": t, "dur": end, "words": []})
 v = np.concatenate(parts); N = int(total * sr); voice = np.zeros(N); voice[:len(v)] = v
-voice = np.tanh(voice * 1.15) / 1.15
-ir = np.random.default_rng(3).standard_normal(int(0.3 * sr)) * np.exp(-np.arange(int(0.3 * sr)) / sr * 16); ir /= np.abs(ir).sum() / 6
-voice = voice * 0.96 + np.convolve(voice, ir)[:N] * 0.05
 mus = np.zeros(N); G = {s["shot"]: s for s in segs}; T_ = {k: v_["start"] for k, v_ in G.items()}
 def wt(shot, word, nth=0):
     import re
@@ -80,10 +77,14 @@ def chimes(t0, n=6, base=1568, gap=0.07, amp=0.025):
     for k in range(n): add(t0 + k * gap, tone(base * sc[k % 8] * (2 if k >= 8 else 1), 0.9, amp, 5))
 def drone(t0, t1, amp=0.016): bed(t0, t1, [55, 82.4, 110.2], amp)
 
+nz = lambda d, *a: np.zeros(int(d * sr))
+def silent(*a, **k): pass
+wind = whoosh = crack = snuff = poof = scratch = murmur = drone = silent
 def E_(k, shot, w, n=0): EV[k] = wt(shot, w, n); return EV[k]
 def rumble(t0, d, amp=0.05):
     n = int(d * sr); y = np.convolve(np.random.default_rng(int(t0 * 9) + 1).standard_normal(n), np.ones(220) / 220, 'same'); x = np.arange(n) / sr; add(t0, y * np.minimum(1, x * 3) * np.minimum(1, (d - x) * 2) * amp * 16)
 def snuff(t0, amp=0.06): add(t0, nz(0.4, amp, lambda x: np.exp(-x * 9) * np.minimum(1, x * 80), 5))
+rumble = silent
 def lowbell(t0, f=147, amp=0.07): bell(t0, f, amp)
 wind(0, total, 0.02)
 boom(0.02, 0.45); rumble(0.0, T_["s1"], 0.05); drone(0, T_["s3"], 0.018)
@@ -103,5 +104,5 @@ E_("guidance", "s7", "guidance"); E_("without", "s7", "without"); E_("gift", "s7
 E_("messenger", "s8", "messenger"); E_("back", "s8", "back"); E_("liars", "s8", "liars"); E_("killed", "s8", "killed"); [lowbell(EV["messenger"] + k * 0.3, 196 + k * 10, 0.03) for k in range(6)]; scratch(EV["liars"], 0.4, 0.07); [snuff(EV["killed"] + k * 0.16, 0.08) for k in range(3)]; boom(EV["killed"], 0.3)
 E_("jesus", "s10", "jesus"); E_("last", "s10", "last"); E_("chance", "s10", "chance"); lowbell(EV["jesus"], 294, 0.08); boom(EV["last"], 0.4); drone(EV["last"], total, 0.02)
 EV["end"] = T_["end"]; stamp(EV["end"] + 0.2, 0.18); lowbell(EV["end"] + 0.25, 147, 0.06)
-mix = voice + mus; mix /= max(1, np.abs(mix).max() / 0.95); sf.write("audio_raw.wav", mix.astype(np.float32), sr)
+mix = voice + mus * 0.8; mix /= max(1, np.abs(mix).max() / 0.95); sf.write("audio_raw.wav", mix.astype(np.float32), sr)
 json.dump({"total": total, "ev": EV, "segs": segs}, open("timing.json", "w"), indent=1); print("total", round(total, 1))
