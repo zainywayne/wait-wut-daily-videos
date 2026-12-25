@@ -1,0 +1,20 @@
+[
+ {"id":"p_hook","v":"S","t":"You shut the door. And somebody knew you would."},
+ {"id":"p_book","v":"S","t":"On the floor is Mac's logbook. Twenty-one years of nights. Every page says the same two words."},
+ {"id":"p_not","v":"M","t":"Not tonight."},
+ {"id":"p_last","v":"S","t":"Except the last one. It has today's date. In ink that's twenty-one years old."},
+ {"id":"p_l1","v":"M","t":"Three twelve. The Margaret rolls."},
+ {"id":"p_l2","v":"M","t":"Three thirty-one. He shuts the door."},
+ {"id":"p_watch","v":"S","t":"You check your watch. Three thirty-one."},
+ {"id":"p_l3","v":"M","t":"Three thirty-two. The light goes out."},
+ {"id":"p_dark","v":"S","t":"It goes out. And for the first time, you can see what's really out there."},
+ {"id":"p_all","v":"S","t":"Hundreds of them. Standing in the sea. All looking at you."},
+ {"id":"p_tat","v":"S","t":"And they're not monsters. That one has a tattoo."},
+ {"id":"p_l4","v":"M","t":"Three thirty-three. They ask to come in."},
+ {"id":"p_no","v":"S","t":"You bar the door. You block it. Nothing is getting in."},
+ {"id":"p_l5","v":"M","t":"Three thirty-four. It was never about the door."},
+ {"id":"p_floor","v":"S","t":"And the floor opens."},
+ {"id":"p_fall","v":"S","t":"You fall into the stars. The girl is right there. You grab her hand."},
+ {"id":"p_blank","v":"S","t":"The book falls past you. There's one line left. And it's blank."},
+ {"id":"p_ask","v":"S","t":"Everything he wrote came true. So what happens next? You write it."}
+]
