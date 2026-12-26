@@ -1,0 +1,23 @@
+[
+ {"id":"h1","v":"S","t":"You swim up with the girl. But every light down here is a different night."},
+ {"id":"h2","v":"S","t":"Pick the wrong one, and you come out in the wrong year."},
+ {"id":"b1","v":"S","t":"In this one, a submarine."},
+ {"id":"b2","v":"S","t":"In this one, a whole town is on fire."},
+ {"id":"b3","v":"S","t":"And in this one, an old man is hiding underground. He looks like you."},
+ {"id":"g1","v":"G","t":"I can't breathe!"},
+ {"id":"d1","v":"S","t":"Then, hands. Hundreds of them. Coming for you."},
+ {"id":"d2","v":"S","t":"But they don't drag you down. They pass you up. One to the next."},
+ {"id":"d3","v":"S","t":"They can't get out. So they get you out."},
+ {"id":"e1","v":"S","t":"And far below, the giant opens its eye, and lights the way home."},
+ {"id":"e2","v":"M","t":"Go on, kid. See you in forty-two years."},
+ {"id":"m1","v":"S","t":"Morning. You're on the rock. She's breathing. You made it."},
+ {"id":"m2","v":"S","t":"Then a boat comes. With a hook."},
+ {"id":"j1","v":"J","t":"Whatever the sea gives back, we return. Was she in the water?"},
+ {"id":"m3","v":"S","t":"She's soaking wet. You lie. She was never in the water."},
+ {"id":"j2","v":"S","t":"The woman looks at the puddle. Then she lowers the hook."},
+ {"id":"f1","v":"S","t":"On the rocks, you find Mac's watch. Still three twelve. On the back it says, M.M. Love, Mira."},
+ {"id":"f2","v":"S","t":"You open the logbook, and fill in the last line. She lives."},
+ {"id":"f3","v":"S","t":"Then you remember something that hasn't happened yet. A storm. A hatch. A boy with a red shovel."},
+ {"id":"f4","v":"S","t":"So you sign your name. Walt Miller. You turn the page. And you start drawing a bunker."},
+ {"id":"f5","v":"S","t":"The night is over. But some nights, for you, it never stops."}
+]
