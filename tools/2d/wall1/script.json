@@ -1,0 +1,18 @@
+[
+ {"id":"h1","v":"S","t":"A man just walked out of the sea. And he knows your name."},
+ {"id":"s1","v":"S","t":"You're June. You're twelve. It's nineteen sixty-four, and your whole town is on the pier, watching a new lighthouse switch on."},
+ {"id":"s2","v":"S","t":"You're the only one looking the other way."},
+ {"id":"s3","v":"M","t":"Hello, June."},
+ {"id":"s5","v":"S","t":"You've never seen him before. Probably just a drunk sailor."},
+ {"id":"s6","v":"M","t":"In ten seconds, that light goes out."},
+ {"id":"s7","v":"S","t":"So you count."},
+ {"id":"s8","v":"S","t":"It goes out. The whole town screams. He doesn't even turn around."},
+ {"id":"s10","v":"M","t":"The light comes back. The town doesn't."},
+ {"id":"s11","v":"S","t":"He hands you a photo. An old woman, holding a baby. And she's wearing your necklace."},
+ {"id":"s12","v":"S","t":"You turn it over. June, two thousand nineteen."},
+ {"id":"s13","v":"S","t":"You ask him who the baby is."},
+ {"id":"s14","v":"M","t":"That's me."},
+ {"id":"s15","v":"S","t":"Then you hear it. Three knocks. From under the pier. Right below everyone you know."},
+ {"id":"s16","v":"M","t":"They followed the light."},
+ {"id":"vote","v":"S","t":"You have one minute. What do you do? Top comment decides."}
+]
