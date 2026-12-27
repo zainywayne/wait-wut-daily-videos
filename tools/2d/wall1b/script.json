@@ -1,0 +1,21 @@
+[
+ {"id":"h1","v":"S","t":"The sea just disappeared."},
+ {"id":"h2","v":"S","t":"And you know what that means. It's coming back. All of it, at once."},
+ {"id":"a1","v":"S","t":"You've got twenty minutes. Your daughter's asleep upstairs. And the only road out runs along the beach."},
+ {"id":"a2","v":"S","t":"You won't make it."},
+ {"id":"b1","v":"S","t":"So you grab a shovel, and start digging."},
+ {"id":"b2","v":"S","t":"A trench first. Without a footing, a wall just tips over."},
+ {"id":"b3","v":"S","t":"Then steel, hammered in deep, so the water can't push underneath."},
+ {"id":"b4","v":"S","t":"Sandbags behind it. Stacked like bricks, so there's no gaps."},
+ {"id":"b5","v":"S","t":"And you bend the top out, to throw the wave back."},
+ {"id":"c1","v":"S","t":"Then you hear it."},
+ {"id":"c2","v":"S","t":"It's bigger than your wall."},
+ {"id":"d1","v":"S","t":"It's leaking. The steel's bending. So you ram it with your truck."},
+ {"id":"d2","v":"S","t":"It holds."},
+ {"id":"d3","v":"S","t":"Your daughter didn't even wake up."},
+ {"id":"k1","v":"S","t":"Then, something knocks. From the other side."},
+ {"id":"k2","v":"M","t":"Hello? It's cold out here. Let me in."},
+ {"id":"k3","v":"S","t":"It's a man. But the water out there is five meters deep."},
+ {"id":"k4","v":"S","t":"And he's knocking from the bottom."},
+ {"id":"vote","v":"S","t":"What do you do? Top comment decides part two."}
+]
