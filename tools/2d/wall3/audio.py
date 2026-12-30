@@ -1,0 +1,138 @@
+import json, numpy as np, soundfile as sf, librosa
+from faster_whisper import WhisperModel
+from scipy.signal import butter, sosfilt
+S = json.load(open("script.json")); WM = WhisperModel("small", compute_type="int8")
+PAUSE = {"h1": 0.3, "h2": 0.3, "a1": 0.55, "a2": 0.35, "b1": 0.45, "b2": 0.45, "b3": 0.5, "c1": 0.45, "b4": 0.6, "c2": 1.1, "c3": 0.7, "c4": 0.55, "c5": 0.9, "d1": 1.0, "d2": 1.0, "e1": 0.9, "e2": 2.0, "e3": 1.4, "f1": 0.75, "f2": 0.7, "vote": 0.2}
+sr = 24000; T0 = 0.12; parts = [np.zeros(int(T0 * sr), np.float32)]; t = T0; segs = []
+for sc in S:
+    a, _ = sf.read(f"vof/{sc['id']}.wav", dtype="float32"); d = len(a) / sr; p = PAUSE[sc["id"]]
+    ws = [w for s_ in WM.transcribe(librosa.resample(a, orig_sr=sr, target_sr=16000), word_timestamps=True, language="en")[0] for w in s_.words]
+    words = sc["t"].split()
+    if len(ws) == len(words): wt_ = [[w, t + max(0, x.start), t + x.end] for w, x in zip(words, ws)]
+    else:
+        import difflib, re as _r
+        NUM = {"three": "3", "twelve": "12"}; nm = lambda w: _r.sub(r"[^a-z0-9]", "", w.lower()); A = [nm(w) for w in words]; B = [nm(x.word) for x in ws]; wt_ = [[w, None, 0] for w in words]
+        for m in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
+            for q in range(m.size): wt_[m.a + q][1] = t + max(0, ws[m.b + q].start)
+        kn = [(-1, t - 0.25)] + [(q, w[1]) for q, w in enumerate(wt_) if w[1] is not None] + [(len(wt_), t + d)]
+        for (a0, ta), (a1, tb) in zip(kn, kn[1:]):
+            for q in range(a0 + 1, a1): wt_[q][1] = max(t, ta + (tb - ta) * (q - a0) / (a1 - a0))
+    segs.append({"shot": sc["id"], "v": sc["v"], "start": t, "dur": d + p, "end": t + d, "words": wt_})
+    parts += [a, np.zeros(int(p * sr), np.float32)]; t += d + p
+end = 1.9; total = t + end; segs.append({"shot": "end", "start": t, "dur": end, "words": []})
+v = np.concatenate(parts); N = int(total * sr); voice = np.zeros(N); voice[:len(v)] = v
+lo = np.convolve(voice, np.ones(24) / 24, 'same'); voice = np.tanh((voice + 0.12 * lo) * 1.2) / 1.2
+tt = np.arange(N) / sr; mus = np.zeros(N); lerp_ = lambda a, b, u: a + (b - a) * u; sfx = np.zeros(N)
+g = lambda n: next(x for x in segs if x["shot"] == n); T_ = {x["shot"]: x["start"] for x in segs}
+def wt(shot, word, nth=0):
+    import re
+    ex = [w[1] for w in g(shot)["words"] if re.sub(r"[^a-z0-9']", "", w[0].lower()) == word]
+    return ex[nth] if len(ex) > nth else [w[1] for w in g(shot)["words"] if word in w[0].lower()][nth]
+def lp(x, fc, o=4): return sosfilt(butter(o, fc, 'low', fs=sr, output='sos'), x)
+def bp(x, f0, f1, o=2): return sosfilt(butter(o, [f0, f1], 'band', fs=sr, output='sos'), x)
+def put(t0, y):
+    i0 = int(t0 * sr)
+    if i0 < 0 or i0 >= N: return
+    n = min(len(y), N - i0); sfx[i0:i0 + n] += y[:n]
+def knock(t0, amp=0.6, far=0.0, glass=False):
+    n = int(0.9 * sr); x = np.arange(n) / sr
+    if glass: y = np.sin(2 * np.pi * (130 + 60 * np.exp(-x * 30)) * x) * np.exp(-x * 11) + (np.sin(2 * np.pi * 1450 * x) * 0.5 + np.sin(2 * np.pi * 2210 * x) * 0.3) * np.exp(-x * 16) * 0.3
+    else:
+        y = np.sin(2 * np.pi * (55 + 80 * np.exp(-x * 40)) * x) * np.exp(-x * 8) + (np.sin(2 * np.pi * 240 * x) + 0.6 * np.sin(2 * np.pi * 410 * x)) * np.exp(-x * 7) * 0.14
+        y += np.convolve(np.random.default_rng(int(t0 * 77)).standard_normal(n), np.ones(5) / 5, 'same') * np.exp(-x * 90) * 0.6
+    if far: y = lp(y, 700, 2) * (1 - 0.5 * far)
+    put(t0, y * amp)
+def thud(t0, amp=0.5, f=70):
+    n = int(0.6 * sr); x = np.arange(n) / sr; put(t0, (np.sin(2 * np.pi * (f + 40 * np.exp(-x * 30)) * x) * np.exp(-x * 9) + lp(np.random.default_rng(int(t0 * 31)).standard_normal(n), 400) * np.exp(-x * 14) * 0.5) * amp)
+def roll(t0, d=0.9, amp=0.12):
+    n = int(d * sr); x = np.arange(n) / sr; nz = lp(np.random.default_rng(int(t0 * 13)).standard_normal(n), 300) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * x)); put(t0, nz * np.sin(np.pi * x / d) * amp)
+def chain(t0, d=1.0, amp=0.1):
+    n = int(d * sr); y = np.zeros(n); r = np.random.default_rng(int(t0 * 17))
+    for k in range(22):
+        i0 = int(r.random() * (n - 2400)); x = np.arange(2400) / sr; f = 2500 + r.random() * 2500; y[i0:i0 + 2400] += np.sin(2 * np.pi * f * x) * np.exp(-x * 60) * (0.5 + r.random() * 0.5)
+    put(t0, y * amp)
+def scrape(t0, d=1.4, amp=0.22):
+    n = int(d * sr); x = np.arange(n) / sr; nz = bp(np.random.default_rng(int(t0 * 19)).standard_normal(n), 600, 2400)
+    env = np.sin(np.pi * x / d) * (0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 3.2 * x))); put(t0, nz * env * amp)
+def rustle(t0, d=0.6, amp=0.07):
+    n = int(d * sr); x = np.arange(n) / sr; put(t0, bp(np.random.default_rng(int(t0 * 23)).standard_normal(n), 1500, 6000) * np.exp(-x * 5) * amp)
+def hit(t0, amp=0.5):
+    n = int(2.5 * sr); x = np.arange(n) / sr; put(t0, (np.sin(2 * np.pi * 41 * x) * np.exp(-x * 1.6) + lp(np.random.default_rng(5).standard_normal(n), 120) * np.exp(-x * 3) * 0.8) * amp)
+def pad(t0, d, chord, amp=0.02, fade=1.2):
+    i0 = int(t0 * sr); n = min(int(d * sr), N - i0)
+    if n <= 0: return
+    x = np.arange(n) / sr; env = np.minimum(1, x / fade) * np.minimum(1, (d - x) / fade)
+    for f in chord: mus[i0:i0 + n] += (np.sin(2 * np.pi * f * x) + 0.3 * np.sin(2 * np.pi * f * 2.002 * x) + 0.12 * np.sin(2 * np.pi * f * 3.01 * x)) * env * amp * (0.85 + 0.15 * np.sin(2 * np.pi * 0.23 * x))
+def pulse(t0, t1, bpm, amp=0.08):
+    k = t0
+    while k < t1:
+        n = int(0.35 * sr); x = np.arange(n) / sr; i0 = int(k * sr)
+        if i0 + n < N: mus[i0:i0 + n] += np.sin(2 * np.pi * 48 * x) * np.exp(-x * 14) * amp
+        k += 60 / bpm
+EV = {}
+def splash(t0, amp=0.3, d=1.4):
+    n = int(d * sr); x = np.arange(n) / sr; put(t0, (lp(np.random.default_rng(int(t0 * 41)).standard_normal(n), 1800) * np.exp(-x * 3.5) * np.minimum(1, x * 30) + np.sin(2 * np.pi * (60 + 30 * np.exp(-x * 8)) * x) * np.exp(-x * 4) * 0.6) * amp)
+def tick(t0, amp=0.08, f=2400): n = int(0.05 * sr); x = np.arange(n) / sr; put(t0, np.sin(2 * np.pi * f * x) * np.exp(-x * 120) * amp)
+def steps(t0, t1, gap=0.32, amp=0.18):
+    k = t0
+    while k < t1: thud(k, amp, 110); k += gap
+def creak(t0, d=1.2, amp=0.08):
+    n = int(d * sr); x = np.arange(n) / sr; f = 180 + 60 * np.sin(2 * np.pi * 0.7 * x); put(t0, bp(np.sin(2 * np.pi * np.cumsum(f) / sr) * (1 + 0.6 * np.sign(np.sin(2 * np.pi * 23 * x))), 200, 1800) * np.sin(np.pi * x / d) * amp)
+EV = {}
+rngb = np.random.default_rng(12)
+bed = lp(rngb.standard_normal(N), 260) * (0.55 + 0.45 * np.sin(2 * np.pi * tt / 7.0) ** 2) * 0.2 + lp(rngb.standard_normal(N), 140) * (0.35 + 0.65 * np.sin(2 * np.pi * tt / 5.3) ** 4) * 0.32
+def E_(k, shot, w, n=0): EV[k] = wt(shot, w, n)
+def flip(t0, amp=0.1): rustle(t0, 0.22, amp)
+def write_(t0, d=0.9, amp=0.035):
+    for q in np.arange(0, d, 0.13): put(t0 + q, bp(np.random.default_rng(int((t0 + q) * 97)).standard_normal(int(0.09 * sr)), 2200, 5200) * np.sin(np.pi * np.arange(int(0.09 * sr)) / (0.09 * sr)) * amp)
+
+def tone(t0, f, d=1.2, amp=0.08, dec=3): n = int(d * sr); x = np.arange(n) / sr; put(t0, np.sin(2 * np.pi * f * x) * np.exp(-x * dec) * np.minimum(1, x * 200) * amp)
+def bub(t0, amp=0.05):
+    for q in range(5): n = int(0.09 * sr); x = np.arange(n) / sr; f = 300 + 90 * q; put(t0 + q * 0.07, np.sin(2 * np.pi * (f * x + 1800 * x * x)) * np.sin(np.pi * x / 0.09) * amp)
+def swell(t0, d, f0, f1, amp=0.1): n = int(d * sr); x = np.arange(n) / sr; ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, n)) / sr; put(t0, np.sin(ph) * np.sin(np.pi * x / d) ** 1.5 * amp)
+for s_ in segs: EV[s_["shot"]] = s_["start"]
+
+
+
+
+for a_, b_, w_ in (("kill","h1","kill"),("light1","h1","light"),("looking","h2","looking"),("lamp","h2","lamp"),("hand","a1","hand"),("wallw","a1","wall"),("seven","a2","seven"),("go","a2","go"),("fuse","b1","fuse"),("dark","b1","dark"),("stove","b2","stove"),("sand","b2","sand"),("hiss","b2","hiss"),("lanterns","b3","lanterns"),("one","b3","one"),("two","b3","two"),("three","b3","three"),("working","c1","working"),("away","c1","away"),("truck2","b4","truck"),("broken","b4","broken"),("smashing","b4","smashing"),("loud","b4","loud"),("smear","b4","smear"),("clay","b4","clay"),("zero","c2","zero"),("staring","c3","staring"),("you","c3","you"),("watch","c4","watch"),("glow","c4","glow"),("cover","c5","cover"),("turns","c5","turns"),("leaving","d1","leaving"),("did","d1","did"),("across","d2","across"),("lighthouse","d2","lighthouse"),("beam","e1","beam"),("backat","e1","back"),("again","e2","again"),("empty","e2","empty"),("her","e3","her"),("window","e3","window"),("dont","f1","don't"),("man2","f2","man"),("behind","f2","behind"),("what","vote","what")): E_(a_, b_, w_)
+# part 1 already happened: everything there sits far in the past
+for k_, v_ in dict(hit=-100, ramhit=-90, ram=-92, bending=-95, holds=-80, tips=-120, under=-118, throw=-110, bend=-111, steel=-130, bigger=-104, bottom=-60, hear=-105, other=-70, something=-71, grab=-140, coming=-150, road=-145, wont=-144, beach=-145, five1=-62, holds2=-80).items(): EV[k_] = float(v_)
+EV["digs"] = [-140 + q * 0.3 for q in range(15)]; EV["ham"] = [-129 + q * 0.3 for q in range(6)]; EV["bagt"] = [-125 + q * 0.2 for q in range(18)]; EV["kn"] = [-50.0, -49.6, -49.2]
+def metal(t0, a=1.0): knock(t0, 0.8 * a); thud(t0, 0.55 * a, 62); tone(t0, 262, 0.8, 0.09 * a, 5); tone(t0, 417, 0.5, 0.03 * a, 7)
+def wood(t0, a=1.0): thud(t0, 0.95 * a, 105); knock(t0, 0.9 * a, 0.7); tone(t0, 148, 0.22, 0.2 * a, 22); hit(t0, 0.35 * a)
+def heart(a_, b_, p0, p1, amp0, amp1):
+    q = a_
+    while q < b_: u = (q - a_) / (b_ - a_); am = lerp_(amp0, amp1, u); thud(q, am, 52); thud(q + 0.17, am * 0.6, 46); q += lerp_(p0, p1, u)
+
+EV["off"] = [EV["fuse"] + 0.35, EV["fuse"] + 0.35, EV["sand"] + 0.45, EV["one"] + 0.05, EV["two"] + 0.05, EV["two"] + 0.72, EV["clay"] + 0.45]
+EV["sw"] = [EV["beam"] + 0.35, EV["again"] + 0.35, g("e2")["end"] + 1.15, EV["behind"] - 0.35, T_["vote"] + 0.6]
+S0, S1, S2, S3, S4 = EV["sw"]
+def out(t0, q): thud(t0, 0.7, 64 - q * 3); n = int(0.5 * sr); x = np.arange(n) / sr; put(t0, np.sin(2 * np.pi * np.cumsum(210 * np.exp(-x * 5) + 40) / sr) * np.exp(-x * 6) * 0.35)
+hit(0.0, 0.85); swell(0, 1.4, 60, 120, 0.2); hit(EV["hand"], 0.9); thud(EV["hand"], 0.9, 44); creak(EV["hand"] + 0.12, 1.1, 0.2); hit(EV["seven"], 0.5)
+heart(0.0, EV["off"][6], 0.8, 0.4, 0.34, 0.5)
+pad(0, T_["a2"], (46.2, 69.3, 73.4), 0.026, 0.4); pad(T_["a2"], T_["c2"] - T_["a2"], (51.9, 77.8, 82.4, 103.8), 0.024, 0.6)
+q = EV["go"]; k = 0
+while q < EV["off"][6]: u = (q - EV["go"]) / (EV["off"][6] - EV["go"]); tick(q, 0.06 + 0.07 * u, 2100 if k % 2 else 1650); q += lerp_(0.42, 0.2, u); k += 1
+n_ = int((EV["off"][6] - EV["go"]) * sr); x_ = np.arange(n_) / sr; u_ = x_ / x_[-1]; put(EV["go"], (np.sin(2 * np.pi * 38 * x_) + 0.8 * np.sin(2 * np.pi * 43.5 * x_)) * 0.09 * u_ ** 2)
+for q, k in enumerate(sorted(set(EV["off"]))): out(k, q)
+creak(T_["b4"] - 0.2, 0.7, 0.14); hit(T_["b4"], 0.35); creak(EV["broken"] + 0.1, 0.6, 0.1)
+[thud(EV["fuse"] - 0.6 + q * 0.18, 0.2, 90) for q in range(3)]; [thud(EV["smear"] + q * 0.17, 0.12, 150) for q in range(5)]; thud(EV["sand"] + 0.1, 0.25, 110)
+# nothing at all, then one stare
+hit(EV["staring"], 0.6); swell(EV["staring"] - 0.4, 1.8, 46, 84, 0.22); heart(T_["c3"] + 0.5, EV["cover"] + 0.2, 0.6, 0.36, 0.42, 0.62)
+q = EV["watch"] - 0.1
+while q < EV["cover"] + 0.15: tick(q, 0.2, 2600); q += 0.5
+thud(EV["cover"] + 0.15, 0.3, 120); pad(EV["turns"], T_["d2"] - EV["turns"] - 0.2, (110, 164.8, 196, 220), 0.014, 0.8); [thud(EV["leaving"] - 0.2 + q * 0.75, 0.32 - q * 0.06, 40) for q in range(4)]
+# the lighthouse
+EV["lon"] = EV["lighthouse"] + 0.05; hit(EV["lon"], 1.0); swell(EV["lon"] - 0.5, 1.0, 80, 260, 0.2); thud(EV["lon"], 0.9, 48); pad(EV["lon"], total - EV["lon"], (41.2, 43.7, 61.7, 65.4), 0.034, 0.3)
+def sweep_(t0, a): swell(t0 - 0.15, 1.35, 70, 170, 0.26 * a); swell(t0 - 0.15, 1.35, 104, 255, 0.10 * a)
+for q, k in enumerate(EV["sw"]): sweep_(k, [0.8, 0.9, 1.25, 1.0, 0.7][q])
+hit(S0 + 0.45, 0.6); hit(S1 + 0.45, 0.45); heart(T_["e1"], S2, 0.62, 0.34, 0.36, 0.62); [thud(EV["empty"] + 0.55 + q * 0.42, 0.65, 34) for q in range(3)]
+hit(S2 + 0.38, 1.0); [tone(S2 + 0.38, f_, 2.2, 0.06, 1.6) for f_ in (233, 247, 349, 370)]; thud(S2 + 0.38, 1.0, 36); heart(S2 + 1.2, T_["f1"] - 0.3, 0.4, 0.4, 0.45, 0.45)
+hit(EV["dont"], 0.5); hit(S3 + 0.4, 0.95); thud(S3 + 0.4, 0.9, 40); pulse(T_["f1"], total, 92, 0.14)
+bed = lp(np.random.default_rng(3).standard_normal(N), 190, 2); sfx += bed * 0.012
+mix = voice + mus * 1.4 + sfx * 0.6
+mix[int((total - 1.0) * sr):] *= np.linspace(1, 0, N - int((total - 1.0) * sr))
+mix /= max(1, np.abs(mix).max() / 0.95)
+sf.write("audio_raw.wav", mix.astype(np.float32), sr)
+json.dump({"total": total, "ev": EV, "segs": segs}, open("timing.json", "w"), indent=1); print("total", round(total, 2))

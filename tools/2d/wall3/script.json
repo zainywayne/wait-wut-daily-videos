@@ -1,0 +1,23 @@
+[
+ {"id":"h1","v":"S","t":"Kill every light. Now."},
+ {"id":"h2","v":"S","t":"They're not looking at your daughter. They're looking at her lamp."},
+ {"id":"a1","v":"S","t":"And one of them just put its hand on your wall."},
+ {"id":"a2","v":"S","t":"Seven lights. Go."},
+ {"id":"b1","v":"S","t":"Rip out the fuse, and the whole house goes dark."},
+ {"id":"b2","v":"S","t":"The stove's still burning. So you bury it in sand. Water would hiss."},
+ {"id":"b3","v":"S","t":"Three lanterns in the yard. One. Two. Three."},
+ {"id":"c1","v":"S","t":"It's working. One by one, they look away."},
+ {"id":"b4","v":"S","t":"One left. Your truck. But the switch is broken, and smashing it is too loud. So you smear it with clay."},
+ {"id":"c2","v":"S","t":"Zero."},
+ {"id":"c3","v":"S","t":"But one of them is still staring. Right at you."},
+ {"id":"c4","v":"S","t":"It's your watch. The numbers glow."},
+ {"id":"c5","v":"S","t":"You cover it. And it turns away."},
+ {"id":"d1","v":"S","t":"They're leaving. You actually did it."},
+ {"id":"d2","v":"S","t":"Then, across the bay, somebody turns on the lighthouse."},
+ {"id":"e1","v":"S","t":"The beam comes round. They're back at the wall."},
+ {"id":"e2","v":"S","t":"It comes round again. The wall's empty."},
+ {"id":"e3","v":"S","t":"It's at her window."},
+ {"id":"f1","v":"M","t":"Don't move."},
+ {"id":"f2","v":"S","t":"And the man from the bottom of the sea, is standing right behind you."},
+ {"id":"vote","v":"S","t":"What do you do? Top comment decides part four."}
+]
