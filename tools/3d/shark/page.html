@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(font.woff2)}
+html,body{margin:0;background:#000;overflow:hidden;width:720px;height:1280px}
+canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
+.t{position:absolute;text-align:center;font-family:L;color:#fff;-webkit-text-stroke:12px #06222e;paint-order:stroke fill;filter:drop-shadow(0 5px 0 rgba(0,20,30,.5));white-space:nowrap;line-height:1}
+#h1,#h2{left:0;width:720px}#h1{top:190px;font-size:50px}#h2{top:246px;font-size:92px}
+#mv{left:0;width:680px;top:870px;font-size:76px;color:#ffe14a}
+#ct{left:0;width:680px;top:962px;font-size:36px;-webkit-text-stroke:9px #06222e}
+#ar{position:absolute;width:150px;height:130px;filter:drop-shadow(0 5px 0 rgba(0,20,30,.5))}
+#bar{position:absolute;left:90px;top:1022px;width:500px;height:10px;border-radius:9px;background:rgba(3,22,32,.75)}
+#fill{position:absolute;left:0;top:0;height:10px;border-radius:9px}
+#fin{position:absolute;top:-25px;width:44px;height:30px}
+</style></head><body><canvas id="g"></canvas>
+<div id="h1" class="t"></div><div id="h2" class="t"></div><div id="mv" class="t"></div><div id="ct" class="t"></div>
+<svg id="ar" viewBox="0 0 150 130"><path d="M12 42H78V12L140 65L78 118V88H12Z" fill="#ffe14a" stroke="#06222e" stroke-width="11" stroke-linejoin="round"/></svg>
+<div id="bar"><div id="fill"></div><svg id="fin" viewBox="0 0 44 30"><path d="M2 29Q8 4 34 2Q28 14 40 29Z" fill="#9fc4d8" stroke="#06222e" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<script src="three.min.js"></script><script src="world.js"></script></body></html>
